@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="diag.js"></script>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#10b981"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<title>HK-Green-15</title>
+<meta name="description" content="เครื่องผลิตเม็ดไฮโดรเจลไคโตซาน–ไบโอชาร์อัตโนมัติ — โครงงานนักเรียน">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/hero.jpg" fetchpriority="high">
+<link rel="stylesheet" href="crops.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+<style>
+:root {
+  --bg: #f7f8ff; --panel: #fff; --panel2: #f1f3ff; --line: #e6e8f5; --text: #1d1b3a; --muted: #5d6180;
+  --accent: #10b981; --accent2: #22c3a6; --sky: #5b8cff; --grape: #8b5cf6; --pink: #ff5ea8; --sun: #ffc23d; --water: #3b82f6;
+  --shadow: 0 2px 4px rgba(60, 50, 140, .04), 0 14px 34px rgba(60, 50, 140, .08);
+  --spring: cubic-bezier(.34, 1.56, .64, 1); --r: 26px;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #13122a; --panel: #1c1b38; --panel2: #25244a; --line: #302f58; --text: #eeeefe; --muted: #a3a2cc; --shadow: 0 1px 2px rgba(0,0,0,.3); } }
+:root[data-theme="dark"] { --bg: #13122a; --panel: #1c1b38; --panel2: #25244a; --line: #302f58; --text: #eeeefe; --muted: #a3a2cc; --shadow: 0 1px 2px rgba(0,0,0,.3); }
+:root[data-theme="dark"] .shot img.hero-img { mix-blend-mode: normal; border-radius: var(--r); }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 "Anuphan", system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+a { color: inherit; text-decoration: none; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+/* nav */
+nav { position: sticky; top: 0; z-index: 20; backdrop-filter: blur(14px); background: color-mix(in srgb, var(--bg) 82%, transparent); border-bottom: 1px solid transparent; transition: border-color .3s; }
+nav.scrolled { border-color: var(--line); }
+nav .wrap { display: flex; align-items: center; gap: 22px; height: 68px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; white-space: nowrap; flex: none; }
+.logo { width: 38px; height: 38px; border-radius: 13px; display: grid; place-items: center; font-size: 20px; background: linear-gradient(135deg, var(--accent), var(--sky)); box-shadow: 0 8px 18px color-mix(in srgb, var(--accent) 35%, transparent); animation: bob 2.6s ease-in-out infinite; }
+@keyframes bob { 50% { transform: translateY(-3px) rotate(-8deg); } }
+nav .links { display: flex; gap: 4px; margin-left: auto; }
+.lang { border: 0; cursor: pointer; font: inherit; font-weight: 700; font-size: 14px; padding: 8px 12px; border-radius: 999px; background: var(--panel2); color: var(--text); transition: transform .3s var(--spring); }
+.lang:hover { transform: translateY(-2px) rotate(-4deg); }
+nav .links a { white-space: nowrap; padding: 8px 12px; border-radius: 999px; color: var(--muted); font-size: 15px; transition: background .2s, color .2s; }
+nav .links a:hover { background: var(--panel2); color: var(--text); }
+.btn { display: inline-flex; align-items: center; gap: 9px; border: 0; cursor: pointer; font: inherit; font-weight: 600; padding: 12px 22px; border-radius: 999px;
+  transition: transform .35s var(--spring), box-shadow .3s; white-space: nowrap; }
+.btn:hover { transform: translateY(-3px); }
+.btn:active { transform: translateY(1px) scale(.97); }
+.btn.go { color: #fff; background: linear-gradient(135deg, var(--accent), var(--accent2)); box-shadow: 0 12px 26px color-mix(in srgb, var(--accent) 38%, transparent); }
+.btn.dark { color: var(--bg); background: var(--text); }
+.btn.ghost { background: var(--panel); box-shadow: var(--shadow); }
+.btn.sm { padding: 9px 16px; font-size: 14px; }
+.play { width: 26px; height: 26px; border-radius: 50%; background: #fff; color: var(--accent); display: grid; place-items: center; font-size: 11px; animation: pulse 1.8s infinite; }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(255,255,255,.75); } 70% { box-shadow: 0 0 0 12px rgba(255,255,255,0); } 100% { box-shadow: none; } }
+
+/* hero */
+.hero { position: relative; padding: 46px 0 30px; }
+.hero::before { content: ""; position: absolute; inset: -120px -10% auto; height: 760px; z-index: -1;
+  background: radial-gradient(600px 380px at 78% 40%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%),
+              radial-gradient(520px 360px at 95% 75%, color-mix(in srgb, var(--grape) 18%, transparent), transparent 70%),
+              radial-gradient(500px 300px at 10% 10%, color-mix(in srgb, var(--sky) 14%, transparent), transparent 70%); }
+.hero .hgrid { display: grid; grid-template-columns: 1.02fr 1.1fr; gap: 34px; align-items: center; }
+.tag { display: inline-flex; gap: 8px; align-items: center; padding: 6px 14px; border-radius: 999px; background: var(--panel); box-shadow: var(--shadow); font-size: 14px; color: var(--muted); }
+.tag i { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 22%, transparent); }
+h1 { font-size: clamp(32px, 4.4vw, 54px); line-height: 1.12; margin: 18px 0 16px; letter-spacing: -.015em; }
+h1 em { font-style: normal; background: linear-gradient(120deg, var(--accent), var(--sky) 55%, var(--grape)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.lead { font-size: 19px; color: var(--muted); max-width: 33em; margin: 0 0 28px; }
+.ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+.shot { position: relative; }
+.shot img.hero-img { width: 100%; height: auto; display: block; mix-blend-mode: multiply; animation: float 6s ease-in-out infinite; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .shot img.hero-img { mix-blend-mode: normal; border-radius: var(--r); } }
+@keyframes float { 50% { transform: translateY(-10px); } }
+.chip { position: absolute; display: flex; gap: 8px; align-items: center; padding: 9px 14px; border-radius: 16px; background: var(--panel); box-shadow: var(--shadow); font-size: 14px; font-weight: 600; animation: float 5s ease-in-out infinite; }
+.chip span { font-size: 20px; }
+.chip small { display: block; font-weight: 500; color: var(--muted); font-size: 12px; line-height: 1.2; }
+.c1 { left: -4%; top: 16%; animation-delay: -1s; } .c2 { right: 2%; top: 6%; animation-delay: -2.5s; } .c3 { right: -2%; bottom: 14%; animation-delay: -4s; }
+
+.v3d { position: absolute; inset: -4% -6%; opacity: 0; transition: opacity .6s; pointer-events: none; touch-action: none; }
+.v3d.on { opacity: 1; pointer-events: auto; } .v3d canvas { display: block; cursor: grab; }
+.shot.live img.hero-img { opacity: 0; transition: opacity .4s; }
+.spin3d { position: absolute; left: 50%; bottom: 2%; transform: translateX(-50%); z-index: 3; border: 0; cursor: pointer; font: inherit; font-weight: 600; font-size: 14px;
+  padding: 9px 16px; border-radius: 999px; background: var(--panel); color: var(--text); box-shadow: var(--shadow); transition: transform .3s var(--spring); white-space: nowrap; }
+.spin3d:hover { transform: translateX(-50%) translateY(-2px); }
+.spin3d i { font-style: normal; display: inline-block; animation: wob 2.4s ease-in-out infinite; } @keyframes wob { 50% { transform: rotate(-14deg) scale(1.1); } }
+.spin3d .bar { display: block; height: 3px; border-radius: 2px; background: var(--accent); width: 0; margin-top: 4px; transition: width .2s; }
+/* stats */
+.stats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin: 26px 0 10px; }
+.stat { background: var(--panel); border-radius: 22px; padding: 18px 20px; box-shadow: var(--shadow); }
+.stat b { display: block; font-size: 28px; line-height: 1.1; font-family: "IBM Plex Mono", monospace; font-weight: 600; }
+.stat small { color: var(--muted); font-size: 14px; }
+
+section { padding: 74px 0 20px; }
+.kicker { color: var(--accent); font-weight: 700; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; }
+h2 { font-size: clamp(28px, 3.4vw, 40px); line-height: 1.2; margin: 6px 0 12px; letter-spacing: -.01em; }
+.sub { color: var(--muted); font-size: 17px; max-width: 40em; margin: 0 0 34px; }
+
+/* features */
+.feats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.feat { background: var(--panel); border-radius: var(--r); padding: 24px; box-shadow: var(--shadow); transition: transform .4s var(--spring); }
+.feat:hover { transform: translateY(-6px) rotate(-.4deg); }
+.feat .ic { width: 52px; height: 52px; border-radius: 17px; display: grid; place-items: center; font-size: 26px; margin-bottom: 14px; }
+.feat b { font-size: 19px; display: block; margin-bottom: 4px; }
+.feat p { margin: 0; color: var(--muted); font-size: 15px; }
+
+/* steps */
+.steps { display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; counter-reset: s; position: relative; }
+.steps::before { content: ""; position: absolute; left: 6%; right: 6%; top: 34px; height: 4px; border-radius: 2px; background: linear-gradient(90deg, var(--sun), var(--accent), var(--sky), var(--grape)); opacity: .5; }
+.step { text-align: center; position: relative; }
+.step .dot { width: 68px; height: 68px; margin: 0 auto 12px; border-radius: 22px; display: grid; place-items: center; font-size: 30px; background: var(--panel); box-shadow: var(--shadow); transition: transform .4s var(--spring); }
+.step:hover .dot { transform: translateY(-6px) scale(1.06); }
+.step b { display: block; font-size: 16px; }
+.step small { color: var(--muted); font-size: 13px; display: block; line-height: 1.4; margin-top: 2px; }
+.step .t { display: inline-block; margin-top: 8px; font-size: 12px; font-weight: 600; padding: 2px 10px; border-radius: 999px; background: var(--panel2); color: var(--muted); font-family: "IBM Plex Mono", monospace; }
+.simbox { margin-top: 34px; display: flex; gap: 22px; align-items: center; padding: 24px 28px; border-radius: var(--r); color: #fff;
+  background: linear-gradient(120deg, #1d1b3a, #3a2f7a 60%, #10b981 140%); box-shadow: var(--shadow); }
+.simbox p { margin: 2px 0 0; opacity: .8; }
+.simbox .btn { margin-left: auto; }
+
+.vid { position: relative; border-radius: var(--r); overflow: hidden; box-shadow: 0 30px 70px rgba(30, 25, 80, .22); background: #16152b; }
+.vid video { width: 100%; display: block; aspect-ratio: 16/9; }
+.step { color: inherit; text-decoration: none; cursor: pointer; }
+.step .go3d { position: absolute; top: 46px; left: 50%; margin-left: 20px; width: 22px; height: 22px; border-radius: 50%; font-style: normal; font-size: 9px; display: grid; place-items: center;
+  background: var(--accent); color: #fff; opacity: 0; transform: scale(.4); transition: all .3s var(--spring); }
+.step:hover .go3d { opacity: 1; transform: scale(1); }
+/* gallery */
+.gal { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; }
+.g { position: relative; border-radius: 22px; overflow: hidden; background: var(--panel); box-shadow: var(--shadow); cursor: zoom-in; grid-column: span 2; aspect-ratio: 16/10; }
+.g.big { grid-column: span 3; }
+.g img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s ease; }
+.g:hover img { transform: scale(1.05); }
+.g figcaption { position: absolute; left: 12px; bottom: 12px; padding: 6px 12px; border-radius: 999px; font-size: 14px; font-weight: 600; background: color-mix(in srgb, var(--panel) 88%, transparent); backdrop-filter: blur(8px); }
+#lb { position: fixed; inset: 0; z-index: 50; display: none; place-items: center; background: rgba(15, 14, 35, .82); backdrop-filter: blur(6px); cursor: zoom-out; padding: 20px; }
+#lb.on { display: grid; }
+#lb img { max-width: min(1400px, 96vw); max-height: 86vh; border-radius: 18px; box-shadow: 0 30px 80px rgba(0,0,0,.5); animation: zin .35s var(--spring); }
+#lb p { color: #fff; text-align: center; margin: 12px 0 0; }
+@keyframes zin { from { transform: scale(.9); opacity: 0; } }
+
+/* display */
+.disp { display: grid; grid-template-columns: 1.3fr 1fr; gap: 34px; align-items: center; }
+.device { background: #16152b; border-radius: 26px; padding: 16px; box-shadow: 0 30px 60px rgba(30, 25, 80, .25); position: relative; }
+.device img { width: 100%; display: block; border-radius: 10px; aspect-ratio: 800/480; object-fit: cover; }
+.device .dots { position: absolute; bottom: -34px; left: 0; right: 0; display: flex; justify-content: center; gap: 8px; }
+.device .dots button { width: 9px; height: 9px; border-radius: 99px; border: 0; padding: 0; background: var(--line); cursor: pointer; transition: width .3s var(--spring), background .3s; }
+.device .dots button.on { width: 26px; background: var(--accent); }
+ul.ticks { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+ul.ticks li { display: flex; gap: 12px; align-items: flex-start; }
+ul.ticks li span { flex: none; width: 30px; height: 30px; border-radius: 10px; display: grid; place-items: center; background: color-mix(in srgb, var(--accent) 16%, var(--panel)); }
+
+.device canvas[hidden] { display: none; }
+.device canvas { width: 100%; display: block; border-radius: 10px; aspect-ratio: 800/480; touch-action: none; }
+.trybtn { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); border: 0; cursor: pointer; font: inherit; font-weight: 700; font-size: 16px; padding: 12px 22px;
+  border-radius: 999px; color: #fff; background: linear-gradient(135deg, var(--accent), var(--sky)); box-shadow: 0 14px 30px rgba(16, 185, 129, .4); transition: transform .3s var(--spring); }
+.trybtn:hover { transform: translate(-50%, -50%) scale(1.06); } .trybtn i { font-style: normal; display: inline-block; animation: wob 2s ease-in-out infinite; }
+.trynote { font-size: 13px; color: var(--muted); text-align: center; margin: 44px 0 0; }
+/* specs */
+.specs { display: grid; grid-template-columns: 1fr 1fr; gap: 0 34px; background: var(--panel); border-radius: var(--r); padding: 10px 30px; box-shadow: var(--shadow); }
+.specs div { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px dashed var(--line); font-size: 15px; }
+.specs div span { color: var(--muted); }
+.specs div b { text-align: right; font-weight: 600; }
+
+/* more */
+.more { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.card { display: block; background: var(--panel); border-radius: var(--r); padding: 26px; box-shadow: var(--shadow); transition: transform .4s var(--spring); }
+.card:hover { transform: translateY(-6px); }
+.card .ic { font-size: 30px; }
+.card b { display: block; font-size: 20px; margin: 10px 0 4px; }
+.card p { margin: 0 0 14px; color: var(--muted); font-size: 15px; }
+.card .go2 { color: var(--accent); font-weight: 600; }
+footer { padding: 60px 0 40px; color: var(--muted); font-size: 14px; text-align: center; }
+
+.reveal { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .8s var(--spring); }
+.reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { *, .reveal { animation: none !important; transition: none !important; opacity: 1 !important; transform: none !important; } }
+
+@media (max-width: 1180px) { nav .links { display: none; } #themeBtn { margin-left: auto; } }
+@media (max-width: 920px) {
+  nav .links { display: none; } #themeBtn { margin-left: auto; }
+  .hero .hgrid, .disp { grid-template-columns: 1fr; }
+  .stats { grid-template-columns: repeat(2, 1fr); } .stats .stat:last-child { grid-column: span 2; }
+  .feats, .more { grid-template-columns: 1fr; }
+  .steps { grid-template-columns: repeat(2, 1fr); gap: 22px; } .steps::before { display: none; }
+  .gal { grid-template-columns: 1fr 1fr; } .g, .g.big { grid-column: span 1; } .g.big:first-child { grid-column: span 2; }
+  .specs { grid-template-columns: 1fr; padding: 6px 20px; }
+  .simbox { flex-direction: column; align-items: flex-start; } .simbox .btn { margin-left: 0; }
+  .chip { display: none; }
+}
+/* phones: compact, no long scrolling */
+@media (max-width: 700px) {
+  .brand { white-space: nowrap; font-size: 16px; } .logo { width: 32px; height: 32px; font-size: 17px; }
+  nav .wrap { height: 58px; gap: 8px; } nav .btn.sm { padding: 8px 12px; font-size: 13px; }
+  .hero { padding: 26px 0 10px; } h1 { margin: 12px 0 10px; } .lead { font-size: 16px; margin-bottom: 20px; }
+  .shot { margin: 6px -16px 0; } .shot img.hero-img { animation: none; }
+  .stats { gap: 10px; margin-top: 14px; } .stat { padding: 12px 14px; border-radius: 18px; } .stat b { font-size: 20px; } .stat small { font-size: 12.5px; }
+  section { padding: 44px 0 6px; } .sub { font-size: 15px; margin-bottom: 20px; }
+  .feats { gap: 10px; }
+  .feat { display: grid; grid-template-columns: 44px 1fr; gap: 0 14px; padding: 16px; border-radius: 20px; }
+  .feat .ic { width: 44px; height: 44px; border-radius: 14px; font-size: 22px; margin: 0; grid-row: span 2; }
+  .feat b { font-size: 16.5px; margin: 0; } .feat p { font-size: 14px; }
+  .steps { grid-template-columns: 1fr; gap: 0; }
+  .step { display: grid; grid-template-columns: 48px 1fr auto; gap: 0 14px; align-items: center; text-align: left; padding: 8px 0; position: relative; }
+  .step:not(:last-child)::after { content: ""; position: absolute; left: 23px; top: 52px; bottom: -8px; width: 3px; border-radius: 2px; background: var(--line); }
+  .step .dot { width: 48px; height: 48px; margin: 0; font-size: 22px; border-radius: 16px; grid-row: span 2; }
+  .step b { font-size: 16px; } .step small { grid-column: 2; margin: 0; }
+  .step .t { grid-column: 3; grid-row: 1 / span 2; margin: 0; }
+  .step .go3d { position: static; opacity: 1; transform: none; grid-column: 4; grid-row: 1 / span 2; margin: 0; }
+  .step { grid-template-columns: 48px 1fr auto 22px; }
+  .simbox { padding: 20px; }
+  .gal { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; margin: 0 -16px; padding: 0 16px 8px; scrollbar-width: none; }
+  .gal::-webkit-scrollbar { display: none; }
+  .g, .g.big, .g.big:first-child { flex: 0 0 86%; scroll-snap-align: center; aspect-ratio: 16/10; }
+  .g img { object-fit: contain; background: #fff; }
+  .disp { gap: 46px; } .device { padding: 10px; border-radius: 20px; }
+  .specs div { flex-direction: column; gap: 2px; padding: 10px 0; } .specs div b { text-align: left; }
+  .more { gap: 10px; }
+  .card { display: grid; grid-template-columns: 40px 1fr; gap: 0 12px; padding: 16px; border-radius: 20px; }
+  .card .ic { font-size: 26px; grid-row: span 3; } .card b { margin: 0; font-size: 17px; } .card p { margin: 2px 0 6px; font-size: 14px; }
+}
+@media (max-width: 420px) { .wrap { padding: 0 16px; } .ctas .btn { width: 100%; justify-content: center; } }
+</style>
+</head>
+<body>
+<nav id="nav"><div class="wrap">
+  <a class="brand" href="#"><span class="logo">🫧</span>HK-Green-15</a>
+  <div class="links"><a href="#video">วิดีโอ</a><a href="#feat">จุดเด่น</a><a href="#how">การทำงาน</a><a href="#crop">เลือกสูตร</a><a href="#screen">จอควบคุม</a><a href="#spec">สเปก</a><a href="#roadmap">แผนพัฒนา</a></div>
+  <button class="lang" id="themeBtn" title="สว่าง / มืด" aria-label="สว่าง / มืด (light / dark)">◐</button><button class="lang" id="lang" title="ภาษา / Language" aria-label="ภาษา / Language">EN</button>
+  <a class="btn dark sm" href="app.html">เปิดแดชบอร์ด →</a>
+</div></nav>
+
+<header class="hero"><div class="wrap hgrid">
+  <div>
+    <span class="tag"><i></i>โครงงานนักเรียน · รุ่น v8.9</span>
+    <h1>เครื่องผลิต<em style="white-space:nowrap">เม็ดไฮโดรเจล</em><br>ไคโตซาน–ไบโอชาร์ อัตโนมัติ</h1>
+    <p class="lead">เติมวัตถุดิบ กดปุ่มเดียว เครื่องผสม หยดขึ้นรูปเม็ด แช่ ล้างจนเป็นกลาง แล้วเทลงถาดตากให้เองทั้งหมด ราว 9 ชั่วโมงต่อรอบโดยไม่ต้องเฝ้า</p>
+    <div class="ctas">
+      <a class="btn go" href="app.html?tour=1"><span class="play">▶</span>ดูการทำงาน (Simulation)</a>
+      <a class="btn ghost" href="#how">เครื่องทำอะไรบ้าง</a>
+    </div>
+  </div>
+  <div class="shot">
+    <img class="hero-img" src="img/hero.jpg" width="1600" height="1000" fetchpriority="high" alt="ภาพเรนเดอร์เครื่อง HK-Green-15">
+    <div class="v3d" id="v3d"></div>
+    <button class="spin3d" id="spin3d"><i>🧊</i> หมุนดูแบบ 3 มิติ<span class="bar" id="v3bar"></span></button>
+    <div class="chip c1"><span>💧</span><div>หยดพร้อมกัน 12 เข็ม<small>เม็ดขนาดสม่ำเสมอ</small></div></div>
+    <div class="chip c2"><span>🧪</span><div>ล้างจน pH 7.5<small>วัดเองทุกรอบล้าง</small></div></div>
+    <div class="chip c3"><span>📱</span><div>จอสัมผัส 7″ + เว็บ<small>ดู/สั่งงานได้ทั้งสองทาง</small></div></div>
+  </div>
+</div>
+<div class="wrap"><div class="stats reveal">
+  <div class="stat"><b>500 mL</b><small>สารละลายต่อรอบ</small></div>
+  <div class="stat"><b>12</b><small>เข็มหยดพร้อมกัน</small></div>
+  <div class="stat"><b>≈ 9 ชม.</b><small>ต่อรอบ อัตโนมัติ</small></div>
+  <div class="stat"><b>4 รอบ</b><small>ถังผงเติมครั้งเดียว</small></div>
+  <div class="stat"><b>≈ 12.9k</b><small>บาท ค่าวัสดุทั้งเครื่อง</small></div>
+</div></div></header>
+
+<section id="video"><div class="wrap">
+  <div class="kicker reveal">วิดีโอแนะนำ</div>
+  <h2 class="reveal">รู้จัก HK-Green-15 ใน 2 นาที</h2>
+  <div class="vid reveal"><video controls playsinline preload="none" poster="img/video_poster.jpg" src="img/intro.mp4"></video></div>
+</div></section>
+
+<section id="feat"><div class="wrap">
+  <div class="kicker reveal">จุดเด่น</div>
+  <h2 class="reveal">ออกแบบให้ทำงานแทนคน ตั้งแต่ผงจนเป็นเม็ด</h2>
+  <p class="sub reveal">ทุกขั้นตอนในสูตรของทีม (ไคโตซาน 6 % ในกรดอะซิติก 1 M + ไบโอชาร์ 2 % ของน้ำหนักกรดรวมไคโตซาน หยดลง NaOH 2 M) ถูกแปลงเป็นงานของเครื่อง</p>
+  <div class="feats">
+    <div class="feat reveal"><div class="ic" style="background:#fff3d6">🥄</div><b>ชั่งผงด้วยสกรู 2 ชุด</b><p>สกรูใหญ่ป้อนไคโตซาน สกรูมอเตอร์ N20 ป้อนไบโอชาร์ 2 % ของน้ำหนักกรด + ไคโตซาน (≈ 10.6 g ต่อรอบ)</p></div>
+    <div class="feat reveal"><div class="ic" style="background:#e3f6ff">🌀</div><b>กวนด้วยแม่เหล็ก</b><p>ไม่มีแกนทะลุถัง ไม่รั่ว ล้างง่าย พัดลม 12 V หมุนแม่เหล็กใต้ถังผสมและถังขึ้นรูป</p></div>
+    <div class="feat reveal"><div class="ic" style="background:#ffe6f2">💧</div><b>หยดพร้อมกัน 12 เข็ม</b><p>ปั๊มรีดท่อคุมอัตราไหล ~1 mL/นาที/เข็ม ให้หยดเป็นเม็ด ไม่เป็นสาย</p></div>
+    <div class="feat reveal"><div class="ic" style="background:#e4fbef">🧪</div><b>ล้างจนเป็นกลางเอง</b><p>สเปรย์ล้าง รอสะเด็ด วัด pH น้ำที่ออก ทำซ้ำจนถึงเป้า ไม่ต้องยืนเช็กกระดาษ pH</p></div>
+    <div class="feat reveal"><div class="ic" style="background:#efe8ff">🛑</div><b>ปลอดภัยไว้ก่อน</b><p>E-stop ตัดไฟมอเตอร์ด้วยฮาร์ดแวร์ · เซนเซอร์ระดับ 3 จุดติดนอกถัง: กรดไม่พอไม่ยอมเริ่ม น้ำล้างหมดหรือถังน้ำทิ้งเต็มเครื่องจะรอ</p></div>
+    <div class="feat reveal"><div class="ic" style="background:#fff0e0">📱</div><b>สั่งงานได้หลายทาง</b><p>จอสัมผัส 7″ ภาษาไทยหน้าเครื่อง เว็บแดชบอร์ด และปุ่ม START/STOP บนแผงหน้า</p></div>
+  </div>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <div class="kicker reveal">การทำงาน</div>
+  <h2 class="reveal">7 ขั้นตอน อัตโนมัติทั้งหมด</h2>
+  <p class="sub reveal">ผู้ใช้แค่เติมวัตถุดิบแล้วกดเริ่ม เครื่องจะเดินตามลำดับนี้เอง · แตะขั้นไหนก็ได้เพื่อดูขั้นนั้นใน Simulation</p>
+  <div class="steps">
+    <a class="step reveal" href="app.html?tour=1&step=2" title="ดูขั้นนี้ใน Simulation"><div class="dot">🥄</div><b>ป้อนผง</b><small>ชั่งไคโตซาน + ไบโอชาร์ลงกรด</small><span class="t">~4 นาที</span><i class="go3d">▶</i></a>
+    <a class="step reveal" href="app.html?tour=1&step=3" title="ดูขั้นนี้ใน Simulation"><div class="dot">🌀</div><b>กวนละลาย</b><small>จนเป็นเนื้อเดียว</small><span class="t">2 ชม.</span><i class="go3d">▶</i></a>
+    <a class="step reveal" href="app.html?tour=1&step=4" title="ดูขั้นนี้ใน Simulation"><div class="dot">💧</div><b>หยดเป็นเม็ด</b><small>12 เข็มลง NaOH 2 M</small><span class="t">40 นาที</span><i class="go3d">▶</i></a>
+    <a class="step reveal" href="app.html?tour=1&step=5" title="ดูขั้นนี้ใน Simulation"><div class="dot">⏳</div><b>แช่</b><small>ให้เม็ดแข็งแรง</small><span class="t">6 ชม.</span><i class="go3d">▶</i></a>
+    <a class="step reveal" href="app.html?tour=1&step=6" title="ดูขั้นนี้ใน Simulation"><div class="dot">🚿</div><b>ปล่อยน้ำ</b><small>เม็ดลงตะกร้า น้ำลงถังทิ้ง</small><span class="t">1 นาที</span><i class="go3d">▶</i></a>
+    <a class="step reveal" href="app.html?tour=1&step=7" title="ดูขั้นนี้ใน Simulation"><div class="dot">🧪</div><b>ล้าง</b><small>วนจน pH ≤ 7.5</small><span class="t">~7 นาที</span><i class="go3d">▶</i></a>
+    <a class="step reveal" href="app.html?tour=1&step=8" title="ดูขั้นนี้ใน Simulation"><div class="dot">☀️</div><b>เทลงถาดตาก</b><small>เซอร์โวพลิกตะกร้า</small><span class="t">5 วิ</span><i class="go3d">▶</i></a>
+  </div>
+  <div class="simbox reveal">
+    <div><b style="font-size:20px">อยากเห็นของจริงขยับ?</b><p>ดูโมเดล 3 มิติเดินเครื่องครบทุกขั้นใน 1 นาที กล้องหมุนตามจุดสำคัญให้เอง พร้อมคำอธิบาย</p></div>
+    <a class="btn go" href="app.html?tour=1"><span class="play">▶</span>เปิด Simulation</a>
+  </div>
+</div></section>
+
+<section id="crop"><div class="wrap">
+  <div class="kicker reveal">เลือกสูตรตามพืช</div>
+  <h2 class="reveal">ปลูกอะไร ใช้สูตรไหน ใส่เท่าไร</h2>
+  <p class="sub reveal">เลือกพืช ชนิดดิน และวิธีปลูก แล้วดูได้ทันทีว่าควรตั้ง % ไบโอชาร์เท่าไร ต้องใส่เม็ดกี่กรัม และผลิตหนึ่งรอบใช้ได้กี่ต้น</p>
+  <div class="reveal" id="cropTool"></div>
+</div></section>
+
+<section id="screen"><div class="wrap disp">
+  <div class="reveal"><div class="device" id="device"><img id="dimg" src="img/display_02_home_drip.png" alt="หน้าจอควบคุม">
+    <canvas id="hkcanvas" width="800" height="480" hidden oncontextmenu="event.preventDefault()"></canvas>
+    <button class="trybtn" id="tryScr"><i>👆</i> ลองกดจอจริง</button><div class="dots" id="ddots"></div></div>
+    <p class="trynote" id="tryNote" hidden>นี่คือโค้ดจอตัวจริงที่รันในเว็บ ต่อกับเครื่องจำลอง (เร่งเวลา ×600) — ลองกด เริ่มรอบผลิต, หน้า สูตร หรือ ทดสอบ</p></div>
+  <div class="reveal">
+    <div class="kicker">จอควบคุม 7″</div>
+    <h2>ใช้ง่าย ภาษาไทยทั้งหมด</h2>
+    <ul class="ticks">
+      <li><span>⭕</span><div><b>วงแหวนความคืบหน้า</b><br><small style="color:var(--muted)">เห็นทันทีว่าไปถึงไหน เหลือเวลาเท่าไร</small></div></li>
+      <li><span>💡</span><div><b>บอกว่าต้องทำอะไรต่อ</b><br><small style="color:var(--muted)">พร้อมเช็กลิสต์วัตถุดิบก่อนเริ่มทุกครั้ง</small></div></li>
+      <li><span>🎛️</span><div><b>แก้สูตรได้หน้าเครื่อง</b><br><small style="color:var(--muted)">ปริมาณผง เวลา pH เป้าหมาย ด้วยปุ่ม − / +</small></div></li>
+      <li><span>🧪</span><div><b>ปรับเทียบ pH 2 จุด</b><br><small style="color:var(--muted)">จุ่มบัฟเฟอร์ pH 7 และ 4 แล้วกดปุ่มเดียว</small></div></li>
+    </ul>
+  </div>
+</div></section>
+
+<section id="spec"><div class="wrap">
+  <div class="kicker reveal">สเปก</div>
+  <h2 class="reveal">ข้อมูลเครื่อง</h2>
+  <div class="specs reveal">
+    <div><span>ขนาด (กว้าง × ลึก × สูง)</span><b>≈ 85 × 38 × 99 ซม.</b></div>
+    <div><span>โครงสร้าง</span><b>อลูมิเนียม 2020 + แผ่น PP / อะคริลิก</b></div>
+    <div><span>ตัวควบคุม</span><b>Arduino Mega 2560 + แผ่นชิลด์ PCB</b></div>
+    <div><span>หน้าจอ</span><b>ESP32-S3 7″ จอสัมผัส 800×480</b></div>
+    <div><span>ไฟเลี้ยง</span><b>220 VAC → 12 V (Mean Well LRS-150)</b></div>
+    <div><span>ตัวขับมอเตอร์</span><b>Cytron MDD10A + MDD3A + MOSFET</b></div>
+    <div><span>ปริมาณต่อรอบ</span><b>กรด 500 mL · ไคโตซาน 30 g · ไบโอชาร์ 10.6 g</b></div>
+    <div><span>ถังผง</span><b>ไคโตซาน ≈ 140 g · ไบโอชาร์ ≈ 45 g (4 รอบ)</b></div>
+    <div><span>ชิ้นงานพิมพ์ 3 มิติ</span><b>39 ชิ้น PETG ≈ 1.5 kg</b></div>
+    <div><span>ค่าวัสดุ</span><b>≈ 12,926 บาท</b></div>
+  </div>
+</div></section>
+
+<section id="roadmap"><div class="wrap">
+  <div class="kicker reveal">แผนพัฒนา · v9.2</div>
+  <h2 class="reveal">ก้าวต่อไป: อัตโนมัติทั้งระบบ</h2>
+  <p class="sub reveal">แบบ CAD รุ่นถัดไปออกแบบเสร็จแล้ว แต่ยังไม่ได้สร้างจริง เครื่องจะเติมสารเคมีเอง ล้างตัวเอง และอบเม็ดแห้งในเครื่อง คนแค่เทสต็อกกรดและ NaOH ใส่ถังข้างเครื่องสัปดาห์ละครั้ง</p>
+  <div class="feats">
+    <div class="feat reveal"><div class="ic" style="background:#fff3d6">🧴</div><b>เติมกรดและ NaOH เอง</b><p>ถังอะคริลิกสั่งทำ 2 ใบ (≈ 5 ลิตร) ในถาดกันหกข้างเครื่อง เทสต็อกใส่คอถังได้เลย ปั๊มดูดขึ้นไปจ่ายเอง หลังแช่เสร็จปั๊มดูด NaOH กลับไปใช้ซ้ำ ประหยัดสารและลดน้ำเสีย</p></div>
+    <div class="feat reveal"><div class="ic" style="background:#e3f6ff">🌊</div><b>ไม่มีเม็ดค้างก้นถัง</b><p>หัวฉีดน้ำแนวสัมผัสผนัง 2 จุดทำงานพร้อมตัวกวน ดันเม็ดที่จมก้นไปออกทางรูระบาย</p></div>
+    <div class="feat reveal"><div class="ic" style="background:#ffe6f2">🧽</div><b>ล้างเข็มเอง</b><p>หยดเสร็จแล้วน้ำสะอาดไหลผ่านถังกรด สาย และเข็มทั้ง 12 อัน ไคโตซานไม่แห้งอุดตันในรอบถัดไป</p></div>
+    <div class="feat reveal"><div class="ic" style="background:#e4fbef">☀️</div><b>อบแห้งในเครื่อง</b><p>ใต้ถาดสแตนเลสมีแผ่นฮีตเตอร์คุมที่ 60 °C พร้อมพัดลม ไม่ต้องยกไปเข้าตู้อบ</p></div>
+    <div class="feat reveal"><div class="ic" style="background:#efe8ff">🔔</div><b>บัซเซอร์ + เซนเซอร์ระดับ</b><p>บัซเซอร์ดังเมื่อเสร็จหรือมีปัญหา เซนเซอร์ 3 จุดเฝ้าถังกรด ถังน้ำล้าง และถังน้ำทิ้ง</p></div>
+    <div class="feat reveal"><div class="ic" style="background:#e8f0ff">🧲</div><b>กวนแม่เหล็กแรงขึ้น</b><p>แม่เหล็ก N52 ก้อนใหญ่ขึ้นและช่องว่างแคบลง ออกแบบให้แท่งกวนไม่หลุดเมื่อใส่น้ำและสารละลายหนืด (ต้องทดสอบจริง)</p></div>
+    <div class="feat reveal"><div class="ic" style="background:#eaf7ec">🔌</div><b>ท่อและสายไฟเป็นระเบียบ</b><p>ท่อน้ำยึดกับโครงด้วยคลิปพิมพ์ทุก ≤ 120 มม. สายไฟแยก 3 เส้น (DC บน, DC ส่วนต่อขยาย, AC 220 V) ในท่ออ่อน มีกล่องต่อสาย IP65</p></div>
+    <div class="feat reveal"><div class="ic" style="background:#fff0e0">🥄</div><b>ถังไบโอชาร์ใหญ่ขึ้น</b><p>จุได้ ≈55 g พอ 5 รอบ เติมจากด้านบนเครื่อง</p></div>
+  </div>
+  <div class="gal" id="gal9" style="margin-top:28px"></div>
+  <div class="ctas reveal" style="justify-content:center;margin-top:20px"><a class="btn go" href="v92.html">🧊 ดูโมเดล 3 มิติ v9.2 (หมุน/ซ่อนชิ้นส่วนได้)</a></div>
+  <div class="specs reveal" style="margin-top:28px">
+    <div><span>สถานะ</span><b>แบบ CAD + เฟิร์มแวร์เสร็จ ทดสอบบน Mega จำลองครบรอบ (v9.2 ยังไม่ได้สร้างจริง ไม่ได้ทดสอบกับเม็ดจริง)</b></div>
+    <div><span>กำหนดสร้าง</span><b>หลังการแข่งขัน IYS ครั้งที่ 7</b></div>
+    <div><span>ค่าวัสดุ v9.2</span><b>รวมทั้งเครื่อง ≈ 19,700 บาท (ประมาณการ รวมถังอะคริลิกสั่งทำ)</b></div>
+    <div><span>ชิ้นงานพิมพ์ (v9.2)</span><b>ทั้งเครื่อง ≈ 2.1 kg PETG (≈ 125 ชม.)</b></div>
+  </div>
+</div></section>
+
+<section id="more"><div class="wrap">
+  <div class="kicker reveal">ดูเพิ่มเติม</div>
+  <h2 class="reveal">เข้าไปดูข้อมูลเชิงลึก</h2>
+  <div class="more">
+    <a class="card reveal" href="app.html"><div class="ic">📊</div><b>แดชบอร์ด</b><p>ดูสถานะ สั่งเริ่ม/หยุด เร่งเวลาจำลอง และบันทึกผลทดลอง</p><span class="go2">เปิดแดชบอร์ด →</span></a>
+    <a class="card reveal" href="app.html#m3d"><div class="ic">🧊</div><b>โมเดล 3 มิติ</b><p>หมุน ซูม คลิกดูชื่อชิ้นส่วน เติมวัตถุดิบและเดินเครื่องเอง</p><span class="go2">เปิดโมเดล →</span></a>
+    <a class="card reveal" href="app.html#doc"><div class="ic">📘</div><b>รายงานและเอกสาร</b><p>คู่มือการใช้งาน SOP ผังวงจร แผ่น PCB รายการวัสดุพร้อมราคา ผลวิเคราะห์ความเป็นไปได้</p><span class="go2">อ่านรายงาน →</span></a>
+  </div>
+</div></section>
+
+<footer>HK-Green-15 · โครงงานเครื่องผลิตเม็ดไฮโดรเจลไคโตซาน–ไบโอชาร์ · ออกแบบด้วย Fusion, KiCad, Arduino</footer>
+
+<div id="lb"><div><img alt=""><p></p></div></div>
+<script>
+const GAL = [['top_panel', 'แผงควบคุม: จอ 7″ + ปุ่ม START/STOP/E-stop', 1], ['gel_chamber', 'ถังขึ้นรูป NaOH + กล่องหยด 12 เข็ม', 1],
+  ['hopper', 'ถังผงไคโตซาน เติมจากด้านบนเครื่อง'], ['rinse_tray', 'ตะกร้าล้าง + ถาดตาก'], ['electronics', 'ช่องอิเล็กทรอนิกส์'],
+  ['right34', 'มุมขวา', 1], ['front', 'ด้านหน้า', 1]];
+const gal = document.getElementById('gal') || document.createElement('div');
+GAL.forEach(([f, c, big]) => { const el = document.createElement('figure'); el.className = 'g reveal' + (big ? ' big' : ''); el.style.margin = 0;
+  el.innerHTML = `<img loading="lazy" src="img/${f}.jpg" alt="${c}"><figcaption>${c}</figcaption>`;
+  el.querySelector('img').onerror = () => el.remove();   // render not made yet
+  el.onclick = () => { const lb = document.getElementById('lb'); lb.querySelector('img').src = `img/${f}.jpg`; lb.querySelector('p').textContent = window.LANG === 'en' && EN[c] ? EN[c] : c; lb.classList.add('on'); };
+  gal.appendChild(el); });
+const GAL9 = [['v92r2_full', 'ภาพรวมเครื่อง v9.2 (ด้านหน้า-ซ้าย)', 1], ['v92r2_stock', 'ถังสต็อกกรด/NaOH อะคริลิกในถาดกันหก (เทใส่คอถังได้)', 1], ['v92r2_back', 'ด้านหลัง: ท่ออ่อนร้อยสาย 3 เส้นและท่อน้ำยึดคลิป', 1],
+  ['v92r2_wiring', 'กล่องต่อสาย IP65 + สายเซอร์โวและโซลินอยด์'], ['v92r2_stops', 'ตัวล็อกถังน้ำแบบฉากเสริมแรง + สแนปฟิต'], ['v9_valves', 'ชุดโซลินอยด์ 3 ตัวหลังเครื่อง'],
+  ['v9_jets', 'หัวฉีดไล่เม็ดที่ฐานถังขึ้นรูป'], ['v9_dryer', 'ถาดอบ 60 °C + พัดลม'], ['v9_electronics', 'บอร์ดใหม่ในกล่องไฟ'],
+  ['v9_hopper', 'ถังไบโอชาร์ใหม่ทะลุฝาบน'], ['v9_level', 'ขายึดเซนเซอร์ระดับ']];
+const gal9 = document.getElementById('gal9');
+GAL9.forEach(([f, c, big]) => { const el = document.createElement('figure'); el.className = 'g reveal' + (big ? ' big' : ''); el.style.margin = 0;
+  el.innerHTML = `<img loading="lazy" src="img/${f}.jpg" alt="${c}"><figcaption>${c}</figcaption>`;
+  el.onclick = () => { const lb = document.getElementById('lb'); lb.querySelector('img').src = `img/${f}.jpg`; lb.querySelector('p').textContent = window.LANG === 'en' && EN[c] ? EN[c] : c; lb.classList.add('on'); };
+  gal9.appendChild(el); });
+document.getElementById('lb').onclick = (e) => e.currentTarget.classList.remove('on');
+const DS = ['02_home_drip', '01_home_idle', '07_recipe', '06_test', '04_ph', '09_start_dialog'];
+let di = 0; const dimg = document.getElementById('dimg'), dd = document.getElementById('ddots');
+DS.forEach((_, i) => { const b = document.createElement('button'); b.setAttribute('aria-label', 'ภาพหน้าจอ ' + (i + 1)); b.onclick = () => { di = i; showD(); }; dd.appendChild(b); });
+function showD() { dimg.style.opacity = 0; setTimeout(() => { dimg.src = `img/display_${DS[di]}.png`; dimg.style.opacity = 1; }, 180); [...dd.children].forEach((b, i) => b.classList.toggle('on', i === di)); }
+dimg.style.transition = 'opacity .18s'; showD(); window.__dsT = setInterval(() => { di = (di + 1) % DS.length; showD(); }, 3800);
+const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+document.querySelectorAll('.reveal').forEach((el, i) => { el.style.transitionDelay = (i % 6) * 60 + 'ms'; io.observe(el); });
+const EN = {"🧊 ดูโมเดล 3 มิติ v9.2 (หมุน/ซ่อนชิ้นส่วนได้)": "🧊 Open the v9.2 3D model (rotate / hide parts)", "กวนแม่เหล็กแรงขึ้น": "Stronger magnetic stirring", "แม่เหล็ก N52 ก้อนใหญ่ขึ้นและช่องว่างแคบลง ออกแบบให้แท่งกวนไม่หลุดเมื่อใส่น้ำและสารละลายหนืด (ต้องทดสอบจริง)": "Bigger N52 magnets and a smaller gap, designed so the stir bar does not decouple under water or viscous solution (to be verified on the real machine).", "ท่อและสายไฟเป็นระเบียบ": "Tidy pipes and wiring", "ท่อน้ำยึดกับโครงด้วยคลิปพิมพ์ทุก ≤ 120 มม. สายไฟแยก 3 เส้น (DC บน, DC ส่วนต่อขยาย, AC 220 V) ในท่ออ่อน มีกล่องต่อสาย IP65": "Water hoses are clipped to the frame every ≤ 120 mm; wiring runs in 3 separate flexible conduits (DC top, DC extension, 220 V AC) with an IP65 junction box.", "ภาพรวมเครื่อง v9.2 (ด้านหน้า-ซ้าย)": "v9.2 overview (front-left)", "ด้านหลัง: ท่ออ่อนร้อยสาย 3 เส้นและท่อน้ำยึดคลิป": "Back: 3 wiring conduits and clipped hoses", "กล่องต่อสาย IP65 + สายเซอร์โวและโซลินอยด์": "IP65 junction box + servo and solenoid cables", "ตัวล็อกถังน้ำแบบฉากเสริมแรง + สแนปฟิต": "Tank hold-down brackets: gusseted + snap-fit", "แผนพัฒนา": "Roadmap", "แผนพัฒนา · v9.2": "Roadmap · v9.2", "ก้าวต่อไป: อัตโนมัติทั้งระบบ": "Next: fully automatic", "แบบ CAD รุ่นถัดไปออกแบบเสร็จแล้ว แต่ยังไม่ได้สร้างจริง เครื่องจะเติมสารเคมีเอง ล้างตัวเอง และอบเม็ดแห้งในเครื่อง คนแค่เทสต็อกกรดและ NaOH ใส่ถังข้างเครื่องสัปดาห์ละครั้ง": "The next version is fully designed in CAD but not built yet. It doses its own chemicals, cleans itself and dries the beads inside the machine; people only pour acid and NaOH stock into the side tanks once a week.", "เติมกรดและ NaOH เอง": "Doses acid and NaOH itself", "ถังอะคริลิกสั่งทำ 2 ใบ (≈ 5 ลิตร) ในถาดกันหกข้างเครื่อง เทสต็อกใส่คอถังได้เลย ปั๊มดูดขึ้นไปจ่ายเอง หลังแช่เสร็จปั๊มดูด NaOH กลับไปใช้ซ้ำ ประหยัดสารและลดน้ำเสีย": "Two custom acrylic tanks (≈ 5 L) in a spill tray beside the machine: pour the stock straight into the neck, the pumps draw it up and dose it. After curing the NaOH is pumped back and reused.", "ไม่มีเม็ดค้างก้นถัง": "No beads left behind", "หัวฉีดน้ำแนวสัมผัสผนัง 2 จุดทำงานพร้อมตัวกวน ดันเม็ดที่จมก้นไปออกทางรูระบาย": "Two tangential water jets and the stirrer sweep settled beads to the drain.", "ล้างเข็มเอง": "Self-cleaning needles", "หยดเสร็จแล้วน้ำสะอาดไหลผ่านถังกรด สาย และเข็มทั้ง 12 อัน ไคโตซานไม่แห้งอุดตันในรอบถัดไป": "After dripping, clean water flushes the acid tank, tubing and all 12 needles so chitosan can't dry and block them.", "อบแห้งในเครื่อง": "Dries in the machine", "ใต้ถาดสแตนเลสมีแผ่นฮีตเตอร์คุมที่ 60 °C พร้อมพัดลม ไม่ต้องยกไปเข้าตู้อบ": "A 60 °C heater pad under the stainless tray plus a fan: no trip to the oven.", "บัซเซอร์ + เซนเซอร์ระดับ": "Buzzer + level sensors", "บัซเซอร์ดังเมื่อเสร็จหรือมีปัญหา เซนเซอร์ 3 จุดเฝ้าถังกรด ถังน้ำล้าง และถังน้ำทิ้ง": "A buzzer sounds when the batch is done or something needs attention; 3 sensors watch the acid, rinse-water and waste tanks.", "ถังไบโอชาร์ใหญ่ขึ้น": "Bigger biochar hopper", "จุได้ ≈55 g พอ 5 รอบ เติมจากด้านบนเครื่อง": "Holds ≈55 g, enough for 5 batches, filled from the top.", "สถานะ": "Status", "แบบ CAD + เฟิร์มแวร์เสร็จ ทดสอบบน Mega จำลองครบรอบ (v9.2 ยังไม่ได้สร้างจริง ไม่ได้ทดสอบกับเม็ดจริง)": "CAD + firmware done, full batch tested on a simulated Mega (v9.2 not built yet, not tested with real beads)", "กำหนดสร้าง": "Build", "หลังการแข่งขัน IYS ครั้งที่ 7": "after the 7th IYS competition", "ค่าวัสดุ v9.2": "Material cost v9.2", "รวมทั้งเครื่อง ≈ 19,700 บาท (ประมาณการ รวมถังอะคริลิกสั่งทำ)": "whole machine ≈ 19,700 THB (estimate, incl. custom acrylic tanks)", "ชิ้นงานพิมพ์ (v9.2)": "Printed parts (v9.2)", "ทั้งเครื่อง ≈ 2.1 kg PETG (≈ 125 ชม.)": "whole machine ≈ 2.1 kg PETG (≈ 125 h)", "ภาพรวมเครื่อง v9.2 (ด้านหน้า-ซ้าย)": "v9.2 overview (front-left)", "ถังสต็อกกรด/NaOH อะคริลิกในถาดกันหก (เทใส่คอถังได้)": "Acrylic acid / NaOH stock tanks in the spill tray (pour in at the neck)", "ชุดโซลินอยด์ 3 ตัวหลังเครื่อง": "3-solenoid valve bank at the back", "หัวฉีดไล่เม็ดที่ฐานถังขึ้นรูป": "Flush jets in the chamber base", "ถาดอบ 60 °C + พัดลม": "60 °C drying tray + fan", "บอร์ดใหม่ในกล่องไฟ": "New boards in the electronics bay", "ถังไบโอชาร์ใหม่ทะลุฝาบน": "New biochar hopper through the top cover", "ขายึดเซนเซอร์ระดับ": "Level-sensor holders", "เลือกสูตรตามพืช": "Recipe by crop", "ปลูกอะไร ใช้สูตรไหน ใส่เท่าไร": "What you grow → which recipe, how much", "เลือกสูตร": "Recipe by crop", "เลือกพืช ชนิดดิน และวิธีปลูก แล้วดูได้ทันทีว่าควรตั้ง % ไบโอชาร์เท่าไร ต้องใส่เม็ดกี่กรัม และผลิตหนึ่งรอบใช้ได้กี่ต้น": "Pick the crop, soil and how you grow it: see the biochar % to set, how many grams of beads to use and how many plants one batch covers.","วิดีโอ": "Video", "จุดเด่น": "Features", "การทำงาน": "How it works", "แกลเลอรี": "Gallery", "จอควบคุม": "Touch screen", "สเปก": "Specs", "เปิดแดชบอร์ด →": "Open dashboard →", "โครงงานนักเรียน · รุ่น v8.9": "Student project · v8.9", "เครื่องผลิต": "Automatic ", "เม็ดไฮโดรเจล": "hydrogel bead", "ไคโตซาน–ไบโอชาร์ อัตโนมัติ": "maker — chitosan + biochar", "เติมวัตถุดิบ กดปุ่มเดียว เครื่องผสม หยดขึ้นรูปเม็ด แช่ ล้างจนเป็นกลาง แล้วเทลงถาดตากให้เองทั้งหมด ราว 9 ชั่วโมงต่อรอบโดยไม่ต้องเฝ้า": "Fill it, press one button: it mixes, drips the beads, cures them, rinses them to neutral and tips them onto the drying tray by itself — about 9 hours per batch, unattended.", "ดูการทำงาน (Simulation)": "Watch it work (Simulation)", "เครื่องทำอะไรบ้าง": "What it does", "หยดพร้อมกัน 12 เข็ม": "12 needles at once", "เม็ดขนาดสม่ำเสมอ": "uniform bead size", "ล้างจน pH 7.5": "Rinsed to pH 7.5", "วัดเองทุกรอบล้าง": "measured every rinse", "จอสัมผัส 7″ + เว็บ": "7″ touch screen + web", "ดู/สั่งงานได้ทั้งสองทาง": "watch and control from both", "สารละลายต่อรอบ": "solution per batch", "เข็มหยดพร้อมกัน": "needles dripping together", "≈ 9 ชม.": "≈ 9 h", "ต่อรอบ อัตโนมัติ": "per batch, automatic", "4 รอบ": "4 batches", "ถังผงเติมครั้งเดียว": "per powder refill", "บาท ค่าวัสดุทั้งเครื่อง": "THB of materials", "วิดีโอแนะนำ": "Intro video", "รู้จัก HK-Green-15 ใน 2 นาที": "HK-Green-15 in 2 minutes", "ออกแบบให้ทำงานแทนคน ตั้งแต่ผงจนเป็นเม็ด": "Built to do the work, from powder to beads", "ทุกขั้นตอนในสูตรของทีม (ไคโตซาน 6 % ในกรดอะซิติก 1 M + ไบโอชาร์ 2 % ของน้ำหนักกรดรวมไคโตซาน หยดลง NaOH 2 M) ถูกแปลงเป็นงานของเครื่อง": "Every step of the team's recipe (6 % chitosan in 1 M acetic acid + biochar at 2 % of the acid + chitosan weight, dripped into 2 M NaOH) became a machine task.", "ชั่งผงด้วยสกรู 2 ชุด": "Two dosing augers", "สกรูใหญ่ป้อนไคโตซาน สกรูมอเตอร์ N20 ป้อนไบโอชาร์ 2 % ของน้ำหนักกรด + ไคโตซาน (≈ 10.6 g ต่อรอบ)": "A big auger doses chitosan; an N20 micro-auger adds biochar at 2 % of the acid + chitosan weight (≈ 10.6 g per batch).", "กวนด้วยแม่เหล็ก": "Magnetic stirring", "ไม่มีแกนทะลุถัง ไม่รั่ว ล้างง่าย พัดลม 12 V หมุนแม่เหล็กใต้ถังผสมและถังขึ้นรูป": "No shaft through the tank — no leaks, easy cleaning. 12 V motors spin magnets under the mixing and forming tanks.", "ปั๊มรีดท่อคุมอัตราไหล ~1 mL/นาที/เข็ม ให้หยดเป็นเม็ด ไม่เป็นสาย": "A peristaltic pump keeps ~1 mL/min per needle, so it drips beads, not strings.", "ล้างจนเป็นกลางเอง": "Rinses to neutral by itself", "สเปรย์ล้าง รอสะเด็ด วัด pH น้ำที่ออก ทำซ้ำจนถึงเป้า ไม่ต้องยืนเช็กกระดาษ pH": "Spray, drain, measure the pH of the runoff, repeat until on target — no pH paper needed.", "ปลอดภัยไว้ก่อน": "Safety first", "E-stop ตัดไฟมอเตอร์ด้วยฮาร์ดแวร์ · เซนเซอร์ระดับ 3 จุดติดนอกถัง: กรดไม่พอไม่ยอมเริ่ม น้ำล้างหมดหรือถังน้ำทิ้งเต็มเครื่องจะรอ": "Hardware E-stop cuts motor power · 3 non-contact level sensors: no start without acid, waits when rinse water is low or the waste tank is full.", "สั่งงานได้หลายทาง": "Control it your way", "จอสัมผัส 7″ ภาษาไทยหน้าเครื่อง เว็บแดชบอร์ด และปุ่ม START/STOP บนแผงหน้า": "Thai 7″ touch screen on the machine, a web dashboard, and START/STOP buttons on the front panel.", "7 ขั้นตอน อัตโนมัติทั้งหมด": "7 steps, fully automatic", "ผู้ใช้แค่เติมวัตถุดิบแล้วกดเริ่ม เครื่องจะเดินตามลำดับนี้เอง": "Fill the materials and press start — the machine runs this sequence on its own.", "ป้อนผง": "Dose", "ชั่งไคโตซาน + ไบโอชาร์ลงกรด": "chitosan + biochar into the acid", "~1 นาที": "~4 min", "กวนละลาย": "Dissolve", "จนเป็นเนื้อเดียว": "until uniform", "2 ชม.": "2 h", "หยดเป็นเม็ด": "Drip", "12 เข็มลง NaOH 2 M": "12 needles into 2 M NaOH", "40 นาที": "40 min", "แช่": "Cure", "ให้เม็ดแข็งแรง": "beads harden", "6 ชม.": "6 h", "ปล่อยน้ำ": "Drain", "เม็ดลงตะกร้า น้ำลงถังทิ้ง": "beads to basket, liquid to waste", "1 นาที": "1 min", "ล้าง": "Rinse", "วนจน pH ≤ 7.5": "repeat until pH ≤ 7.5", "~7 นาที": "~7 min", "เทลงถาดตาก": "Tip onto tray", "เซอร์โวพลิกตะกร้า": "servo tips the basket", "5 วิ": "5 s", "อยากเห็นของจริงขยับ?": "Want to see it move?", "ดูโมเดล 3 มิติเดินเครื่องครบทุกขั้นใน 1 นาที กล้องหมุนตามจุดสำคัญให้เอง พร้อมคำอธิบาย": "Watch the 3D model run a whole batch in one minute — the camera follows the key moments, with short explanations.", "เปิด Simulation": "Open Simulation", "ทุกชิ้นส่วนออกแบบจริงใน Fusion": "Every part designed in Fusion", "ภาพเรนเดอร์จากโมเดล CAD ที่ใช้สั่งพิมพ์และตัดเลเซอร์จริง แตะเพื่อดูภาพใหญ่": "Renders of the same CAD model used for 3D printing and laser cutting. Tap to enlarge.", "จอควบคุม 7″": "7″ touch screen", "ใช้ง่าย ภาษาไทยทั้งหมด": "Simple, fully in Thai", "วงแหวนความคืบหน้า": "Progress ring", "เห็นทันทีว่าไปถึงไหน เหลือเวลาเท่าไร": "see at a glance where it is and how long is left", "บอกว่าต้องทำอะไรต่อ": "Tells you what to do next", "พร้อมเช็กลิสต์วัตถุดิบก่อนเริ่มทุกครั้ง": "with a material checklist before every start", "แก้สูตรได้หน้าเครื่อง": "Edit the recipe on the machine", "ปริมาณผง เวลา pH เป้าหมาย ด้วยปุ่ม − / +": "powder, times and target pH with − / + buttons", "ปรับเทียบ pH 2 จุด": "Two-point pH calibration", "จุ่มบัฟเฟอร์ pH 7 และ 4 แล้วกดปุ่มเดียว": "dip in pH 7 and pH 4 buffers, one button each", "ข้อมูลเครื่อง": "Machine data", "ขนาด (กว้าง × ลึก × สูง)": "Size (W × D × H)", "≈ 85 × 38 × 99 ซม.": "≈ 85 × 38 × 99 cm", "โครงสร้าง": "Frame", "อลูมิเนียม 2020 + แผ่น PP / อะคริลิก": "2020 aluminium + PP / acrylic panels", "ตัวควบคุม": "Controller", "Arduino Mega 2560 + แผ่นชิลด์ PCB": "Arduino Mega 2560 + custom shield PCB", "หน้าจอ": "Display", "ESP32-S3 7″ จอสัมผัส 800×480": "ESP32-S3 7″ touch, 800×480", "ไฟเลี้ยง": "Power", "ตัวขับมอเตอร์": "Motor drivers", "ปริมาณต่อรอบ": "Per batch", "กรด 500 mL · ไคโตซาน 30 g · ไบโอชาร์ 10.6 g": "acid 500 mL · chitosan 30 g · biochar 10.6 g", "ถังผง": "Hoppers", "ไคโตซาน ≈ 140 g · ไบโอชาร์ ≈ 45 g (4 รอบ)": "chitosan ≈ 140 g · biochar ≈ 45 g (4 batches)", "ชิ้นงานพิมพ์ 3 มิติ": "3D-printed parts", "39 ชิ้น PETG ≈ 1.5 kg": "39 parts, PETG ≈ 1.5 kg", "ค่าวัสดุ": "Material cost", "≈ 12,926 บาท": "≈ 12,926 THB", "ดูเพิ่มเติม": "More", "เข้าไปดูข้อมูลเชิงลึก": "Dig deeper", "แดชบอร์ด": "Dashboard", "ดูสถานะ สั่งเริ่ม/หยุด เร่งเวลาจำลอง และบันทึกผลทดลอง": "Live status, start/stop, fast simulation and the experiment log", "โมเดล 3 มิติ": "3D model", "หมุน ซูม คลิกดูชื่อชิ้นส่วน เติมวัตถุดิบและเดินเครื่องเอง": "Rotate, zoom, click parts, fill it and run it yourself", "เปิดโมเดล →": "Open model →", "รายงานและเอกสาร": "Report & documents", "ผังวงจร แผ่น PCB รายการวัสดุพร้อมราคา ผลวิเคราะห์ความเป็นไปได้": "Wiring diagram, PCB, priced bill of materials, feasibility study", "อ่านรายงาน →": "Read the report →", "HK-Green-15 · โครงงานเครื่องผลิตเม็ดไฮโดรเจลไคโตซาน–ไบโอชาร์ · ออกแบบด้วย Fusion, KiCad, Arduino": "HK-Green-15 · chitosan–biochar hydrogel bead machine · designed with Fusion, KiCad, Arduino", "แผงควบคุม: จอ 7″ + ปุ่ม START/STOP/E-stop": "Control panel: 7″ screen + START/STOP/E-stop", "ถังขึ้นรูป NaOH + กล่องหยด 12 เข็ม": "NaOH forming tank + 12-needle drip box", "ถังผงไคโตซาน เติมจากด้านบนเครื่อง": "Chitosan hopper, filled from the top", "ตะกร้าล้าง + ถาดตาก": "Rinse basket + drying tray", "ช่องอิเล็กทรอนิกส์": "Electronics bay", "มุมขวา": "Right side", "ด้านหน้า": "Front"};
+// TH / EN: every Thai text node with an entry in EN is swapped; choice kept in localStorage (?lang=en also works)
+const TH = new Map();
+function setLang(l) {
+  const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  for (let n; (n = w.nextNode());) {
+    if (!TH.has(n)) TH.set(n, n.nodeValue);
+    const th = TH.get(n), k = th.trim();
+    n.nodeValue = l === 'en' && EN[k] ? th.replace(k, EN[k]) : th;
+  }
+  document.querySelectorAll('[alt]').forEach((e) => { e.dataset.th = e.dataset.th || e.alt; e.alt = l === 'en' && EN[e.dataset.th] ? EN[e.dataset.th] : e.dataset.th; });
+  document.documentElement.lang = l === 'en' ? 'en' : 'th'; document.getElementById('lang').textContent = l === 'en' ? 'ไทย' : 'EN';
+  document.querySelectorAll('a[href^="app.html"]').forEach((a) => { const u = new URL(a.getAttribute('href'), location.href); if (l === 'en') u.searchParams.set('lang', 'en'); else u.searchParams.delete('lang'); a.href = u.pathname.split('/').pop() + u.search + u.hash; });
+  try { localStorage.setItem('hk15_lang', l); } catch (e) {}
+  window.LANG = l; window.dispatchEvent(new Event('hklang'));
+}
+let L0 = new URLSearchParams(location.search).get('lang'); try { L0 = L0 || localStorage.getItem('hk15_lang'); } catch (e) {}
+setLang(L0 === 'en' ? 'en' : 'th');
+document.getElementById('lang').onclick = () => setLang(window.LANG === 'en' ? 'th' : 'en');
+
+
+// light / dark — same key as the dashboard
+const osDark = () => matchMedia('(prefers-color-scheme: dark)').matches;
+function setTheme(t) { document.documentElement.dataset.theme = t; try { localStorage.setItem('theme', t); } catch (e) {} }
+try { setTheme(localStorage.getItem('theme') || (osDark() ? 'dark' : 'light')); } catch (e) {}
+document.getElementById('themeBtn').onclick = () => setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+
+// try the real screen: the ESP32 UI (WebAssembly) + the in-browser machine simulator
+document.getElementById('tryScr').onclick = async (e) => {
+  const b = e.currentTarget; b.disabled = true; b.innerHTML = '⏳ ' + (window.LANG === 'en' ? 'Loading…' : 'กำลังโหลด…');
+  try {
+    window.HK_STATIC = true;
+    await new Promise((ok, bad) => { const s = document.createElement('script'); s.src = 'static_mode.js'; s.onload = ok; s.onerror = bad; document.body.appendChild(s); });
+    await new Promise((ok, bad) => { const s = document.createElement('script'); s.src = 'screen.js'; s.onload = ok; s.onerror = bad; document.body.appendChild(s); });
+    const send = (o) => fetch('/api/cmd', { method: 'POST', body: JSON.stringify(o) });
+    const cv = document.getElementById('hkcanvas'); cv.hidden = false; document.getElementById('dimg').remove(); clearInterval(window.__dsT);
+    const scr = await window.HKScreen.mount(cv, send);
+    send({ cmd: 'sim', op: 'lvl', val: [1, 1, 0] }); send({ cmd: 'sim', op: 'speed', val: 600 });
+    new EventSource('/events').onmessage = (ev) => { const m = JSON.parse(ev.data); if (m.t === 'rig') scr.rig(m); };
+    b.remove(); document.getElementById('ddots').remove(); document.getElementById('tryNote').hidden = false;
+  } catch (err) { b.textContent = 'โหลดจอไม่ได้'; }
+};
+// hero: render → live 3D on demand
+document.getElementById('spin3d').onclick = async (e) => {
+  const b = e.currentTarget, host = document.getElementById('v3d'), bar = document.getElementById('v3bar');
+  if (host.classList.contains('on')) return;
+  b.disabled = true;
+  try {
+    const { mount } = await import('./landing3d.js');
+    await mount(host, (f) => { bar.style.width = Math.round(f * 100) + '%'; });
+    host.classList.add('on'); document.querySelector('.shot').classList.add('live');
+    b.innerHTML = '<i>👆</i> ' + (window.LANG === 'en' ? 'Drag to rotate' : 'ลากเพื่อหมุน');
+  } catch (err) { b.textContent = 'โหลดโมเดลไม่ได้'; }
+};
+addEventListener('scroll', () => document.getElementById('nav').classList.toggle('scrolled', scrollY > 10), { passive: true });
+</script>
+<script src="pwa.js"></script>
+<script src="crops.js"></script>
+<script>HKCrops.mount(document.getElementById('cropTool'));</script>
+</body>
+</html>

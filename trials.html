@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#10b981"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<title>แผนการทดลองดินและพืช</title>
+<meta name="description" content="แผนการทดลองเม็ดไฮโดรเจลไคโตซาน–ไบโอชาร์ในดิน 3 ชนิด และกับพืชเศรษฐกิจไทย พร้อมผังสุ่มกระถางและแบบบันทึกผล">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f7f8ff; --panel: #fff; --panel2: #f1f3ff; --line: #e6e8f5; --text: #1d1b3a; --muted: #5d6180;
+  --accent: #10b981; --accent2: #22c3a6; --sky: #5b8cff; --grape: #8b5cf6; --sun: #ffc23d; --bad: #ef4444; --char: #3a3a46;
+  --shadow: 0 2px 4px rgba(60, 50, 140, .04), 0 14px 34px rgba(60, 50, 140, .08); --r: 22px;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #13122a; --panel: #1c1b38; --panel2: #25244a; --line: #302f58; --text: #eeeefe; --muted: #a3a2cc; --char: #c9c9da; --shadow: 0 1px 2px rgba(0,0,0,.3); } }
+:root[data-theme="dark"] { --bg: #13122a; --panel: #1c1b38; --panel2: #25244a; --line: #302f58; --text: #eeeefe; --muted: #a3a2cc; --char: #c9c9da; --shadow: 0 1px 2px rgba(0,0,0,.3); }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; overflow-wrap: break-word; background: var(--bg); color: var(--text); font: 17px/1.7 "Anuphan", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+a { color: var(--sky); }
+.wrap { max-width: 980px; margin: 0 auto; padding: 0 16px; min-width: 0; }
+html { overflow-x: hidden; }
+td:first-child { min-width: 92px; }
+nav { position: sticky; top: 0; z-index: 20; backdrop-filter: blur(14px); background: color-mix(in srgb, var(--bg) 85%, transparent); border-bottom: 1px solid var(--line); }
+nav .wrap { display: flex; align-items: center; gap: 10px; height: 60px; }
+.brand { display: flex; align-items: center; gap: 9px; font-weight: 700; color: var(--text); text-decoration: none; white-space: nowrap; }
+.logo { width: 34px; height: 34px; border-radius: 12px; display: grid; place-items: center; background: linear-gradient(135deg, var(--accent), var(--sky)); }
+.links { display: flex; gap: 2px; margin-left: auto; overflow-x: auto; scrollbar-width: none; min-width: 0; }
+.links a { white-space: nowrap; padding: 6px 11px; border-radius: 999px; color: var(--muted); font-size: 15px; text-decoration: none; }
+.links a:hover { background: var(--panel2); color: var(--text); }
+.tbtn { border: 0; cursor: pointer; font: inherit; font-weight: 700; font-size: 14px; padding: 7px 11px; border-radius: 999px; background: var(--panel2); color: var(--text); }
+header { padding: 34px 0 10px; }
+h1 { font-size: clamp(28px, 6vw, 44px); line-height: 1.2; margin: 0 0 10px; letter-spacing: -.01em; }
+h1 em { font-style: normal; background: linear-gradient(135deg, var(--accent), var(--sky)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.lead { color: var(--muted); font-size: 18px; margin: 0 0 18px; max-width: 720px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; }
+.chip { font-size: 13px; padding: 4px 11px; border-radius: 999px; background: var(--panel); box-shadow: var(--shadow); color: var(--muted); }
+section { padding: 26px 0 8px; }
+h2 { font-size: clamp(22px, 4.5vw, 30px); line-height: 1.3; margin: 0 0 6px; display: flex; gap: 10px; align-items: center; }
+h2 .ic { width: 42px; height: 42px; flex: none; border-radius: 14px; display: grid; place-items: center; font-size: 22px; background: var(--panel2); }
+h3 { font-size: 19px; margin: 18px 0 6px; }
+.sub { color: var(--muted); margin: 0 0 14px; }
+.card { background: var(--panel); border-radius: var(--r); box-shadow: var(--shadow); padding: 18px 20px; margin: 12px 0; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+ol.steps { list-style: none; counter-reset: s; padding: 0; margin: 6px 0; }
+ol.steps > li { counter-increment: s; position: relative; padding: 4px 0 12px 48px; }
+ol.steps > li::before { content: counter(s); position: absolute; left: 0; top: 2px; width: 34px; height: 34px; border-radius: 11px; display: grid; place-items: center;
+  font-weight: 700; color: #fff; background: linear-gradient(135deg, var(--accent), var(--accent2)); }
+ol.steps.char > li::before { background: linear-gradient(135deg, #4b4b5c, #22222c); }
+ol.steps.shell > li::before { background: linear-gradient(135deg, #ff8a5c, #ff5e7a); }
+b.k { color: var(--accent); }
+.warn { border-left: 5px solid var(--bad); background: color-mix(in srgb, var(--bad) 8%, var(--panel)); }
+.tip { border-left: 5px solid var(--sun); background: color-mix(in srgb, var(--sun) 10%, var(--panel)); }
+.ok { border-left: 5px solid var(--accent); background: color-mix(in srgb, var(--accent) 8%, var(--panel)); }
+.src { font-size: 13px; color: var(--muted); margin-top: 8px; }
+table { width: 100%; border-collapse: collapse; font-size: 15px; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--muted); font-weight: 600; font-size: 14px; }
+.tw { overflow-x: auto; }
+.calc label { display: block; font-size: 14px; color: var(--muted); margin: 8px 0 3px; }
+.calc input { width: 100%; font: inherit; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel2); color: var(--text); }
+.out { margin-top: 12px; padding: 12px 14px; border-radius: 14px; background: var(--panel2); font-weight: 600; min-height: 50px; }
+.pass { color: var(--accent); } .fail { color: var(--bad); }
+.flow { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 6px 0 4px; font-size: 14px; }
+.flow span { background: var(--panel2); padding: 5px 10px; border-radius: 10px; }
+.flow i { font-style: normal; color: var(--muted); }
+.hero-ill { margin: 8px 0 0; background: var(--panel); border-radius: var(--r); box-shadow: var(--shadow); padding: 10px 8px 4px; }
+.hero-ill svg { width: 100%; height: auto; display: block; }
+.split { display: grid; grid-template-columns: 220px 1fr; gap: 14px; align-items: start; }
+.kiln { margin: 0; } .kiln svg { width: 100%; height: auto; }
+@media (max-width: 640px) { .split { grid-template-columns: 1fr; } .kiln { max-width: 220px; margin: 0 auto; } }
+.photo2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin: 10px 0; }
+.ph { margin: 0; background: var(--panel); border-radius: var(--r); box-shadow: var(--shadow); overflow: hidden; }
+.ph img { width: 100%; height: 220px; object-fit: cover; display: block; background: #fff; }
+.ph figcaption { font-size: 14px; color: var(--muted); padding: 8px 12px 10px; }
+img.chart { width: 100%; height: auto; display: block; border-radius: 12px; background: #fff; margin: 8px 0; }
+.grid4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin-top: 8px; }
+.mini { background: var(--panel2); border-radius: 14px; padding: 10px 12px; font-size: 15px; }
+.mini b { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 9px; margin-right: 6px; color: #fff; background: linear-gradient(135deg, var(--accent), var(--sky)); }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin: 12px 0 4px; }
+.stat { background: var(--panel); border-radius: 18px; box-shadow: var(--shadow); padding: 12px 16px; }
+.stat b { display: block; font-size: 30px; line-height: 1.1; background: linear-gradient(135deg, var(--accent), var(--sky)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.stat span { font-size: 14px; color: var(--muted); }
+footer { color: var(--muted); font-size: 14px; padding: 30px 0 40px; border-top: 1px solid var(--line); margin-top: 30px; }
+@media print { nav, .calc, .tbtn, #community .grid4 { display: none !important; } body { background: #fff; font-size: 13px; }
+  .card, .hero-ill, .stat, .ph { box-shadow: none; border: 1px solid #ddd; break-inside: avoid; } section { break-inside: auto; } h2 { break-after: avoid; } }
+.chain { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr; align-items: stretch; gap: 6px; }
+.st { border-radius: 18px; padding: 14px 10px; text-align: center; font-size: 15px; color: #1d1b3a; }
+.st b { display: block; font-size: 17px; margin: 2px 0 4px; } .st .e { font-size: 30px; display: block; }
+.arw { display: grid; place-items: center; color: var(--accent); font-size: 26px; font-weight: 800; }
+@media (max-width: 760px) { .chain { grid-template-columns: 1fr; } .arw { transform: rotate(90deg); height: 26px; } }
+.money { margin-top: 12px; border: 2px dashed #e5484d; border-radius: 16px; padding: 10px 14px; color: #e5484d; font-weight: 600; text-align: center; }
+.inc { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-top: 10px; }
+.inc div { background: color-mix(in srgb, #e5484d 9%, var(--panel)); border-radius: 16px; padding: 12px 14px; }
+.inc b { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 9px; background: #e5484d; color: #fff; margin-right: 8px; }
+.canvas { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+.cv { background: var(--panel); border-radius: 18px; box-shadow: var(--shadow); padding: 14px 16px; font-size: 15.5px; }
+.cv h3 { margin: 0 0 4px; font-size: 17px; color: var(--accent); }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+.stat { background: var(--panel); border-radius: 18px; box-shadow: var(--shadow); padding: 12px 16px; }
+.stat b { display: block; font-size: 30px; line-height: 1.1; background: linear-gradient(135deg, var(--accent), var(--sky)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.stat span { font-size: 14px; color: var(--muted); }
+.sdg { display: flex; flex-wrap: wrap; gap: 8px; } .sdg span { color: #fff; font-weight: 700; font-size: 14px; border-radius: 10px; padding: 6px 12px; }
+.prob li { margin: 4px 0; } .prob b { color: #e5484d; }
+.ph { margin: 0; } .ph img { width: 100%; border-radius: 16px; display: block; }
+.dl { display: inline-flex; gap: 8px; align-items: center; padding: 10px 18px; border-radius: 999px; background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #fff; font-weight: 700; text-decoration: none; }
+table.imp { width: 100%; border-collapse: collapse; font-size: 15px; } table.imp th, table.imp td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; } table.imp th { color: var(--muted); font-size: 14px; }
+.lb { display: block; font-size: 14px; color: var(--muted); margin: 8px 0 3px; }
+.in { width: 100%; font: inherit; padding: 9px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel2); color: var(--text); }
+.out2 { margin-top: 14px; padding: 12px 14px; border-radius: 14px; background: var(--panel2); font-weight: 600; line-height: 1.8; }
+.phd { display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: center; margin-bottom: 8px; }
+.phd .n { width: 46px; height: 46px; border-radius: 15px; display: grid; place-items: center; font-weight: 800; font-size: 20px; color: #fff; background: linear-gradient(135deg, var(--accent), var(--sky)); }
+table.t { width: 100%; border-collapse: collapse; font-size: 15px; } table.t th, table.t td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+table.t th { color: var(--muted); font-size: 14px; font-weight: 600; } .tw { overflow-x: auto; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; } .tags span { font-size: 14px; padding: 4px 11px; border-radius: 999px; background: var(--panel2); }
+.grid-pots { display: grid; gap: 6px; margin-top: 10px; }
+.pot { border-radius: 10px; padding: 6px 4px; text-align: center; font-size: 12px; line-height: 1.3; color: #1d1b3a; }
+.ctl { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0; }
+.ctl select, .ctl button { font: inherit; font-size: 15px; padding: 8px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel2); color: var(--text); cursor: pointer; }
+.ctl button.go { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #fff; border: 0; font-weight: 700; }
+.legend { display: flex; flex-wrap: wrap; gap: 10px; font-size: 13px; color: var(--muted); margin-top: 8px; } .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 4px; margin-right: 4px; vertical-align: -1px; }
+.sumg { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+.sc { display: block; text-decoration: none; color: var(--text); background: var(--panel); border-radius: var(--r); box-shadow: var(--shadow); padding: 18px 20px; transition: transform .2s; }
+.sc:hover { transform: translateY(-3px); }
+.sc b { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 12px; color: #fff; background: linear-gradient(135deg, var(--accent), var(--sky)); }
+.sc h3 { margin: 10px 0 4px; } .sc p { margin: 0; color: var(--muted); font-size: 15px; } .sc span { display: inline-block; margin-top: 10px; font-weight: 700; color: var(--accent); font-size: 15px; }
+.gantt { display: grid; grid-template-columns: 110px 1fr; gap: 8px 10px; align-items: center; font-size: 14px; }
+.gw { display: flex; justify-content: space-between; color: var(--muted); font-size: 12px; } .gl { color: var(--muted); }
+.gb { position: relative; height: 30px; background: var(--panel2); border-radius: 8px; }
+.gb i { position: absolute; top: 0; bottom: 0; border-radius: 8px; font-style: normal; color: #fff; font-size: 12.5px; font-weight: 600; display: flex; align-items: center; padding: 0 8px; white-space: nowrap; overflow: hidden; }
+@media (max-width: 640px) { .gantt { grid-template-columns: 84px 1fr; } }
+.refs { margin: 0; padding-left: 22px; } .refs li { margin: 0 0 14px; line-height: 1.6; font-size: 15px; } .refs a { overflow-wrap: anywhere; white-space: nowrap; }
+.ru { color: var(--muted); font-size: 14px; margin-top: 3px; } .ruse { display: inline-block; font-size: 12px; font-weight: 700; padding: 1px 8px; border-radius: 999px; background: var(--panel2); color: var(--accent); margin-right: 4px; }
+</style>
+<script src="farm_i18n.js"></script>
+<script src="site_nav.js" defer></script>
+<script src="trial_sim.js" defer></script>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="brand" href="index.html"><span class="logo">🫧</span>HK-Green-15</a>
+  <div class="links"></div>
+  <button class="tbtn" id="lang" title="ภาษา / Language" aria-label="ภาษา / Language">EN</button>
+  <button class="tbtn" id="themeBtn" title="สว่าง / มืด" aria-label="สว่าง / มืด">◐</button>
+</div></nav>
+
+<header class="wrap">
+  <div class="chips"><span class="chip">🔬 แผนการทดลองระยะถัดไป</span><span class="chip">ยังไม่ได้เริ่มทดลอง</span></div>
+  <h1>เม็ดไฮโดรเจลช่วยดิน<em>ชนิดไหน</em><br>และพืชเศรษฐกิจชนิดใดได้จริง?</h1>
+  <p class="lead">ต่อยอดจากผลในกระถางที่ยังไม่มีพืช ไปทดลองกับดิน 3 ชนิดที่พบในไทย และปลูกพืชเศรษฐกิจภายใต้การให้น้ำน้อย แบ่งเป็น 3 การทดลองที่ทำต่อเนื่องกัน</p>
+</header>
+<main class="wrap">
+
+<section id="summary"><h2><span class="ic">📋</span>สรุปแผนการทดลอง</h2>
+  <p class="sub">3 การทดลองเริ่มพร้อมกันได้ ใช้เวลารวมราว 12 สัปดาห์ และใช้กระถางทั้งหมด 45 ใบ</p>
+  <div class="sumg">
+    <a class="sc" href="#t1"><b>1</b><h3>ดินอุ้มน้ำได้แค่ไหน</h3><p>ดิน 3 ชนิด × 3 ตำรับ × 3 ซ้ำ</p><span>27 กระถาง · 4 สัปดาห์</span></a>
+    <a class="sc" href="#t2"><b>2</b><h3>พริกรอดไหมเมื่อน้ำน้อย</h3><p>3 ตำรับ × รดน้ำ 2 ระดับ × 3 ซ้ำ</p><span>18 กระถาง · 10 สัปดาห์</span></a>
+    <a class="sc" href="#t3"><b>3</b><h3>เม็ดย่อยสลายเร็วแค่ไหน</h3><p>ดิน 2 ชนิด × เก็บ 5 ครั้ง × 3 ซ้ำ</p><span>30 ถุงตาข่าย · 12 สัปดาห์</span></a>
+  </div>
+  <div class="card" style="margin-top:16px"><h3>ไทม์ไลน์</h3>
+    <div class="gantt">
+      <div class="gl"></div><div class="gw"><span>0</span><span>2</span><span>4</span><span>6</span><span>8</span><span>10</span><span>12</span></div>
+      <div class="gl">การทดลองที่ 1</div><div class="gb"><i style="left:0;width:33.3%;background:#34d399">ชั่งทุกวัน</i></div>
+      <div class="gl">การทดลองที่ 2</div><div class="gb"><i style="left:0;width:16.7%;background:#bbf7d0;color:#14532d">ตั้งตัว</i><i style="left:16.7%;width:66.6%;background:#10b981">ให้น้ำ 2 ระดับ</i></div>
+      <div class="gl">การทดลองที่ 3</div><div class="gb"><i style="left:0;width:100%;background:#60a5fa">ขุดชั่งสัปดาห์ 0 · 2 · 4 · 8 · 12</i></div>
+    </div><p class="src">ตัวเลขด้านบนคือสัปดาห์</p></div>
+  <div class="card"><h3>สิ่งที่ต้องเตรียม</h3><div class="tw"><table class="t">
+    <tr><th>รายการ</th><th>จำนวน</th><th>หมายเหตุ</th></tr>
+    <tr><td>กระถาง 6 นิ้ว มีรูระบาย</td><td>45 ใบ</td><td>การทดลองที่ 1 ใช้ 27 ใบ การทดลองที่ 2 ใช้ 18 ใบ</td></tr>
+    <tr><td>ดินทราย / ดินร่วน</td><td>อย่างละ 9 กก.</td><td>การทดลองที่ 1 (กระถางละ 1 กก.) และเผื่อสำหรับการทดลองที่ 3</td></tr>
+    <tr><td>ดินร่วนปนทราย</td><td>63 กก.</td><td>การทดลองที่ 1 จำนวน 9 กก. และการทดลองที่ 2 จำนวน 54 กก. (กระถางละ 3 กก.)</td></tr>
+    <tr><td>เม็ดไบโอชาร์ 2% (แห้ง)</td><td>≈ 330 ก.</td><td>การทดลองที่ 1 จำนวน 90 ก. · การทดลองที่ 2 จำนวน 180 ก. · การทดลองที่ 3 จำนวน 60 ก. ต้องผลิตหลายรอบ (รอบละไม่เกินราว 40 ก.)</td></tr>
+    <tr><td>สารอุ้มน้ำทางการค้า</td><td>1 ถุง</td><td>ใช้ตามอัตราบนฉลาก</td></tr>
+    <tr><td>ต้นกล้าพริกขี้หนู</td><td>22 ต้น</td><td>ใช้ 18 ต้น เผื่อสำรอง 4 ต้น เลือกขนาดใกล้เคียงกัน</td></tr>
+    <tr><td>ถุงตาข่ายไนลอน</td><td>30 ใบ</td><td>การทดลองที่ 3</td></tr>
+    <tr><td>เครื่องชั่ง · เครื่องวัดความชื้นดิน · เครื่องวัด pH/EC · เทอร์โมมิเตอร์</td><td>อย่างละ 1</td><td>ใช้เครื่องเดิมตลอดการทดลอง</td></tr>
+  </table></div></div>
+  <div class="card"><h3>เอกสารอ้างอิงที่ใช้ออกแบบการทดลอง</h3>
+  <p class="src" style="margin-top:0">งานวิจัยตีพิมพ์ในวารสารวิชาการที่ผ่านการพิจารณาโดยผู้ทรงคุณวุฒิ ตรวจ DOI กับ Crossref แล้ว (ต.ค. 2569) แต่ละรายการบอกว่าใช้กับการทดลองส่วนไหน</p>
+  <ol class="refs">
+<li><b>Edeh et al. (2020).</b> A meta-analysis on biochar’s effects on soil water properties. <i>Science of the Total Environment, 714, 136857</i> <a href="https://doi.org/10.1016/j.scitotenv.2020.136857" target="_blank" rel="noopener">doi:10.1016/j.scitotenv.2020.136857</a><div class="ru"><span class="ruse">การทดลองที่ 1</span> งานวิเคราะห์รวมหลายงานวิจัย พบว่าไบโอชาร์ช่วยดินกักเก็บน้ำ และผลขึ้นกับเนื้อดิน (ดินทรายได้ประโยชน์ชัดกว่า) จึงทดลองแยกตามชนิดดิน</div></li>
+<li><b>Shahid et al. (2012).</b> Improvement in the water retention characteristics of sandy loam soil using a superabsorbent hydrogel nanocomposite. <i>Molecules, 17, 9397–9412</i> <a href="https://doi.org/10.3390/molecules17089397" target="_blank" rel="noopener">doi:10.3390/molecules17089397</a><div class="ru"><span class="ruse">การทดลองที่ 1 · 2</span> ไฮโดรเจลเพิ่มความชื้นของดินร่วนปนทรายและทำให้ต้นกล้าเหี่ยวช้าลง เป็นแนวทางวัดความชื้นและวันที่เริ่มเหี่ยว</div></li>
+<li><b>Ismail (2010).</b> Influence of deficit irrigation on water use efficiency and bird pepper production (Capsicum annuum L.). <i>J. King Abdulaziz Univ.: Met., Env. & Arid Land Agric. Sci., 21(2), 29–43</i> <a href="https://doi.org/10.4197/Met.21-2.3" target="_blank" rel="noopener">doi:10.4197/Met.21-2.3</a><div class="ru"><span class="ruse">การทดลองที่ 2</span> พริกนกไวต่อการขาดน้ำ และการลดน้ำทำให้ผลผลิตลดลง จึงเลือกพริกเป็นพืชทดสอบ และวัดประสิทธิภาพการใช้น้ำ</div></li>
+<li><b>Zamljen et al. (2023).</b> Yield, enzymatic and metabolic response of two Capsicum cultivars to deficit irrigation and fertilization. <i>Chemical and Biological Technologies in Agriculture, 10, 129</i> <a href="https://doi.org/10.1186/s40538-023-00501-9" target="_blank" rel="noopener">doi:10.1186/s40538-023-00501-9</a><div class="ru"><span class="ruse">การทดลองที่ 2</span> การทดลองพริกในกระถางภายใต้การให้น้ำน้อย ใช้เป็นแนวทางตั้งระดับการให้น้ำ 2 ระดับ</div></li>
+<li><b>López-Velázquez et al. (2019).</b> Gelatin–chitosan–PVA hydrogels and their application in agriculture. <i>J. Chemical Technology & Biotechnology, 94, 3495–3504</i> <a href="https://doi.org/10.1002/jctb.5961" target="_blank" rel="noopener">doi:10.1002/jctb.5961</a><div class="ru"><span class="ruse">การทดลองที่ 3</span> ทดสอบการย่อยสลายของไฮโดรเจลที่มีไคโตซานด้วยการฝังในดิน เป็นแนวทางวิธีฝังเม็ดแล้วขุดขึ้นมาชั่ง</div></li>
+<li><b>Grabowska-Polanowska et al. (2022).</b> The benefits of synthetic or natural hydrogels application in agriculture: an overview. <i>Journal of Water and Land Development, 208–224</i> <a href="https://doi.org/10.24425/jwld.2021.139032" target="_blank" rel="noopener">doi:10.24425/jwld.2021.139032</a><div class="ru"><span class="ruse">ทั้งหมด</span> สรุปประโยชน์ของไฮโดรเจลสังเคราะห์และธรรมชาติต่อการเกษตร เป็นเหตุผลที่เทียบกับสารอุ้มน้ำทางการค้า (T4)</div></li>
+<li><b>Krasnopeeva et al. (2022).</b> Agricultural applications of superabsorbent polymer hydrogels. <i>International Journal of Molecular Sciences, 23, 15134</i> <a href="https://doi.org/10.3390/ijms232315134" target="_blank" rel="noopener">doi:10.3390/ijms232315134</a><div class="ru"><span class="ruse">ทั้งหมด</span> ทบทวนการใช้สารอุ้มน้ำในการเกษตรและข้อจำกัดเรื่องการย่อยสลาย จึงต้องมีการทดลองที่ 3</div></li>
+<li><b>Shu et al. (2025).</b> Chitosan-modified biochar for improving water retention in karst quarries. <i>Sustainability, 17, 4815</i> <a href="https://doi.org/10.3390/su17114815" target="_blank" rel="noopener">doi:10.3390/su17114815</a><div class="ru"><span class="ruse">การทดลองที่ 1</span> ไบโอชาร์ที่ปรับด้วยไคโตซานเพิ่มการอุ้มน้ำของดินเสื่อมโทรม สนับสนุนสมมติฐานของการทดลอง</div></li>
+<li><b>Pan et al. (2025).</b> Improving sustainable vegetable production with biochar and chitosan xerogel combination under water and fertilizer stress. <i>Horticulturae, 11, 1448</i> <a href="https://doi.org/10.3390/horticulturae11121448" target="_blank" rel="noopener">doi:10.3390/horticulturae11121448</a><div class="ru"><span class="ruse">การทดลองที่ 2</span> ไบโอชาร์ร่วมกับไคโตซานช่วยผักเจริญเติบโตภายใต้การขาดน้ำ สนับสนุนการทดสอบกับพืชจริง</div></li>
+<li><b>สำนักงานมาตรฐานผลิตภัณฑ์อุตสาหกรรม (2569).</b> มาตรฐานผลิตภัณฑ์ชุมชน ถ่านชีวภาพสำหรับปรับปรุงดิน มผช.1752/2569. <i></i> <div class="ru"><span class="ruse">การผลิตเม็ด</span> เกณฑ์คุณภาพไบโอชาร์ที่ใช้ทำเม็ด (ความชื้น ≤ 20%, pH ≥ 7)</div></li>
+<li><b>ผลทดลองของทีม (2569).</b> การพองตัวของเม็ด 4 สูตร และความชื้นดิน 14 วันในกระถาง. <i></i> <a href="learn.html#bead">หน้าคลังความรู้</a><div class="ru"><span class="ruse">ทั้งหมด</span> สูตรไบโอชาร์ 2% ดีที่สุด จึงใช้เป็นตำรับ T3 และใช้ข้อมูลนี้ตั้งค่าแปลงทดลองเสมือน</div></li>
+  </ol></div>
+</section>
+
+<section><div class="card"><h3 style="margin-top:0">คำถามวิจัย</h3><ol style="margin:0;padding-left:22px">
+  <li>เม็ดไฮโดรเจลไคโตซาน–ไบโอชาร์ช่วยให้ดินแต่ละชนิดเก็บความชื้นได้นานขึ้นแค่ไหน และอัตราใส่เท่าไรเหมาะสม</li>
+  <li>เมื่อให้น้ำน้อย พืชเศรษฐกิจที่ปลูกในดินผสมเม็ดรอดและเติบโตดีกว่าดินปกติหรือไม่ เทียบกับสารอุ้มน้ำทางการค้า</li>
+  <li>เม็ดย่อยสลายในดินเร็วแค่ไหน</li></ol>
+  <p class="src">สมมติฐาน: ดินทรายจะได้ประโยชน์มากที่สุด เพราะอุ้มน้ำได้น้อยที่สุด และเม็ดสูตรไบโอชาร์ 2% จะให้ผลใกล้เคียงสารอุ้มน้ำทางการค้า แต่ย่อยสลายได้</p></div></section>
+
+<section id="sim"><div class="card"><h2 style="margin:0 0 4px">🧪 แปลงทดลองเสมือน</h2>
+  <p class="sub" style="margin:0">ลองก่อนลงมือจริง: เลือกพืชและรอบรดน้ำ แล้วกดเล่นดูความชื้นดินและสภาพพืชในกระถางแต่ละแบบทีละวัน</p>
+  <div id="simbox" style="margin-top:10px"></div>
+  <p class="src">แบบจำลองอย่างง่าย อัตราการแห้งของดินร่วนปรับจากผลทดลองจริงของทีม (14 วัน) ส่วนดินชนิดอื่น สารอุ้มน้ำในตลาด ความชื้นที่ทำให้พืชเหี่ยว การเติบโต และสภาพอากาศแต่ละฤดู (โอกาสฝนตก ความแรงแดด) เป็นค่าสมมติ ใช้วางแผนและอธิบายแนวคิดเท่านั้น ไม่ใช่ผลทดลองจริง ต้องยืนยันด้วยการทดลองด้านบน</p>
+</div></section>
+
+<section id="t1"><div class="card"><div class="phd"><span class="n">1</span><div>
+  <h2 style="margin:0">การอุ้มน้ำในดิน 3 ชนิด (ไม่ปลูกพืช) · 4 สัปดาห์</h2>
+  <div class="tags"><span>ดิน 3 ชนิด</span><span>3 ตำรับ</span><span>3 ซ้ำ</span><span>27 กระถาง</span></div></div></div>
+  <div class="tw"><table class="t">
+    <tr><th>ปัจจัย</th><th>ระดับ</th></tr>
+    <tr><td>ชนิดดิน</td><td>ดินทราย · ดินร่วนปนทราย (พบมากในภาคอีสาน) · ดินร่วน (ระบุแหล่งที่เก็บและชุดดินถ้าทราบ)</td></tr>
+    <tr><td>ตำรับ</td><td>T0 ไม่ใส่ · T3 เม็ดไบโอชาร์ 2% อัตรา 10 ก./ดิน 1 กก. · T4 สารอุ้มน้ำทางการค้า ตามอัตราบนฉลาก</td></tr>
+  </table></div>
+  <h3>วิธีทำ</h3><ol class="steps">
+    <li>ร่อนดินผ่านตะแกรง 2 มม. ผึ่งให้แห้ง ชั่งดินกระถางละ 1.0 กก. เท่ากันทุกกระถาง (กระถาง 6 นิ้ว มีรูระบาย)</li>
+    <li>คลุกเม็ดกับดินให้ทั่วตามตำรับ รดน้ำจนน้ำไหลออกก้นกระถาง ทิ้งไว้ 2 ชั่วโมงให้สะเด็ด แล้วชั่งน้ำหนักเริ่มต้น</li>
+    <li>วางกระถางตามผังสุ่ม (ด้านล่าง) ในที่ร่ม ไม่โดนฝน บันทึกอุณหภูมิและความชื้นอากาศทุกวัน</li>
+    <li>ชั่งน้ำหนักกระถางทุกวันเวลาเดิม และวัดความชื้นที่ลึก 5 ซม. ด้วยเครื่องวัดเดิมทุกครั้ง จนครบ 28 วัน</li></ol>
+  <h3>สิ่งที่วัด</h3><p style="margin:0">ความชื้นดินโดยน้ำหนัก (คำนวณจากน้ำหนักที่หายไป) · จำนวนวันจนความชื้นต่ำกว่า 10% · pH และค่าการนำไฟฟ้า (EC) ของดินก่อนและหลังทดลอง</p>
+</div></section>
+
+<section id="t2"><div class="card"><div class="phd"><span class="n">2</span><div>
+  <h2 style="margin:0">ปลูกพืชเศรษฐกิจภายใต้การให้น้ำน้อย · 8 สัปดาห์</h2>
+  <div class="tags"><span>พืช 1 ชนิด</span><span>ดิน 1 ชนิด</span><span>3 ตำรับ</span><span>น้ำ 2 ระดับ</span><span>3 ซ้ำ</span><span>18 กระถาง</span></div></div></div>
+  <div class="tw"><table class="t">
+    <tr><th>ปัจจัย</th><th>ระดับ</th><th>เหตุผล</th></tr>
+    <tr><td>พืช</td><td>พริกขี้หนู</td><td>พืชเศรษฐกิจ โตเร็ว เห็นผลใน 8 สัปดาห์ (รอบถัดไป: ข้าวโพด กล้าทุเรียน)</td></tr>
+    <tr><td>ดิน</td><td>ดินร่วนปนทราย</td><td>ดินที่พบมากในพื้นที่แล้ง และคาดว่าเห็นผลชัด (ปรับตามผลการทดลองที่ 1)</td></tr>
+    <tr><td>ตำรับ</td><td>T0 ไม่ใส่ · T3 เม็ดไบโอชาร์ 2% (หรืออัตราที่ดีที่สุดจากการทดลองที่ 1) · T4 สารอุ้มน้ำทางการค้า</td><td>เทียบกับทั้งดินปกติและสินค้าในตลาด</td></tr>
+    <tr><td>การให้น้ำ</td><td>W1 ปกติ ทุก 2 วัน · W2 น้อย ทุก 6 วัน (ปริมาณต่อครั้งเท่ากัน)</td><td>จำลองฝนทิ้งช่วง</td></tr>
+  </table></div>
+  <h3>วิธีทำ</h3><ol class="steps">
+    <li>ใช้กล้าอายุและขนาดใกล้เคียงกัน กระถางละ 1 ต้น ดิน 3 กก. ใส่ปุ๋ยรองพื้นเท่ากันทุกกระถาง</li>
+    <li>2 สัปดาห์แรกให้น้ำปกติทุกกระถางให้ตั้งตัว แล้วเริ่มแยกการให้น้ำตาม W1/W2 จดปริมาณน้ำที่ให้ทุกครั้ง</li>
+    <li>วางตามผังสุ่มแบบบล็อก (ซ้ำละ 1 บล็อก) สลับตำแหน่งในบล็อกทุกสัปดาห์ ลดผลจากแดดไม่เท่ากัน</li></ol>
+  <h3>สิ่งที่วัด</h3><p style="margin:0">อัตรารอด · จำนวนวันจนเริ่มเหี่ยว · ความสูงและจำนวนใบทุกสัปดาห์ · น้ำหนักสดและแห้งของต้นเมื่อสิ้นสุด · ผลผลิต (ถ้ามี) · ประสิทธิภาพการใช้น้ำ = น้ำหนักแห้ง ÷ ปริมาณน้ำที่ให้ทั้งหมด</p>
+</div></section>
+
+<section id="t3"><div class="card"><div class="phd"><span class="n">3</span><div>
+  <h2 style="margin:0">การย่อยสลายของเม็ดในดิน · 12 สัปดาห์</h2>
+  <div class="tags"><span>ดิน 2 ชนิด</span><span>เก็บ 5 ครั้ง</span><span>3 ซ้ำ</span><span>30 ถุง</span></div></div></div>
+  <p style="margin:6px 0 0">บรรจุเม็ดแห้งที่ชั่งน้ำหนักแล้ว 2 ก. ในถุงตาข่ายไนลอน ฝังลึก 5 ซม. ในดิน 2 ชนิด รดน้ำสม่ำเสมอ ขุดขึ้นมาที่สัปดาห์ 0, 2, 4, 8, 12 ล้างเบา ๆ อบ 60 °C แล้วชั่ง คำนวณร้อยละน้ำหนักที่เหลือ และถ่ายรูปเม็ดทุกครั้ง</p>
+</div></section>
+
+<section id="layout"><div class="card"><h2 style="margin:0 0 4px">🎲 สร้างผังสุ่มกระถาง</h2>
+  <p class="sub" style="margin:0">สุ่มตำแหน่งกระถางในแต่ละบล็อก (1 บล็อก = 1 ซ้ำ) พิมพ์ไปติดหน้าโต๊ะวางกระถางได้</p>
+  <div class="ctl"><select id="exp"><option value="1">การทดลองที่ 1 (27 กระถาง)</option><option value="2">การทดลองที่ 2 (18 กระถาง)</option></select>
+    <button class="go" id="rnd">สุ่มผังใหม่</button><button id="csv">⬇ แบบบันทึกผล (CSV)</button></div>
+  <div id="plan"></div><div class="legend" id="leg"></div></div></section>
+
+<section><div class="card"><h3 style="margin-top:0">การวิเคราะห์ผล</h3><ul style="margin:0;padding-left:20px">
+  <li>รายงานค่าเฉลี่ย ± ส่วนเบี่ยงเบนมาตรฐาน ทุกตำรับ</li>
+  <li>การทดลองที่ 1: วิเคราะห์ความแปรปรวนสองทาง (ชนิดดิน × ตำรับ) แล้วเปรียบเทียบรายคู่ด้วย Tukey</li>
+  <li>การทดลองที่ 2: วิเคราะห์สองปัจจัย (ตำรับ × น้ำ) ในแผนบล็อกสุ่มสมบูรณ์ (RCBD)</li>
+  <li>เน้นดูว่าภายใต้น้ำน้อย (W2) ตำรับเม็ดดีกว่า T0 หรือไม่ และใกล้เคียง T4 แค่ไหน</li></ul>
+  <p class="src">ขนาดกระถาง อัตราใส่ และรอบให้น้ำเป็นค่าตั้งต้นที่ทีมปรับได้ ควรทดลองนำร่องเล็ก ๆ 1–2 สัปดาห์ก่อน เพื่อตั้งรอบให้น้ำ W2 ให้พืชเครียดแต่ไม่ตายหมด</p></div></section>
+</main>
+<footer class="wrap">HK-Green-15 · แผนการทดลองดินและพืช · <a href="index.html">หน้าแรก</a> · <a href="learn.html">คลังความรู้</a></footer>
+<script>
+(function () {
+  const T = (th, en) => (window.tr ? window.tr(th, en) : th);
+  const SOIL1 = [['S1', 'ทราย', 'Sand'], ['S2', 'ร่วนปนทราย', 'Sandy loam'], ['S3', 'ร่วน', 'Loam']];
+  const TRT1 = [['T0', '#e5e7eb'], ['T3', '#34d399'], ['T4', '#bfdbfe']];
+  const SOIL2 = [['S2', 'ร่วนปนทราย', 'Sandy loam']], TRT2 = [['T0', '#e5e7eb'], ['T3', '#34d399'], ['T4', '#bfdbfe']], W = ['W1', 'W2'];
+  const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  let rows = [];
+  function make() {
+    const e = document.getElementById('exp').value, plan = document.getElementById('plan'); rows = []; plan.innerHTML = '';
+    for (let b = 1; b <= 3; b++) {
+      let units = [];
+      if (e === '1') SOIL1.forEach((s) => TRT1.forEach((t) => units.push({ s, t })));
+      else SOIL2.forEach((s) => TRT2.forEach((t) => W.forEach((w) => units.push({ s, t, w }))));
+      shuffle(units);
+      const h = document.createElement('div'); h.innerHTML = '<b>' + T('บล็อก ', 'Block ') + b + '</b>';
+      const g = document.createElement('div'); g.className = 'grid-pots'; const narrow = innerWidth < 640; g.style.gridTemplateColumns = 'repeat(' + (narrow ? 3 : (e === '1' ? 9 : 6)) + ', minmax(0, 1fr))';
+      units.forEach((u, i) => {
+        const id = 'B' + b + '-' + String(i + 1).padStart(2, '0'), d = document.createElement('div'); d.className = 'pot'; d.style.background = u.t[1];
+        d.innerHTML = '<b>' + (i + 1) + '</b><br>' + u.s[0] + ' ' + u.t[0] + (u.w ? '<br>' + u.w : '');
+        g.appendChild(d); rows.push([id, b, i + 1, u.s[0], T(u.s[1], u.s[2]), u.t[0], u.w || '']);
+      });
+      plan.appendChild(h); plan.appendChild(g); h.style.marginTop = '10px';
+    }
+    const trt = e === '1' ? TRT1 : TRT2;
+    document.getElementById('leg').innerHTML = trt.map((t) => '<span><i style="background:' + t[1] + '"></i>' + t[0] + '</span>').join('') + ' · ' + (e === '1' ? SOIL1 : SOIL2).map((s) => s[0] + ' = ' + T(s[1], s[2])).join(' · ');
+  }
+  function csv() {
+    const e = document.getElementById('exp').value;
+    const meas = e === '1' ? ['day', 'pot_weight_g', 'moisture_pct', 'air_temp_C', 'note'] : ['week', 'water_ml', 'alive', 'wilting', 'height_cm', 'leaves', 'note'];
+    const head = ['pot_id', 'block', 'position', 'soil', 'soil_name', 'treatment', 'water'].concat(meas);
+    // trial 1: one row per pot per day (days 0–28), ready for the virtual trial's "use real data" upload
+    const lines = [head.join(',')].concat(e === '1' ? rows.flatMap((r) => Array.from({ length: 29 }, (_, d) => r.concat([d, '', '', '', '']).join(','))) : rows.map((r) => r.concat(meas.map(() => '')).join(',')));
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + lines.join('\n')], { type: 'text/csv' }));
+    a.download = 'hk-green-15_trial' + e + '_datasheet.csv'; a.click();
+  }
+  document.getElementById('rnd').onclick = make; document.getElementById('exp').onchange = make; document.getElementById('csv').onclick = csv;
+  window.addEventListener('hklang', make); make();
+  const root = document.documentElement, KEY = 'theme';
+  try { const t = localStorage.getItem(KEY); if (t) root.dataset.theme = t; } catch (e) {}
+  document.getElementById('themeBtn').addEventListener('click', () => {
+    const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    root.dataset.theme = dark ? 'light' : 'dark'; try { localStorage.setItem(KEY, root.dataset.theme); } catch (e) {}
+  });
+})();
+</script>
+</body>
+</html>

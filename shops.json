@@ -1,0 +1,75 @@
+{
+ "_how_to_add_a_shop": "Team buys raw materials (shop 'hk', side 'buy'). Other sellers: after approving an application, add a new object to 'shops' with their products (side 'shop'). 'img' optional (photo in img/market/). Never put personal phone numbers or ID numbers here.",
+ "shops": [
+  {
+   "id": "hk",
+   "official": true,
+   "th": "ศูนย์ผลิต HK-Green-15",
+   "en": "HK-Green-15 production centre",
+   "area_th": "โครงงานนักเรียน (ต้นแบบ)",
+   "area_en": "Student project (prototype)",
+   "desc_th": "รับซื้อวัตถุดิบจากชุมชน และผลิตไบโอชาร์กับเม็ดอุ้มน้ำ",
+   "desc_en": "Buys raw materials from communities and makes biochar and water beads",
+   "items": [
+    {
+     "id": "cob",
+     "side": "buy",
+     "em": "🌽",
+     "th": "ซังข้าวโพดแห้ง",
+     "en": "Dry corn cobs",
+     "unit": [
+      "กก.",
+      "kg"
+     ],
+     "nt": [
+      "ตากแห้ง ไม่ขึ้นรา ไม่ปนดินหรือพลาสติก",
+      "Sun-dried, no mould, no soil or plastic"
+     ],
+     "learn": "learn.html#biochar",
+     "img": "img/market/cob.jpg",
+     "credit": "Empty corn cob — Penny Mayes, geograph.org.uk, CC BY-SA 2.0",
+     "credit_url": "https://commons.wikimedia.org/wiki/File:Empty_corn_cob_-_geograph.org.uk_-_365620.jpg"
+    },
+    {
+     "id": "shell",
+     "side": "buy",
+     "em": "🦐",
+     "th": "เปลือกกุ้ง / เปลือกปู",
+     "en": "Shrimp / crab shells",
+     "unit": [
+      "กก.",
+      "kg"
+     ],
+     "nt": [
+      "ต้มสุกแล้วตากแห้ง แยกเนื้อและหัวออก",
+      "Boiled, then dried; meat and heads removed"
+     ],
+     "learn": "learn.html#chitosan",
+     "img": "img/market/shell.jpg",
+     "credit": "Shrimp shells — W.carter, CC BY-SA 4.0",
+     "credit_url": "https://commons.wikimedia.org/wiki/File:A_heap_of_shrimp_shells_in_Tuntorp_2.jpg"
+    },
+    {
+     "id": "char",
+     "side": "buy",
+     "em": "⚫",
+     "th": "ไบโอชาร์จากชุมชน",
+     "en": "Community biochar",
+     "unit": [
+      "กก.",
+      "kg"
+     ],
+     "nt": [
+      "ผ่านเกณฑ์ มผช.1752/2569 (ความชื้น ≤ 20%, pH ≥ 7)",
+      "Meets TCPS 1752/2569 (moisture ≤ 20%, pH ≥ 7)"
+     ],
+     "learn": "learn.html#check",
+     "img": "img/market/charpile.jpg",
+     "credit": "Biochar pile — U.S. Department of Agriculture, public domain",
+     "credit_url": "https://commons.wikimedia.org/wiki/File:Biochar_pile_in_tarp.jpg"
+    }
+   ],
+   "img": "img/hero.jpg"
+  }
+ ]
+}
