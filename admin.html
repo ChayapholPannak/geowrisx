@@ -172,13 +172,14 @@
       <section class="panel" data-panel="shops">
         <div class="card">
           <header><h3>ข้อมูลตลาดชุมชน</h3><span class="pill">JSON</span></header>
-          <p class="hint">แก้ไขแล้วกด “บันทึกตลาด” ข้อมูลจะถูกเก็บในเบราว์เซอร์นี้และใช้แทน shops.json ในหน้า market.html</p>
+          <p class="hint">แก้ไขแล้วกด “บันทึกตลาด” เพื่อใช้ในเบราว์เซอร์นี้ทันที · ถ้าอยากให้ทุกคนเห็น ให้กด “ดาวน์โหลด shops.json” แล้วอัปโหลดทับไฟล์เดิมที่รากเว็บ</p>
           <textarea id="fShops" class="code" rows="22" spellcheck="false"></textarea>
           <div class="row" style="margin-top:12px">
             <button class="btn" type="button" id="shopLoad">โหลดค่าปัจจุบัน</button>
             <button class="btn ghost" type="button" id="shopFormat">จัดรูปแบบ</button>
             <button class="btn ghost" type="button" id="shopReset">คืนค่า shops.json</button>
             <span class="spacer"></span>
+            <button class="btn ghost" type="button" id="shopDownload">ดาวน์โหลด shops.json</button>
             <button class="btn pri" type="button" id="shopSave">บันทึกตลาด</button>
           </div>
           <p class="err" id="shopMsg" role="alert" aria-live="polite"></p>

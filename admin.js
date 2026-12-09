@@ -525,6 +525,16 @@
     }
   };
   $('shopLoad').onclick = loadShopText;
+  $('shopDownload').onclick = function () {
+    try {
+      var j = JSON.parse($('fShops').value);
+      download('shops.json', JSON.stringify(j, null, 2) + '\n');
+      toast('ดาวน์โหลด shops.json แล้ว — อัปโหลดทับไฟล์ที่รากเว็บ', 'ok');
+    } catch (e) {
+      $('shopMsg').textContent = 'JSON ไม่ถูกต้อง: ' + e.message;
+      $('shopMsg').className = 'err';
+    }
+  };
   $('shopFormat').onclick = function () {
     try {
       $('fShops').value = JSON.stringify(JSON.parse($('fShops').value), null, 2);
