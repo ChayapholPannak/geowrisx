@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10b981">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<title>สำรองข้อมูล — HK-Green-15</title>
+<meta name="description" content="ส่งออกและนำเข้าข้อมูลผลการผลิต แปลงทดลอง และสถานะ 3D ของ HK-Green-15 เป็นไฟล์เดียว">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f7f8ff; --panel:#fff; --panel2:#f1f3ff; --line:#e6e8f5; --text:#1d1b3a; --muted:#5d6180;
+    --accent:#10b981; --accent2:#22c3a6; --warn:#f59e0b; --danger:#ef4444;
+    --shadow:0 2px 4px rgba(60,50,140,.04), 0 14px 34px rgba(60,50,140,.08);
+  }
+  @media (prefers-color-scheme: dark){ :root{
+    --bg:#13122a; --panel:#1c1b38; --panel2:#25244a; --line:#302f58; --text:#eeeefe; --muted:#a3a2cc;
+    --shadow:0 1px 2px rgba(0,0,0,.35);
+  }}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 "Anuphan",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:900px;margin:0 auto;padding:0 20px}
+  header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  header .wrap{display:flex;align-items:center;gap:14px;height:64px}
+  .logo{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-weight:700}
+  header b{font-size:16px}
+  header small{display:block;color:var(--muted);font-size:12px;line-height:1.2}
+  header .sp{flex:1}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:14px;border:1px solid var(--line);background:var(--panel);color:var(--text);font:inherit;font-weight:600;cursor:pointer;transition:transform .15s ease,box-shadow .2s ease}
+  .btn:hover{transform:translateY(-1px);box-shadow:var(--shadow)}
+  .btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));border-color:transparent;color:#fff}
+  .btn.danger{color:var(--danger);border-color:color-mix(in srgb,var(--danger) 45%,var(--line))}
+  .btn:disabled{opacity:.5;cursor:not-allowed;transform:none;box-shadow:none}
+  h1{font-size:28px;letter-spacing:-.4px;margin:34px 0 6px}
+  .lead{color:var(--muted);margin:0 0 26px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:var(--shadow);margin-bottom:18px}
+  .card h2{margin:0 0 4px;font-size:17px}
+  .card p.hint{margin:0 0 16px;color:var(--muted);font-size:14px}
+  .row{display:flex;gap:10px;flex-wrap:wrap}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:6px}
+  .stat{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:14px}
+  .stat b{display:block;font:600 22px/1.2 "IBM Plex Mono",ui-monospace,monospace}
+  .stat span{color:var(--muted);font-size:13px}
+  .drop{border:2px dashed var(--line);border-radius:18px;padding:26px;text-align:center;color:var(--muted);transition:border-color .2s,background .2s}
+  .drop.over{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,transparent)}
+  .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:var(--text);color:var(--bg);padding:11px 18px;border-radius:14px;font-weight:600;opacity:0;pointer-events:none;transition:.25s}
+  .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+  code{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.9em;background:var(--panel2);padding:2px 6px;border-radius:6px}
+  footer{color:var(--muted);font-size:13px;text-align:center;padding:26px 0 46px}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
+  @media print{header,.row,.drop{display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="logo">HK</div>
+  <div><b>HK-Green-15</b><small>สำรองข้อมูล · Data backup</small></div>
+  <div class="sp"></div>
+  <a class="btn" href="app.html">← แดชบอร์ด</a>
+</div></header>
+
+<main class="wrap">
+  <h1>สำรอง / ย้ายข้อมูล</h1>
+  <p class="lead">ส่งออกผลการผลิต แปลงทดลอง และสถานะโมเดล 3D เป็นไฟล์ JSON ไฟล์เดียว แล้วนำเข้าเครื่องอื่นได้ทันที</p>
+
+  <section class="card">
+    <h2>ข้อมูลในเครื่องนี้</h2>
+    <p class="hint">Everything is stored in this browser's localStorage. Nothing is uploaded.</p>
+    <div class="stats" id="stats"></div>
+  </section>
+
+  <section class="card">
+    <h2>ส่งออก</h2>
+    <p class="hint">Export a single JSON bundle (plus a CSV of the batch log).</p>
+    <div class="row">
+      <button class="btn primary" id="expJson">⬇ ดาวน์โหลด JSON ทั้งหมด</button>
+      <button class="btn" id="expCsv">⬇ ดาวน์โหลด batches.csv</button>
+      <button class="btn" id="copyJson">⧉ คัดลอก JSON</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>นำเข้า</h2>
+    <p class="hint">Importing replaces the data for the keys present in the file.</p>
+    <div class="drop" id="drop">
+      <div style="font-size:34px;line-height:1">📦</div>
+      <p style="margin:8px 0 0">ลากไฟล์ <code>.json</code> มาวาง หรือ</p>
+      <label class="btn" style="margin-top:12px">เลือกไฟล์<input id="file" type="file" accept="application/json,.json" hidden></label>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>ล้างข้อมูล</h2>
+    <p class="hint">This clears all HK-Green-15 data in this browser. It cannot be undone.</p>
+    <div class="row"><button class="btn danger" id="clear">ล้างข้อมูลทั้งหมด</button></div>
+  </section>
+
+  <footer>HK-Green-15 · ข้อมูลอยู่ในเบราว์เซอร์ของคุณเท่านั้น</footer>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  "use strict";
+  var KEYS = ["hk15_batches", "hk15_trial", "hk15_3d", "hk15_lang", "theme", "hk15_pwa"];
+  var CSV = ["id","time","biochar_pct","rep","dose_g","drip_min","beads_n","bead_d_mm","bead_d_sd","yield_wet_g","dry_g","swell_g","swelling_pct","final_ph","rinse_cycles","run_h","note"];
+
+  function $(id){ return document.getElementById(id); }
+  function toast(msg){
+    var t = $("toast"); t.textContent = msg; t.classList.add("on");
+    clearTimeout(t._h); t._h = setTimeout(function(){ t.classList.remove("on"); }, 2200);
+  }
+  function readRaw(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
+  function read(k){ var s = readRaw(k); if (s == null) return null; try { return JSON.parse(s); } catch(e){ return s; } }
+  function count(v){ return Array.isArray(v) ? v.length : (v == null ? 0 : (typeof v === "object" ? Object.keys(v).length : 1)); }
+
+  function collect(){
+    var data = {};
+    KEYS.forEach(function(k){ var v = read(k); if (v != null) data[k] = v; });
+    return {
+      app: "hk-green-15",
+      version: 2,
+      exported_at: new Date().toISOString(),
+      source: location.origin + location.pathname,
+      data: data
+    };
+  }
+
+  function renderStats(){
+    var b = read("hk15_batches") || [];
+    var t = read("hk15_trial");
+    var d = read("hk15_3d");
+    var items = [
+      ["แบทช์ / batches", count(b)],
+      ["แปลงทดลอง / trials", t && (t.trials || t.plants) ? count(t.trials || t.plants) : count(t)],
+      ["สถานะ 3D / inventory", count(d)],
+      ["ภาษา / language", readRaw("hk15_lang") || "th"]
+    ];
+    $("stats").innerHTML = items.map(function(it){
+      return '<div class="stat"><b>' + String(it[1]) + '</b><span>' + it[0] + '</span></div>';
+    }).join("");
+  }
+
+  function download(name, text, type){
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([text], { type: type || "application/json" }));
+    a.download = name; a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+  }
+
+  function csvText(rows){
+    function esc(v){
+      var s = v == null ? "" : String(v);
+      return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+    }
+    return "\ufeff" + [CSV.join(",")].concat(rows.map(function(r){
+      return CSV.map(function(c){ return esc(r[c]); }).join(",");
+    })).join("\r\n");
+  }
+
+  $("expJson").addEventListener("click", function(){
+    var stamp = new Date().toISOString().slice(0, 10);
+    download("hk-green-15-backup-" + stamp + ".json", JSON.stringify(collect(), null, 2));
+    toast("ส่งออก JSON แล้ว");
+  });
+
+  $("copyJson").addEventListener("click", function(){
+    var text = JSON.stringify(collect(), null, 2);
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function(){ toast("คัดลอกแล้ว"); }, function(){ toast("คัดลอกไม่ได้"); });
+    } else { toast("เบราว์เซอร์ไม่รองรับ"); }
+  });
+
+  $("expCsv").addEventListener("click", function(){
+    var rows = read("hk15_batches") || [];
+    if (!Array.isArray(rows) || !rows.length) { toast("ยังไม่มีข้อมูลแบทช์"); return; }
+    download("batches.csv", csvText(rows), "text/csv;charset=utf-8");
+    toast("ส่งออก CSV แล้ว");
+  });
+
+  function applyBundle(obj){
+    if (!obj || typeof obj !== "object" || !obj.data || typeof obj.data !== "object") {
+      toast("ไฟล์ไม่ถูกต้อง"); return false;
+    }
+    var n = 0;
+    Object.keys(obj.data).forEach(function(k){
+      if (KEYS.indexOf(k) === -1) return;
+      var v = obj.data[k];
+      localStorage.setItem(k, typeof v === "string" ? v : JSON.stringify(v));
+      n++;
+    });
+    toast("นำเข้า " + n + " รายการ กำลังโหลดใหม่…");
+    setTimeout(function(){ location.reload(); }, 900);
+    return true;
+  }
+
+  function handleFile(file){
+    if (!file) return;
+    var r = new FileReader();
+    r.onload = function(){
+      try { applyBundle(JSON.parse(String(r.result))); }
+      catch(e){ toast("อ่านไฟล์ไม่ได้: " + e.message); }
+    };
+    r.readAsText(file);
+  }
+
+  $("file").addEventListener("change", function(e){ handleFile(e.target.files && e.target.files[0]); });
+
+  var drop = $("drop");
+  ["dragenter","dragover"].forEach(function(ev){
+    drop.addEventListener(ev, function(e){ e.preventDefault(); drop.classList.add("over"); });
+  });
+  ["dragleave","drop"].forEach(function(ev){
+    drop.addEventListener(ev, function(e){ e.preventDefault(); drop.classList.remove("over"); });
+  });
+  drop.addEventListener("drop", function(e){
+    var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    handleFile(f);
+  });
+
+  $("clear").addEventListener("click", function(){
+    if (!confirm("ลบข้อมูล HK-Green-15 ทั้งหมดในเบราว์เซอร์นี้?\nDelete all HK-Green-15 data in this browser?")) return;
+    KEYS.forEach(function(k){ try { localStorage.removeItem(k); } catch(e){} });
+    toast("ล้างข้อมูลแล้ว"); renderStats();
+  });
+
+  renderStats();
+})();
+</script>
+</body>
+</html>

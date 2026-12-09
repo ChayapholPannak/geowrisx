@@ -1,18 +1,30 @@
 {
-  "name": "HK-Green-15 เครื่องผลิตเม็ดไฮโดรเจล",
+  "id": "./",
+  "name": "HK-Green-15 — เครื่องผลิตเม็ดไฮโดรเจลไคโตซาน–ไบโอชาร์",
   "short_name": "HK-Green-15",
-  "description": "Chitosan–biochar hydrogel bead machine: showcase, 3D simulation and dashboard",
+  "description": "Chitosan–biochar hydrogel bead machine: showcase, 3D simulation, live dashboard and field trials.",
+  "lang": "th",
+  "dir": "ltr",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
+  "display_override": ["standalone", "minimal-ui", "browser"],
+  "orientation": "any",
   "background_color": "#f7f8ff",
   "theme_color": "#10b981",
+  "categories": ["education", "productivity", "utilities"],
   "icons": [
-    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
     { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
   ],
+  "screenshots": [
+    { "src": "img/display_02_home_drip.png", "sizes": "800x480", "type": "image/png", "form_factor": "wide", "label": "จอควบคุม 7 นิ้ว — กำลังหยดเม็ด" },
+    { "src": "img/display_07_recipe.png", "sizes": "800x480", "type": "image/png", "form_factor": "wide", "label": "หน้าตั้งสูตรการผลิต" }
+  ],
   "shortcuts": [
-    { "name": "Dashboard", "url": "./app.html" },
-    { "name": "Simulation", "url": "./app.html?tour=1" }
+    { "name": "แดชบอร์ด", "short_name": "Dashboard", "url": "./app.html", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Simulation / ทัวร์ 3 มิติ", "short_name": "Simulation", "url": "./app.html?tour=1", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "แปลงทดลอง", "short_name": "Trials", "url": "./trials.html", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "ตลาดไบโอชาร์", "short_name": "Market", "url": "./market.html", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
   ]
 }

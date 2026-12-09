@@ -7,6 +7,18 @@
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#10b981"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <title>HK-Green-15 แดชบอร์ด</title>
 <meta name="description" content="แดชบอร์ดเครื่องผลิตเม็ดไฮโดรเจลไคโตซาน–ไบโอชาร์ HK-Green-15: สถานะ สั่งงาน โมเดล 3 มิติ Simulation และผลทดลอง">
+<link rel="canonical" href="https://chayapholpannak.github.io/hk-green-15-pro/app.html">
+<meta name="author" content="HK-Green-15 project">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="HK-Green-15">
+<meta property="og:locale" content="th_TH">
+<meta property="og:title" content="HK-Green-15 แดชบอร์ด — ควบคุมเครื่องผลิตเม็ดไฮโดรเจล">
+<meta property="og:description" content="แดชบอร์ดควบคุมเครื่อง HK-Green-15: สถานะ สั่งงาน โมเดล 3 มิติ จอ 7 นิ้ว Simulation และผลทดลอง">
+<meta property="og:url" content="https://chayapholpannak.github.io/hk-green-15-pro/app.html">
+<meta property="og:image" content="https://chayapholpannak.github.io/hk-green-15-pro/img/hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://chayapholpannak.github.io/hk-green-15-pro/img/hero.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="crops.css">
@@ -269,7 +281,20 @@
 </main>
 </div>
 <div id="gtoast"></div>
-<script>window.HK_STATIC = !/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);</script>
+<script>
+// Simulation mode resolution (v2):
+//   ?sim=1  -> force the in-browser simulator (works on localhost / file://)
+//   ?real=1 -> force the real backend at /api/*
+//   default -> simulator on any non-local host, real backend on localhost
+window.HK_STATIC = (function () {
+  try {
+    var q = new URLSearchParams(location.search);
+    if (q.get("real") === "1") return false;
+    if (q.get("sim") === "1") return true;
+  } catch (e) {}
+  return !/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+})();
+</script>
 <script src="static_mode.js"></script>
 <script src="screen.js"></script>
 <script src="crops.js"></script>

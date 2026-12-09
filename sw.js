@@ -1,15 +1,76 @@
-// Offline cache for the GitHub Pages site: pages network-first (always fresh when online), assets cache-first.
-const V = 'hk15-v4';
-const CORE = ['./', './index.html', './app.html', './style.css', './app.js', './model3d.js', './static_mode.js', './i18n.js', './landing3d.js',
-  './vendor/three.module.js', './vendor/GLTFLoader.js', './vendor/OrbitControls.js', './vendor/RoomEnvironment.js', './vendor/BufferGeometryUtils.js',
-  './vendor/meshopt_decoder.module.js', './icons/icon-192.png', './img/hero.jpg'];
-self.addEventListener('install', (e) => { e.waitUntil(caches.open(V).then((c) => c.addAll(CORE)).then(() => self.skipWaiting())); });
-self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== V).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
+// Offline cache for HK-Green-15 (v2).
+// Strategy: navigation + code = network-first (always fresh online, cached offline).
+//           media/assets = cache-first, filled at runtime.
+// API and SSE are never cached.
+const V = 'hk15-v5';
+const CORE = [
+  './', './index.html', './app.html', './offline.html', './404.html',
+  './style.css', './crops.css', './site.css',
+  './app.js', './app_extra.js', './static_mode.js', './model3d.js', './screen.js',
+  './crops.js', './trial.js', './i18n.js', './landing3d.js', './diag.js', './pwa.js',
+  './site_nav.js', './trial_sim.js', './viewer.js',
+  './vendor/three.module.js', './vendor/GLTFLoader.js', './vendor/OrbitControls.js',
+  './vendor/RoomEnvironment.js', './vendor/BufferGeometryUtils.js', './vendor/meshopt_decoder.module.js',
+  './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png',
+  './img/hero.jpg', './manifest.webmanifest'
+];
+
+self.addEventListener('install', (e) => {
+  e.waitUntil(
+    caches.open(V)
+      .then((c) => Promise.allSettled(CORE.map((u) => c.add(new Request(u, { cache: 'reload' })))))
+      .then(() => self.skipWaiting())
+  );
+});
+
+self.addEventListener('activate', (e) => {
+  e.waitUntil(
+    caches.keys()
+      .then((ks) => Promise.all(ks.filter((k) => k !== V).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener('message', (e) => {
+  if (e.data === 'SKIP_WAITING') self.skipWaiting();
+});
+
+const isCode = (p) => /\.(html|js|css|webmanifest)$/.test(p) || p.endsWith('/');
+
 self.addEventListener('fetch', (e) => {
-  const u = new URL(e.request.url);
-  if (e.request.method !== 'GET' || u.origin !== location.origin || u.pathname.endsWith('.mp4')) return;
-  const page = e.request.mode === 'navigate' || /\.(html|js|css)$/.test(u.pathname);
-  e.respondWith(page
-    ? fetch(e.request).then((r) => { const c = r.clone(); caches.open(V).then((x) => x.put(e.request, c)); return r; }).catch(() => caches.match(e.request, { ignoreSearch: true }))
-    : caches.match(e.request).then((hit) => hit || fetch(e.request).then((r) => { if (r.ok) { const c = r.clone(); caches.open(V).then((x) => x.put(e.request, c)); } return r; })));
+  const req = e.request;
+  if (req.method !== 'GET') return;
+  const u = new URL(req.url);
+  if (u.origin !== location.origin) return;                 // fonts/CDN: let the network handle it
+  if (u.pathname.endsWith('.mp4')) return;                  // never buffer video
+  if (u.pathname.startsWith('/api/') || u.pathname === '/events') return;
+  if (req.headers.has('range')) return;                     // PDF/video range requests bypass cache
+
+  const nav = req.mode === 'navigate';
+  const code = nav || isCode(u.pathname);
+
+  if (code) {
+    e.respondWith(
+      fetch(req)
+        .then((r) => {
+          if (r.ok) { const c = r.clone(); caches.open(V).then((x) => x.put(req, c)); }
+          return r;
+        })
+        .catch(() =>
+          caches.match(req, { ignoreSearch: true }).then((hit) =>
+            hit || (nav ? caches.match('./offline.html') : undefined) || Response.error()
+          )
+        )
+    );
+    return;
+  }
+
+  e.respondWith(
+    caches.match(req).then((hit) =>
+      hit || fetch(req).then((r) => {
+        if (r.ok && r.type === 'basic') { const c = r.clone(); caches.open(V).then((x) => x.put(req, c)); }
+        return r;
+      })
+    )
+  );
 });
