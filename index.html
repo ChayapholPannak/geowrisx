@@ -4,26 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="diag.js"></script>
-<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#10b981"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<title>HK-Green-15</title>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#125e71"><link rel="icon" href="icons/favicon-32.png" sizes="32x32"><link rel="icon" type="image/svg+xml" href="icons/mark.svg"><link rel="icon" href="icons/icon-192.png" sizes="192x192"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<title>GeoWrisX</title>
 <meta name="description" content="เครื่องผลิตเม็ดไฮโดรเจลไคโตซาน–ไบโอชาร์อัตโนมัติ — โครงงานนักเรียน">
-<link rel="canonical" href="https://chayapholpannak.github.io/hk-green-15-pro/">
-<meta name="author" content="HK-Green-15 project">
+<link rel="canonical" href="https://chayapholpannak.github.io/geowrisx/">
+<meta name="author" content="GeoWrisX project">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="HK-Green-15">
+<meta property="og:site_name" content="GeoWrisX">
 <meta property="og:locale" content="th_TH">
 <meta property="og:locale:alternate" content="en_US">
-<meta property="og:title" content="HK-Green-15 — เครื่องผลิตเม็ดไฮโดรเจลไคโตซาน–ไบโอชาร์">
+<meta property="og:title" content="GeoWrisX — เครื่องผลิตเม็ดไฮโดรเจลไคโตซาน–ไบโอชาร์">
 <meta property="og:description" content="เครื่องผลิตเม็ดไฮโดรเจลไคโตซาน–ไบโอชาร์อัตโนมัติ พร้อมแดชบอร์ด โมเดล 3 มิติ และ Simulation ในเบราว์เซอร์">
-<meta property="og:url" content="https://chayapholpannak.github.io/hk-green-15-pro/">
-<meta property="og:image" content="https://chayapholpannak.github.io/hk-green-15-pro/img/hero.jpg">
+<meta property="og:url" content="https://chayapholpannak.github.io/geowrisx/">
+<meta property="og:image" content="https://chayapholpannak.github.io/geowrisx/img/hero.jpg">
 <meta property="og:image:width" content="1600">
 <meta property="og:image:height" content="1000">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="HK-Green-15 — Chitosan–biochar hydrogel bead machine">
+<meta name="twitter:title" content="GeoWrisX — Chitosan–biochar hydrogel bead machine">
 <meta name="twitter:description" content="Automatic chitosan–biochar hydrogel bead machine with a full 3D model, live dashboard and in-browser simulation.">
-<meta name="twitter:image" content="https://chayapholpannak.github.io/hk-green-15-pro/img/hero.jpg">
+<meta name="twitter:image" content="https://chayapholpannak.github.io/geowrisx/img/hero.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="img/hero.jpg" fetchpriority="high">
@@ -31,14 +31,14 @@
 <script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
 <style>
 :root {
-  --bg: #f7f8ff; --panel: #fff; --panel2: #f1f3ff; --line: #e6e8f5; --text: #1d1b3a; --muted: #5d6180;
-  --accent: #10b981; --accent2: #22c3a6; --sky: #5b8cff; --grape: #8b5cf6; --pink: #ff5ea8; --sun: #ffc23d; --water: #3b82f6;
-  --shadow: 0 2px 4px rgba(60, 50, 140, .04), 0 14px 34px rgba(60, 50, 140, .08);
+  --bg: #f4f7f6; --panel: #fff; --panel2: #eef4f2; --line: #dce6e3; --text: #122e36; --muted: #4f6a71;
+  --accent: #125e71; --accent2: #1b7d8f; --sky: #5b8cff; --grape: #0f6d7f; --pink: #7fc4bd; --sun: #ffc23d; --water: #3b82f6;
+  --shadow: 0 2px 4px rgba(12, 68, 83, .04), 0 14px 34px rgba(12, 68, 83, .08);
   --spring: cubic-bezier(.34, 1.56, .64, 1); --r: 26px;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --bg: #13122a; --panel: #1c1b38; --panel2: #25244a; --line: #302f58; --text: #eeeefe; --muted: #a3a2cc; --shadow: 0 1px 2px rgba(0,0,0,.3); } }
-:root[data-theme="dark"] { --bg: #13122a; --panel: #1c1b38; --panel2: #25244a; --line: #302f58; --text: #eeeefe; --muted: #a3a2cc; --shadow: 0 1px 2px rgba(0,0,0,.3); }
+  --bg: #0d1b1f; --panel: #12262b; --panel2: #17333a; --line: #24444c; --text: #eef4f4; --muted: #a3a2cc; --shadow: 0 1px 2px rgba(0,0,0,.3); } }
+:root[data-theme="dark"] { --bg: #0d1b1f; --panel: #12262b; --panel2: #17333a; --line: #24444c; --text: #eef4f4; --muted: #a3a2cc; --shadow: 0 1px 2px rgba(0,0,0,.3); }
 :root[data-theme="dark"] .shot img.hero-img { mix-blend-mode: normal; border-radius: var(--r); }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
@@ -51,7 +51,7 @@ nav { position: sticky; top: 0; z-index: 20; backdrop-filter: blur(14px); backgr
 nav.scrolled { border-color: var(--line); }
 nav .wrap { display: flex; align-items: center; gap: 22px; height: 68px; }
 .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; white-space: nowrap; flex: none; }
-.logo { width: 38px; height: 38px; border-radius: 13px; display: grid; place-items: center; font-size: 20px; background: linear-gradient(135deg, var(--accent), var(--sky)); box-shadow: 0 8px 18px color-mix(in srgb, var(--accent) 35%, transparent); animation: bob 2.6s ease-in-out infinite; }
+.logo { width: 38px; height: 38px; border-radius: 13px; display: grid; place-items: center; font-size: 20px; background: linear-gradient(135deg, #125e71, #7fc4bd); box-shadow: 0 8px 18px color-mix(in srgb, var(--accent) 35%, transparent); animation: bob 2.6s ease-in-out infinite; }
 @keyframes bob { 50% { transform: translateY(-3px) rotate(-8deg); } }
 nav .links { display: flex; gap: 4px; margin-left: auto; }
 .lang { border: 0; cursor: pointer; font: inherit; font-weight: 700; font-size: 14px; padding: 8px 12px; border-radius: 999px; background: var(--panel2); color: var(--text); transition: transform .3s var(--spring); }
@@ -128,11 +128,11 @@ h2 { font-size: clamp(28px, 3.4vw, 40px); line-height: 1.2; margin: 6px 0 12px; 
 .step small { color: var(--muted); font-size: 13px; display: block; line-height: 1.4; margin-top: 2px; }
 .step .t { display: inline-block; margin-top: 8px; font-size: 12px; font-weight: 600; padding: 2px 10px; border-radius: 999px; background: var(--panel2); color: var(--muted); font-family: "IBM Plex Mono", monospace; }
 .simbox { margin-top: 34px; display: flex; gap: 22px; align-items: center; padding: 24px 28px; border-radius: var(--r); color: #fff;
-  background: linear-gradient(120deg, #1d1b3a, #3a2f7a 60%, #10b981 140%); box-shadow: var(--shadow); }
+  background: linear-gradient(120deg, #122e36, #3a2f7a 60%, #125e71 140%); box-shadow: var(--shadow); }
 .simbox p { margin: 2px 0 0; opacity: .8; }
 .simbox .btn { margin-left: auto; }
 
-.vid { position: relative; border-radius: var(--r); overflow: hidden; box-shadow: 0 30px 70px rgba(30, 25, 80, .22); background: #16152b; }
+.vid { position: relative; border-radius: var(--r); overflow: hidden; box-shadow: 0 30px 70px rgba(9, 52, 63, .22); background: #0e2226; }
 .vid video { width: 100%; display: block; aspect-ratio: 16/9; }
 .step { color: inherit; text-decoration: none; cursor: pointer; }
 .step .go3d { position: absolute; top: 46px; left: 50%; margin-left: 20px; width: 22px; height: 22px; border-radius: 50%; font-style: normal; font-size: 9px; display: grid; place-items: center;
@@ -153,7 +153,7 @@ h2 { font-size: clamp(28px, 3.4vw, 40px); line-height: 1.2; margin: 6px 0 12px; 
 
 /* display */
 .disp { display: grid; grid-template-columns: 1.3fr 1fr; gap: 34px; align-items: center; }
-.device { background: #16152b; border-radius: 26px; padding: 16px; box-shadow: 0 30px 60px rgba(30, 25, 80, .25); position: relative; }
+.device { background: #0e2226; border-radius: 26px; padding: 16px; box-shadow: 0 30px 60px rgba(9, 52, 63, .25); position: relative; }
 .device img { width: 100%; display: block; border-radius: 10px; aspect-ratio: 800/480; object-fit: cover; }
 .device .dots { position: absolute; bottom: -34px; left: 0; right: 0; display: flex; justify-content: center; gap: 8px; }
 .device .dots button { width: 9px; height: 9px; border-radius: 99px; border: 0; padding: 0; background: var(--line); cursor: pointer; transition: width .3s var(--spring), background .3s; }
@@ -165,7 +165,7 @@ ul.ticks li span { flex: none; width: 30px; height: 30px; border-radius: 10px; d
 .device canvas[hidden] { display: none; }
 .device canvas { width: 100%; display: block; border-radius: 10px; aspect-ratio: 800/480; touch-action: none; }
 .trybtn { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); border: 0; cursor: pointer; font: inherit; font-weight: 700; font-size: 16px; padding: 12px 22px;
-  border-radius: 999px; color: #fff; background: linear-gradient(135deg, var(--accent), var(--sky)); box-shadow: 0 14px 30px rgba(16, 185, 129, .4); transition: transform .3s var(--spring); }
+  border-radius: 999px; color: #fff; background: linear-gradient(135deg, #125e71, #7fc4bd); box-shadow: 0 14px 30px rgba(16, 185, 129, .4); transition: transform .3s var(--spring); }
 .trybtn:hover { transform: translate(-50%, -50%) scale(1.06); } .trybtn i { font-style: normal; display: inline-block; animation: wob 2s ease-in-out infinite; }
 .trynote { font-size: 13px; color: var(--muted); text-align: center; margin: 44px 0 0; }
 /* specs */
@@ -199,6 +199,7 @@ footer { padding: 60px 0 40px; color: var(--muted); font-size: 14px; text-align:
   .specs { grid-template-columns: 1fr; padding: 6px 20px; }
   .simbox { flex-direction: column; align-items: flex-start; } .simbox .btn { margin-left: 0; }
   .chip { display: none; }
+  .v3d { inset: 0; }
 }
 /* phones: compact, no long scrolling */
 @media (max-width: 700px) {
@@ -233,10 +234,31 @@ footer { padding: 60px 0 40px; color: var(--muted); font-size: 14px; text-align:
 }
 @media (max-width: 420px) { .wrap { padding: 0 16px; } .ctas .btn { width: 100%; justify-content: center; } }
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "GeoWrisX",
+  "alternateName": "ชุดเครื่องผลิตเม็ดไฮโดรเจลไคโตซาน–ไบโอชาร์อัตโนมัติ",
+  "description": "เครื่องอัตโนมัติที่เปลี่ยนซังข้าวโพดและเปลือกกุ้งเป็นเม็ดไฮโดรเจลอุ้มน้ำสำหรับการเกษตร ผลิตได้ราว 500 mL ต่อรอบ ประมาณ 9 ชั่วโมง ไม่ต้องเฝ้า",
+  "category": "Agricultural equipment",
+  "brand": { "@type": "Brand", "name": "GeoWrisX" },
+  "url": "https://chayapholpannak.github.io/geowrisx/",
+  "image": "https://chayapholpannak.github.io/geowrisx/img/hero.jpg",
+  "offers": {
+    "@type": "Offer",
+    "priceCurrency": "THB",
+    "price": "12900",
+    "description": "ค่าวัสดุทั้งเครื่องโดยประมาณ (โครงงาน นักเรียน นักศึกษา)",
+    "availability": "https://schema.org/PreOrder"
+  }
+}
+</script>
 </head>
 <body>
+<div id="gwxAnn" class="gwx-ann" hidden></div>
 <nav id="nav"><div class="wrap">
-  <a class="brand" href="#"><span class="logo">🫧</span>HK-Green-15</a>
+  <a class="brand" href="#"><span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false" style="width:100%;height:100%;display:block"><path d="M16 3.6 26.9 9.9v12.2L16 28.4 5.1 22.1V9.9z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><circle cx="16" cy="16" r="2.9" fill="currentColor"/><path d="M16 13.1V6.6M18.5 17.4 24.2 20.7M13.5 17.4 7.8 20.7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span><span data-gwx="site.name">GeoWrisX</span></a>
   <div class="links"><a href="#video">วิดีโอ</a><a href="#feat">จุดเด่น</a><a href="#how">การทำงาน</a><a href="#crop">เลือกสูตร</a><a href="#screen">จอควบคุม</a><a href="#spec">สเปก</a><a href="#roadmap">แผนพัฒนา</a></div>
   <button class="lang" id="themeBtn" title="สว่าง / มืด" aria-label="สว่าง / มืด (light / dark)">◐</button><button class="lang" id="lang" title="ภาษา / Language" aria-label="ภาษา / Language">EN</button>
   <a class="btn dark sm" href="app.html">เปิดแดชบอร์ด →</a>
@@ -246,14 +268,14 @@ footer { padding: 60px 0 40px; color: var(--muted); font-size: 14px; text-align:
   <div>
     <span class="tag"><i></i>โครงงานนักเรียน · รุ่น v8.9</span>
     <h1>เครื่องผลิต<em style="white-space:nowrap">เม็ดไฮโดรเจล</em><br>ไคโตซาน–ไบโอชาร์ อัตโนมัติ</h1>
-    <p class="lead">เติมวัตถุดิบ กดปุ่มเดียว เครื่องผสม หยดขึ้นรูปเม็ด แช่ ล้างจนเป็นกลาง แล้วเทลงถาดตากให้เองทั้งหมด ราว 9 ชั่วโมงต่อรอบโดยไม่ต้องเฝ้า</p>
+    <p class="lead" data-gwx="home.heroLead">เติมวัตถุดิบ กดปุ่มเดียว เครื่องผสม หยดขึ้นรูปเม็ด แช่ ล้างจนเป็นกลาง แล้วเทลงถาดตากให้เองทั้งหมด ราว 9 ชั่วโมงต่อรอบโดยไม่ต้องเฝ้า</p>
     <div class="ctas">
       <a class="btn go" href="app.html?tour=1"><span class="play">▶</span>ดูการทำงาน (Simulation)</a>
       <a class="btn ghost" href="#how">เครื่องทำอะไรบ้าง</a>
     </div>
   </div>
   <div class="shot">
-    <img class="hero-img" src="img/hero.jpg" width="1600" height="1000" fetchpriority="high" alt="ภาพเรนเดอร์เครื่อง HK-Green-15">
+    <img class="hero-img" src="img/hero.jpg" width="1600" height="1000" fetchpriority="high" alt="ภาพเรนเดอร์เครื่อง GeoWrisX">
     <div class="v3d" id="v3d"></div>
     <button class="spin3d" id="spin3d"><i>🧊</i> หมุนดูแบบ 3 มิติ<span class="bar" id="v3bar"></span></button>
     <div class="chip c1"><span>💧</span><div>หยดพร้อมกัน 12 เข็ม<small>เม็ดขนาดสม่ำเสมอ</small></div></div>
@@ -261,7 +283,7 @@ footer { padding: 60px 0 40px; color: var(--muted); font-size: 14px; text-align:
     <div class="chip c3"><span>📱</span><div>จอสัมผัส 7″ + เว็บ<small>ดู/สั่งงานได้ทั้งสองทาง</small></div></div>
   </div>
 </div>
-<div class="wrap"><div class="stats reveal">
+<div class="wrap"><div class="stats reveal" data-gwx-list="home.stats">
   <div class="stat"><b>500 mL</b><small>สารละลายต่อรอบ</small></div>
   <div class="stat"><b>12</b><small>เข็มหยดพร้อมกัน</small></div>
   <div class="stat"><b>≈ 9 ชม.</b><small>ต่อรอบ อัตโนมัติ</small></div>
@@ -271,7 +293,7 @@ footer { padding: 60px 0 40px; color: var(--muted); font-size: 14px; text-align:
 
 <section id="video"><div class="wrap">
   <div class="kicker reveal">วิดีโอแนะนำ</div>
-  <h2 class="reveal">รู้จัก HK-Green-15 ใน 2 นาที</h2>
+  <h2 class="reveal">รู้จัก GeoWrisX ใน 2 นาที</h2>
   <div class="vid reveal"><video controls playsinline preload="none" poster="img/video_poster.jpg" src="img/intro.mp4"></video></div>
 </div></section>
 
@@ -279,7 +301,7 @@ footer { padding: 60px 0 40px; color: var(--muted); font-size: 14px; text-align:
   <div class="kicker reveal">จุดเด่น</div>
   <h2 class="reveal">ออกแบบให้ทำงานแทนคน ตั้งแต่ผงจนเป็นเม็ด</h2>
   <p class="sub reveal">ทุกขั้นตอนในสูตรของทีม (ไคโตซาน 6 % ในกรดอะซิติก 1 M + ไบโอชาร์ 2 % ของน้ำหนักกรดรวมไคโตซาน หยดลง NaOH 2 M) ถูกแปลงเป็นงานของเครื่อง</p>
-  <div class="feats">
+  <div class="feats" data-gwx-list="home.features">
     <div class="feat reveal"><div class="ic" style="background:#fff3d6">🥄</div><b>ชั่งผงด้วยสกรู 2 ชุด</b><p>สกรูใหญ่ป้อนไคโตซาน สกรูมอเตอร์ N20 ป้อนไบโอชาร์ 2 % ของน้ำหนักกรด + ไคโตซาน (≈ 10.6 g ต่อรอบ)</p></div>
     <div class="feat reveal"><div class="ic" style="background:#e3f6ff">🌀</div><b>กวนด้วยแม่เหล็ก</b><p>ไม่มีแกนทะลุถัง ไม่รั่ว ล้างง่าย พัดลม 12 V หมุนแม่เหล็กใต้ถังผสมและถังขึ้นรูป</p></div>
     <div class="feat reveal"><div class="ic" style="background:#ffe6f2">💧</div><b>หยดพร้อมกัน 12 เข็ม</b><p>ปั๊มรีดท่อคุมอัตราไหล ~1 mL/นาที/เข็ม ให้หยดเป็นเม็ด ไม่เป็นสาย</p></div>
@@ -383,7 +405,7 @@ footer { padding: 60px 0 40px; color: var(--muted); font-size: 14px; text-align:
   </div>
 </div></section>
 
-<footer><a href="backup.html" title="สำรอง/ย้ายข้อมูล">HK-Green-15</a> · โครงงานเครื่องผลิตเม็ดไฮโดรเจลไคโตซาน–ไบโอชาร์ · ออกแบบด้วย Fusion, KiCad, Arduino</footer>
+<footer><a href="backup.html" data-gwx="site.name" title="สำรอง/ย้ายข้อมูล">GeoWrisX</a> · <span data-gwx="site.footer">โครงงานเครื่องผลิตเม็ดไฮโดรเจลไคโตซาน–ไบโอชาร์</span> · ออกแบบด้วย Fusion, KiCad, Arduino</footer>
 
 <div id="lb"><div><img alt=""><p></p></div></div>
 <script>
@@ -413,7 +435,7 @@ function showD() { dimg.style.opacity = 0; setTimeout(() => { dimg.src = `img/di
 dimg.style.transition = 'opacity .18s'; showD(); window.__dsT = setInterval(() => { di = (di + 1) % DS.length; showD(); }, 3800);
 const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
 document.querySelectorAll('.reveal').forEach((el, i) => { el.style.transitionDelay = (i % 6) * 60 + 'ms'; io.observe(el); });
-const EN = {"🧊 ดูโมเดล 3 มิติ v9.2 (หมุน/ซ่อนชิ้นส่วนได้)": "🧊 Open the v9.2 3D model (rotate / hide parts)", "กวนแม่เหล็กแรงขึ้น": "Stronger magnetic stirring", "แม่เหล็ก N52 ก้อนใหญ่ขึ้นและช่องว่างแคบลง ออกแบบให้แท่งกวนไม่หลุดเมื่อใส่น้ำและสารละลายหนืด (ต้องทดสอบจริง)": "Bigger N52 magnets and a smaller gap, designed so the stir bar does not decouple under water or viscous solution (to be verified on the real machine).", "ท่อและสายไฟเป็นระเบียบ": "Tidy pipes and wiring", "ท่อน้ำยึดกับโครงด้วยคลิปพิมพ์ทุก ≤ 120 มม. สายไฟแยก 3 เส้น (DC บน, DC ส่วนต่อขยาย, AC 220 V) ในท่ออ่อน มีกล่องต่อสาย IP65": "Water hoses are clipped to the frame every ≤ 120 mm; wiring runs in 3 separate flexible conduits (DC top, DC extension, 220 V AC) with an IP65 junction box.", "ภาพรวมเครื่อง v9.2 (ด้านหน้า-ซ้าย)": "v9.2 overview (front-left)", "ด้านหลัง: ท่ออ่อนร้อยสาย 3 เส้นและท่อน้ำยึดคลิป": "Back: 3 wiring conduits and clipped hoses", "กล่องต่อสาย IP65 + สายเซอร์โวและโซลินอยด์": "IP65 junction box + servo and solenoid cables", "ตัวล็อกถังน้ำแบบฉากเสริมแรง + สแนปฟิต": "Tank hold-down brackets: gusseted + snap-fit", "แผนพัฒนา": "Roadmap", "แผนพัฒนา · v9.2": "Roadmap · v9.2", "ก้าวต่อไป: อัตโนมัติทั้งระบบ": "Next: fully automatic", "แบบ CAD รุ่นถัดไปออกแบบเสร็จแล้ว แต่ยังไม่ได้สร้างจริง เครื่องจะเติมสารเคมีเอง ล้างตัวเอง และอบเม็ดแห้งในเครื่อง คนแค่เทสต็อกกรดและ NaOH ใส่ถังข้างเครื่องสัปดาห์ละครั้ง": "The next version is fully designed in CAD but not built yet. It doses its own chemicals, cleans itself and dries the beads inside the machine; people only pour acid and NaOH stock into the side tanks once a week.", "เติมกรดและ NaOH เอง": "Doses acid and NaOH itself", "ถังอะคริลิกสั่งทำ 2 ใบ (≈ 5 ลิตร) ในถาดกันหกข้างเครื่อง เทสต็อกใส่คอถังได้เลย ปั๊มดูดขึ้นไปจ่ายเอง หลังแช่เสร็จปั๊มดูด NaOH กลับไปใช้ซ้ำ ประหยัดสารและลดน้ำเสีย": "Two custom acrylic tanks (≈ 5 L) in a spill tray beside the machine: pour the stock straight into the neck, the pumps draw it up and dose it. After curing the NaOH is pumped back and reused.", "ไม่มีเม็ดค้างก้นถัง": "No beads left behind", "หัวฉีดน้ำแนวสัมผัสผนัง 2 จุดทำงานพร้อมตัวกวน ดันเม็ดที่จมก้นไปออกทางรูระบาย": "Two tangential water jets and the stirrer sweep settled beads to the drain.", "ล้างเข็มเอง": "Self-cleaning needles", "หยดเสร็จแล้วน้ำสะอาดไหลผ่านถังกรด สาย และเข็มทั้ง 12 อัน ไคโตซานไม่แห้งอุดตันในรอบถัดไป": "After dripping, clean water flushes the acid tank, tubing and all 12 needles so chitosan can't dry and block them.", "อบแห้งในเครื่อง": "Dries in the machine", "ใต้ถาดสแตนเลสมีแผ่นฮีตเตอร์คุมที่ 60 °C พร้อมพัดลม ไม่ต้องยกไปเข้าตู้อบ": "A 60 °C heater pad under the stainless tray plus a fan: no trip to the oven.", "บัซเซอร์ + เซนเซอร์ระดับ": "Buzzer + level sensors", "บัซเซอร์ดังเมื่อเสร็จหรือมีปัญหา เซนเซอร์ 3 จุดเฝ้าถังกรด ถังน้ำล้าง และถังน้ำทิ้ง": "A buzzer sounds when the batch is done or something needs attention; 3 sensors watch the acid, rinse-water and waste tanks.", "ถังไบโอชาร์ใหญ่ขึ้น": "Bigger biochar hopper", "จุได้ ≈55 g พอ 5 รอบ เติมจากด้านบนเครื่อง": "Holds ≈55 g, enough for 5 batches, filled from the top.", "สถานะ": "Status", "แบบ CAD + เฟิร์มแวร์เสร็จ ทดสอบบน Mega จำลองครบรอบ (v9.2 ยังไม่ได้สร้างจริง ไม่ได้ทดสอบกับเม็ดจริง)": "CAD + firmware done, full batch tested on a simulated Mega (v9.2 not built yet, not tested with real beads)", "กำหนดสร้าง": "Build", "หลังการแข่งขัน IYS ครั้งที่ 7": "after the 7th IYS competition", "ค่าวัสดุ v9.2": "Material cost v9.2", "รวมทั้งเครื่อง ≈ 19,700 บาท (ประมาณการ รวมถังอะคริลิกสั่งทำ)": "whole machine ≈ 19,700 THB (estimate, incl. custom acrylic tanks)", "ชิ้นงานพิมพ์ (v9.2)": "Printed parts (v9.2)", "ทั้งเครื่อง ≈ 2.1 kg PETG (≈ 125 ชม.)": "whole machine ≈ 2.1 kg PETG (≈ 125 h)", "ภาพรวมเครื่อง v9.2 (ด้านหน้า-ซ้าย)": "v9.2 overview (front-left)", "ถังสต็อกกรด/NaOH อะคริลิกในถาดกันหก (เทใส่คอถังได้)": "Acrylic acid / NaOH stock tanks in the spill tray (pour in at the neck)", "ชุดโซลินอยด์ 3 ตัวหลังเครื่อง": "3-solenoid valve bank at the back", "หัวฉีดไล่เม็ดที่ฐานถังขึ้นรูป": "Flush jets in the chamber base", "ถาดอบ 60 °C + พัดลม": "60 °C drying tray + fan", "บอร์ดใหม่ในกล่องไฟ": "New boards in the electronics bay", "ถังไบโอชาร์ใหม่ทะลุฝาบน": "New biochar hopper through the top cover", "ขายึดเซนเซอร์ระดับ": "Level-sensor holders", "เลือกสูตรตามพืช": "Recipe by crop", "ปลูกอะไร ใช้สูตรไหน ใส่เท่าไร": "What you grow → which recipe, how much", "เลือกสูตร": "Recipe by crop", "เลือกพืช ชนิดดิน และวิธีปลูก แล้วดูได้ทันทีว่าควรตั้ง % ไบโอชาร์เท่าไร ต้องใส่เม็ดกี่กรัม และผลิตหนึ่งรอบใช้ได้กี่ต้น": "Pick the crop, soil and how you grow it: see the biochar % to set, how many grams of beads to use and how many plants one batch covers.","วิดีโอ": "Video", "จุดเด่น": "Features", "การทำงาน": "How it works", "แกลเลอรี": "Gallery", "จอควบคุม": "Touch screen", "สเปก": "Specs", "เปิดแดชบอร์ด →": "Open dashboard →", "โครงงานนักเรียน · รุ่น v8.9": "Student project · v8.9", "เครื่องผลิต": "Automatic ", "เม็ดไฮโดรเจล": "hydrogel bead", "ไคโตซาน–ไบโอชาร์ อัตโนมัติ": "maker — chitosan + biochar", "เติมวัตถุดิบ กดปุ่มเดียว เครื่องผสม หยดขึ้นรูปเม็ด แช่ ล้างจนเป็นกลาง แล้วเทลงถาดตากให้เองทั้งหมด ราว 9 ชั่วโมงต่อรอบโดยไม่ต้องเฝ้า": "Fill it, press one button: it mixes, drips the beads, cures them, rinses them to neutral and tips them onto the drying tray by itself — about 9 hours per batch, unattended.", "ดูการทำงาน (Simulation)": "Watch it work (Simulation)", "เครื่องทำอะไรบ้าง": "What it does", "หยดพร้อมกัน 12 เข็ม": "12 needles at once", "เม็ดขนาดสม่ำเสมอ": "uniform bead size", "ล้างจน pH 7.5": "Rinsed to pH 7.5", "วัดเองทุกรอบล้าง": "measured every rinse", "จอสัมผัส 7″ + เว็บ": "7″ touch screen + web", "ดู/สั่งงานได้ทั้งสองทาง": "watch and control from both", "สารละลายต่อรอบ": "solution per batch", "เข็มหยดพร้อมกัน": "needles dripping together", "≈ 9 ชม.": "≈ 9 h", "ต่อรอบ อัตโนมัติ": "per batch, automatic", "4 รอบ": "4 batches", "ถังผงเติมครั้งเดียว": "per powder refill", "บาท ค่าวัสดุทั้งเครื่อง": "THB of materials", "วิดีโอแนะนำ": "Intro video", "รู้จัก HK-Green-15 ใน 2 นาที": "HK-Green-15 in 2 minutes", "ออกแบบให้ทำงานแทนคน ตั้งแต่ผงจนเป็นเม็ด": "Built to do the work, from powder to beads", "ทุกขั้นตอนในสูตรของทีม (ไคโตซาน 6 % ในกรดอะซิติก 1 M + ไบโอชาร์ 2 % ของน้ำหนักกรดรวมไคโตซาน หยดลง NaOH 2 M) ถูกแปลงเป็นงานของเครื่อง": "Every step of the team's recipe (6 % chitosan in 1 M acetic acid + biochar at 2 % of the acid + chitosan weight, dripped into 2 M NaOH) became a machine task.", "ชั่งผงด้วยสกรู 2 ชุด": "Two dosing augers", "สกรูใหญ่ป้อนไคโตซาน สกรูมอเตอร์ N20 ป้อนไบโอชาร์ 2 % ของน้ำหนักกรด + ไคโตซาน (≈ 10.6 g ต่อรอบ)": "A big auger doses chitosan; an N20 micro-auger adds biochar at 2 % of the acid + chitosan weight (≈ 10.6 g per batch).", "กวนด้วยแม่เหล็ก": "Magnetic stirring", "ไม่มีแกนทะลุถัง ไม่รั่ว ล้างง่าย พัดลม 12 V หมุนแม่เหล็กใต้ถังผสมและถังขึ้นรูป": "No shaft through the tank — no leaks, easy cleaning. 12 V motors spin magnets under the mixing and forming tanks.", "ปั๊มรีดท่อคุมอัตราไหล ~1 mL/นาที/เข็ม ให้หยดเป็นเม็ด ไม่เป็นสาย": "A peristaltic pump keeps ~1 mL/min per needle, so it drips beads, not strings.", "ล้างจนเป็นกลางเอง": "Rinses to neutral by itself", "สเปรย์ล้าง รอสะเด็ด วัด pH น้ำที่ออก ทำซ้ำจนถึงเป้า ไม่ต้องยืนเช็กกระดาษ pH": "Spray, drain, measure the pH of the runoff, repeat until on target — no pH paper needed.", "ปลอดภัยไว้ก่อน": "Safety first", "E-stop ตัดไฟมอเตอร์ด้วยฮาร์ดแวร์ · เซนเซอร์ระดับ 3 จุดติดนอกถัง: กรดไม่พอไม่ยอมเริ่ม น้ำล้างหมดหรือถังน้ำทิ้งเต็มเครื่องจะรอ": "Hardware E-stop cuts motor power · 3 non-contact level sensors: no start without acid, waits when rinse water is low or the waste tank is full.", "สั่งงานได้หลายทาง": "Control it your way", "จอสัมผัส 7″ ภาษาไทยหน้าเครื่อง เว็บแดชบอร์ด และปุ่ม START/STOP บนแผงหน้า": "Thai 7″ touch screen on the machine, a web dashboard, and START/STOP buttons on the front panel.", "7 ขั้นตอน อัตโนมัติทั้งหมด": "7 steps, fully automatic", "ผู้ใช้แค่เติมวัตถุดิบแล้วกดเริ่ม เครื่องจะเดินตามลำดับนี้เอง": "Fill the materials and press start — the machine runs this sequence on its own.", "ป้อนผง": "Dose", "ชั่งไคโตซาน + ไบโอชาร์ลงกรด": "chitosan + biochar into the acid", "~1 นาที": "~4 min", "กวนละลาย": "Dissolve", "จนเป็นเนื้อเดียว": "until uniform", "2 ชม.": "2 h", "หยดเป็นเม็ด": "Drip", "12 เข็มลง NaOH 2 M": "12 needles into 2 M NaOH", "40 นาที": "40 min", "แช่": "Cure", "ให้เม็ดแข็งแรง": "beads harden", "6 ชม.": "6 h", "ปล่อยน้ำ": "Drain", "เม็ดลงตะกร้า น้ำลงถังทิ้ง": "beads to basket, liquid to waste", "1 นาที": "1 min", "ล้าง": "Rinse", "วนจน pH ≤ 7.5": "repeat until pH ≤ 7.5", "~7 นาที": "~7 min", "เทลงถาดตาก": "Tip onto tray", "เซอร์โวพลิกตะกร้า": "servo tips the basket", "5 วิ": "5 s", "อยากเห็นของจริงขยับ?": "Want to see it move?", "ดูโมเดล 3 มิติเดินเครื่องครบทุกขั้นใน 1 นาที กล้องหมุนตามจุดสำคัญให้เอง พร้อมคำอธิบาย": "Watch the 3D model run a whole batch in one minute — the camera follows the key moments, with short explanations.", "เปิด Simulation": "Open Simulation", "ทุกชิ้นส่วนออกแบบจริงใน Fusion": "Every part designed in Fusion", "ภาพเรนเดอร์จากโมเดล CAD ที่ใช้สั่งพิมพ์และตัดเลเซอร์จริง แตะเพื่อดูภาพใหญ่": "Renders of the same CAD model used for 3D printing and laser cutting. Tap to enlarge.", "จอควบคุม 7″": "7″ touch screen", "ใช้ง่าย ภาษาไทยทั้งหมด": "Simple, fully in Thai", "วงแหวนความคืบหน้า": "Progress ring", "เห็นทันทีว่าไปถึงไหน เหลือเวลาเท่าไร": "see at a glance where it is and how long is left", "บอกว่าต้องทำอะไรต่อ": "Tells you what to do next", "พร้อมเช็กลิสต์วัตถุดิบก่อนเริ่มทุกครั้ง": "with a material checklist before every start", "แก้สูตรได้หน้าเครื่อง": "Edit the recipe on the machine", "ปริมาณผง เวลา pH เป้าหมาย ด้วยปุ่ม − / +": "powder, times and target pH with − / + buttons", "ปรับเทียบ pH 2 จุด": "Two-point pH calibration", "จุ่มบัฟเฟอร์ pH 7 และ 4 แล้วกดปุ่มเดียว": "dip in pH 7 and pH 4 buffers, one button each", "ข้อมูลเครื่อง": "Machine data", "ขนาด (กว้าง × ลึก × สูง)": "Size (W × D × H)", "≈ 85 × 38 × 99 ซม.": "≈ 85 × 38 × 99 cm", "โครงสร้าง": "Frame", "อลูมิเนียม 2020 + แผ่น PP / อะคริลิก": "2020 aluminium + PP / acrylic panels", "ตัวควบคุม": "Controller", "Arduino Mega 2560 + แผ่นชิลด์ PCB": "Arduino Mega 2560 + custom shield PCB", "หน้าจอ": "Display", "ESP32-S3 7″ จอสัมผัส 800×480": "ESP32-S3 7″ touch, 800×480", "ไฟเลี้ยง": "Power", "ตัวขับมอเตอร์": "Motor drivers", "ปริมาณต่อรอบ": "Per batch", "กรด 500 mL · ไคโตซาน 30 g · ไบโอชาร์ 10.6 g": "acid 500 mL · chitosan 30 g · biochar 10.6 g", "ถังผง": "Hoppers", "ไคโตซาน ≈ 140 g · ไบโอชาร์ ≈ 45 g (4 รอบ)": "chitosan ≈ 140 g · biochar ≈ 45 g (4 batches)", "ชิ้นงานพิมพ์ 3 มิติ": "3D-printed parts", "39 ชิ้น PETG ≈ 1.5 kg": "39 parts, PETG ≈ 1.5 kg", "ค่าวัสดุ": "Material cost", "≈ 12,926 บาท": "≈ 12,926 THB", "ดูเพิ่มเติม": "More", "เข้าไปดูข้อมูลเชิงลึก": "Dig deeper", "แดชบอร์ด": "Dashboard", "ดูสถานะ สั่งเริ่ม/หยุด เร่งเวลาจำลอง และบันทึกผลทดลอง": "Live status, start/stop, fast simulation and the experiment log", "โมเดล 3 มิติ": "3D model", "หมุน ซูม คลิกดูชื่อชิ้นส่วน เติมวัตถุดิบและเดินเครื่องเอง": "Rotate, zoom, click parts, fill it and run it yourself", "เปิดโมเดล →": "Open model →", "รายงานและเอกสาร": "Report & documents", "ผังวงจร แผ่น PCB รายการวัสดุพร้อมราคา ผลวิเคราะห์ความเป็นไปได้": "Wiring diagram, PCB, priced bill of materials, feasibility study", "อ่านรายงาน →": "Read the report →", "HK-Green-15 · โครงงานเครื่องผลิตเม็ดไฮโดรเจลไคโตซาน–ไบโอชาร์ · ออกแบบด้วย Fusion, KiCad, Arduino": "HK-Green-15 · chitosan–biochar hydrogel bead machine · designed with Fusion, KiCad, Arduino", "แผงควบคุม: จอ 7″ + ปุ่ม START/STOP/E-stop": "Control panel: 7″ screen + START/STOP/E-stop", "ถังขึ้นรูป NaOH + กล่องหยด 12 เข็ม": "NaOH forming tank + 12-needle drip box", "ถังผงไคโตซาน เติมจากด้านบนเครื่อง": "Chitosan hopper, filled from the top", "ตะกร้าล้าง + ถาดตาก": "Rinse basket + drying tray", "ช่องอิเล็กทรอนิกส์": "Electronics bay", "มุมขวา": "Right side", "ด้านหน้า": "Front"};
+const EN = {"🧊 ดูโมเดล 3 มิติ v9.2 (หมุน/ซ่อนชิ้นส่วนได้)": "🧊 Open the v9.2 3D model (rotate / hide parts)", "กวนแม่เหล็กแรงขึ้น": "Stronger magnetic stirring", "แม่เหล็ก N52 ก้อนใหญ่ขึ้นและช่องว่างแคบลง ออกแบบให้แท่งกวนไม่หลุดเมื่อใส่น้ำและสารละลายหนืด (ต้องทดสอบจริง)": "Bigger N52 magnets and a smaller gap, designed so the stir bar does not decouple under water or viscous solution (to be verified on the real machine).", "ท่อและสายไฟเป็นระเบียบ": "Tidy pipes and wiring", "ท่อน้ำยึดกับโครงด้วยคลิปพิมพ์ทุก ≤ 120 มม. สายไฟแยก 3 เส้น (DC บน, DC ส่วนต่อขยาย, AC 220 V) ในท่ออ่อน มีกล่องต่อสาย IP65": "Water hoses are clipped to the frame every ≤ 120 mm; wiring runs in 3 separate flexible conduits (DC top, DC extension, 220 V AC) with an IP65 junction box.", "ภาพรวมเครื่อง v9.2 (ด้านหน้า-ซ้าย)": "v9.2 overview (front-left)", "ด้านหลัง: ท่ออ่อนร้อยสาย 3 เส้นและท่อน้ำยึดคลิป": "Back: 3 wiring conduits and clipped hoses", "กล่องต่อสาย IP65 + สายเซอร์โวและโซลินอยด์": "IP65 junction box + servo and solenoid cables", "ตัวล็อกถังน้ำแบบฉากเสริมแรง + สแนปฟิต": "Tank hold-down brackets: gusseted + snap-fit", "แผนพัฒนา": "Roadmap", "แผนพัฒนา · v9.2": "Roadmap · v9.2", "ก้าวต่อไป: อัตโนมัติทั้งระบบ": "Next: fully automatic", "แบบ CAD รุ่นถัดไปออกแบบเสร็จแล้ว แต่ยังไม่ได้สร้างจริง เครื่องจะเติมสารเคมีเอง ล้างตัวเอง และอบเม็ดแห้งในเครื่อง คนแค่เทสต็อกกรดและ NaOH ใส่ถังข้างเครื่องสัปดาห์ละครั้ง": "The next version is fully designed in CAD but not built yet. It doses its own chemicals, cleans itself and dries the beads inside the machine; people only pour acid and NaOH stock into the side tanks once a week.", "เติมกรดและ NaOH เอง": "Doses acid and NaOH itself", "ถังอะคริลิกสั่งทำ 2 ใบ (≈ 5 ลิตร) ในถาดกันหกข้างเครื่อง เทสต็อกใส่คอถังได้เลย ปั๊มดูดขึ้นไปจ่ายเอง หลังแช่เสร็จปั๊มดูด NaOH กลับไปใช้ซ้ำ ประหยัดสารและลดน้ำเสีย": "Two custom acrylic tanks (≈ 5 L) in a spill tray beside the machine: pour the stock straight into the neck, the pumps draw it up and dose it. After curing the NaOH is pumped back and reused.", "ไม่มีเม็ดค้างก้นถัง": "No beads left behind", "หัวฉีดน้ำแนวสัมผัสผนัง 2 จุดทำงานพร้อมตัวกวน ดันเม็ดที่จมก้นไปออกทางรูระบาย": "Two tangential water jets and the stirrer sweep settled beads to the drain.", "ล้างเข็มเอง": "Self-cleaning needles", "หยดเสร็จแล้วน้ำสะอาดไหลผ่านถังกรด สาย และเข็มทั้ง 12 อัน ไคโตซานไม่แห้งอุดตันในรอบถัดไป": "After dripping, clean water flushes the acid tank, tubing and all 12 needles so chitosan can't dry and block them.", "อบแห้งในเครื่อง": "Dries in the machine", "ใต้ถาดสแตนเลสมีแผ่นฮีตเตอร์คุมที่ 60 °C พร้อมพัดลม ไม่ต้องยกไปเข้าตู้อบ": "A 60 °C heater pad under the stainless tray plus a fan: no trip to the oven.", "บัซเซอร์ + เซนเซอร์ระดับ": "Buzzer + level sensors", "บัซเซอร์ดังเมื่อเสร็จหรือมีปัญหา เซนเซอร์ 3 จุดเฝ้าถังกรด ถังน้ำล้าง และถังน้ำทิ้ง": "A buzzer sounds when the batch is done or something needs attention; 3 sensors watch the acid, rinse-water and waste tanks.", "ถังไบโอชาร์ใหญ่ขึ้น": "Bigger biochar hopper", "จุได้ ≈55 g พอ 5 รอบ เติมจากด้านบนเครื่อง": "Holds ≈55 g, enough for 5 batches, filled from the top.", "สถานะ": "Status", "แบบ CAD + เฟิร์มแวร์เสร็จ ทดสอบบน Mega จำลองครบรอบ (v9.2 ยังไม่ได้สร้างจริง ไม่ได้ทดสอบกับเม็ดจริง)": "CAD + firmware done, full batch tested on a simulated Mega (v9.2 not built yet, not tested with real beads)", "กำหนดสร้าง": "Build", "หลังการแข่งขัน IYS ครั้งที่ 7": "after the 7th IYS competition", "ค่าวัสดุ v9.2": "Material cost v9.2", "รวมทั้งเครื่อง ≈ 19,700 บาท (ประมาณการ รวมถังอะคริลิกสั่งทำ)": "whole machine ≈ 19,700 THB (estimate, incl. custom acrylic tanks)", "ชิ้นงานพิมพ์ (v9.2)": "Printed parts (v9.2)", "ทั้งเครื่อง ≈ 2.1 kg PETG (≈ 125 ชม.)": "whole machine ≈ 2.1 kg PETG (≈ 125 h)", "ภาพรวมเครื่อง v9.2 (ด้านหน้า-ซ้าย)": "v9.2 overview (front-left)", "ถังสต็อกกรด/NaOH อะคริลิกในถาดกันหก (เทใส่คอถังได้)": "Acrylic acid / NaOH stock tanks in the spill tray (pour in at the neck)", "ชุดโซลินอยด์ 3 ตัวหลังเครื่อง": "3-solenoid valve bank at the back", "หัวฉีดไล่เม็ดที่ฐานถังขึ้นรูป": "Flush jets in the chamber base", "ถาดอบ 60 °C + พัดลม": "60 °C drying tray + fan", "บอร์ดใหม่ในกล่องไฟ": "New boards in the electronics bay", "ถังไบโอชาร์ใหม่ทะลุฝาบน": "New biochar hopper through the top cover", "ขายึดเซนเซอร์ระดับ": "Level-sensor holders", "เลือกสูตรตามพืช": "Recipe by crop", "ปลูกอะไร ใช้สูตรไหน ใส่เท่าไร": "What you grow → which recipe, how much", "เลือกสูตร": "Recipe by crop", "เลือกพืช ชนิดดิน และวิธีปลูก แล้วดูได้ทันทีว่าควรตั้ง % ไบโอชาร์เท่าไร ต้องใส่เม็ดกี่กรัม และผลิตหนึ่งรอบใช้ได้กี่ต้น": "Pick the crop, soil and how you grow it: see the biochar % to set, how many grams of beads to use and how many plants one batch covers.","วิดีโอ": "Video", "จุดเด่น": "Features", "การทำงาน": "How it works", "แกลเลอรี": "Gallery", "จอควบคุม": "Touch screen", "สเปก": "Specs", "เปิดแดชบอร์ด →": "Open dashboard →", "โครงงานนักเรียน · รุ่น v8.9": "Student project · v8.9", "เครื่องผลิต": "Automatic ", "เม็ดไฮโดรเจล": "hydrogel bead", "ไคโตซาน–ไบโอชาร์ อัตโนมัติ": "maker — chitosan + biochar", "เติมวัตถุดิบ กดปุ่มเดียว เครื่องผสม หยดขึ้นรูปเม็ด แช่ ล้างจนเป็นกลาง แล้วเทลงถาดตากให้เองทั้งหมด ราว 9 ชั่วโมงต่อรอบโดยไม่ต้องเฝ้า": "Fill it, press one button: it mixes, drips the beads, cures them, rinses them to neutral and tips them onto the drying tray by itself — about 9 hours per batch, unattended.", "ดูการทำงาน (Simulation)": "Watch it work (Simulation)", "เครื่องทำอะไรบ้าง": "What it does", "หยดพร้อมกัน 12 เข็ม": "12 needles at once", "เม็ดขนาดสม่ำเสมอ": "uniform bead size", "ล้างจน pH 7.5": "Rinsed to pH 7.5", "วัดเองทุกรอบล้าง": "measured every rinse", "จอสัมผัส 7″ + เว็บ": "7″ touch screen + web", "ดู/สั่งงานได้ทั้งสองทาง": "watch and control from both", "สารละลายต่อรอบ": "solution per batch", "เข็มหยดพร้อมกัน": "needles dripping together", "≈ 9 ชม.": "≈ 9 h", "ต่อรอบ อัตโนมัติ": "per batch, automatic", "4 รอบ": "4 batches", "ถังผงเติมครั้งเดียว": "per powder refill", "บาท ค่าวัสดุทั้งเครื่อง": "THB of materials", "วิดีโอแนะนำ": "Intro video", "รู้จัก GeoWrisX ใน 2 นาที": "GeoWrisX in 2 minutes", "ออกแบบให้ทำงานแทนคน ตั้งแต่ผงจนเป็นเม็ด": "Built to do the work, from powder to beads", "ทุกขั้นตอนในสูตรของทีม (ไคโตซาน 6 % ในกรดอะซิติก 1 M + ไบโอชาร์ 2 % ของน้ำหนักกรดรวมไคโตซาน หยดลง NaOH 2 M) ถูกแปลงเป็นงานของเครื่อง": "Every step of the team's recipe (6 % chitosan in 1 M acetic acid + biochar at 2 % of the acid + chitosan weight, dripped into 2 M NaOH) became a machine task.", "ชั่งผงด้วยสกรู 2 ชุด": "Two dosing augers", "สกรูใหญ่ป้อนไคโตซาน สกรูมอเตอร์ N20 ป้อนไบโอชาร์ 2 % ของน้ำหนักกรด + ไคโตซาน (≈ 10.6 g ต่อรอบ)": "A big auger doses chitosan; an N20 micro-auger adds biochar at 2 % of the acid + chitosan weight (≈ 10.6 g per batch).", "กวนด้วยแม่เหล็ก": "Magnetic stirring", "ไม่มีแกนทะลุถัง ไม่รั่ว ล้างง่าย พัดลม 12 V หมุนแม่เหล็กใต้ถังผสมและถังขึ้นรูป": "No shaft through the tank — no leaks, easy cleaning. 12 V motors spin magnets under the mixing and forming tanks.", "ปั๊มรีดท่อคุมอัตราไหล ~1 mL/นาที/เข็ม ให้หยดเป็นเม็ด ไม่เป็นสาย": "A peristaltic pump keeps ~1 mL/min per needle, so it drips beads, not strings.", "ล้างจนเป็นกลางเอง": "Rinses to neutral by itself", "สเปรย์ล้าง รอสะเด็ด วัด pH น้ำที่ออก ทำซ้ำจนถึงเป้า ไม่ต้องยืนเช็กกระดาษ pH": "Spray, drain, measure the pH of the runoff, repeat until on target — no pH paper needed.", "ปลอดภัยไว้ก่อน": "Safety first", "E-stop ตัดไฟมอเตอร์ด้วยฮาร์ดแวร์ · เซนเซอร์ระดับ 3 จุดติดนอกถัง: กรดไม่พอไม่ยอมเริ่ม น้ำล้างหมดหรือถังน้ำทิ้งเต็มเครื่องจะรอ": "Hardware E-stop cuts motor power · 3 non-contact level sensors: no start without acid, waits when rinse water is low or the waste tank is full.", "สั่งงานได้หลายทาง": "Control it your way", "จอสัมผัส 7″ ภาษาไทยหน้าเครื่อง เว็บแดชบอร์ด และปุ่ม START/STOP บนแผงหน้า": "Thai 7″ touch screen on the machine, a web dashboard, and START/STOP buttons on the front panel.", "7 ขั้นตอน อัตโนมัติทั้งหมด": "7 steps, fully automatic", "ผู้ใช้แค่เติมวัตถุดิบแล้วกดเริ่ม เครื่องจะเดินตามลำดับนี้เอง": "Fill the materials and press start — the machine runs this sequence on its own.", "ป้อนผง": "Dose", "ชั่งไคโตซาน + ไบโอชาร์ลงกรด": "chitosan + biochar into the acid", "~1 นาที": "~4 min", "กวนละลาย": "Dissolve", "จนเป็นเนื้อเดียว": "until uniform", "2 ชม.": "2 h", "หยดเป็นเม็ด": "Drip", "12 เข็มลง NaOH 2 M": "12 needles into 2 M NaOH", "40 นาที": "40 min", "แช่": "Cure", "ให้เม็ดแข็งแรง": "beads harden", "6 ชม.": "6 h", "ปล่อยน้ำ": "Drain", "เม็ดลงตะกร้า น้ำลงถังทิ้ง": "beads to basket, liquid to waste", "1 นาที": "1 min", "ล้าง": "Rinse", "วนจน pH ≤ 7.5": "repeat until pH ≤ 7.5", "~7 นาที": "~7 min", "เทลงถาดตาก": "Tip onto tray", "เซอร์โวพลิกตะกร้า": "servo tips the basket", "5 วิ": "5 s", "อยากเห็นของจริงขยับ?": "Want to see it move?", "ดูโมเดล 3 มิติเดินเครื่องครบทุกขั้นใน 1 นาที กล้องหมุนตามจุดสำคัญให้เอง พร้อมคำอธิบาย": "Watch the 3D model run a whole batch in one minute — the camera follows the key moments, with short explanations.", "เปิด Simulation": "Open Simulation", "ทุกชิ้นส่วนออกแบบจริงใน Fusion": "Every part designed in Fusion", "ภาพเรนเดอร์จากโมเดล CAD ที่ใช้สั่งพิมพ์และตัดเลเซอร์จริง แตะเพื่อดูภาพใหญ่": "Renders of the same CAD model used for 3D printing and laser cutting. Tap to enlarge.", "จอควบคุม 7″": "7″ touch screen", "ใช้ง่าย ภาษาไทยทั้งหมด": "Simple, fully in Thai", "วงแหวนความคืบหน้า": "Progress ring", "เห็นทันทีว่าไปถึงไหน เหลือเวลาเท่าไร": "see at a glance where it is and how long is left", "บอกว่าต้องทำอะไรต่อ": "Tells you what to do next", "พร้อมเช็กลิสต์วัตถุดิบก่อนเริ่มทุกครั้ง": "with a material checklist before every start", "แก้สูตรได้หน้าเครื่อง": "Edit the recipe on the machine", "ปริมาณผง เวลา pH เป้าหมาย ด้วยปุ่ม − / +": "powder, times and target pH with − / + buttons", "ปรับเทียบ pH 2 จุด": "Two-point pH calibration", "จุ่มบัฟเฟอร์ pH 7 และ 4 แล้วกดปุ่มเดียว": "dip in pH 7 and pH 4 buffers, one button each", "ข้อมูลเครื่อง": "Machine data", "ขนาด (กว้าง × ลึก × สูง)": "Size (W × D × H)", "≈ 85 × 38 × 99 ซม.": "≈ 85 × 38 × 99 cm", "โครงสร้าง": "Frame", "อลูมิเนียม 2020 + แผ่น PP / อะคริลิก": "2020 aluminium + PP / acrylic panels", "ตัวควบคุม": "Controller", "Arduino Mega 2560 + แผ่นชิลด์ PCB": "Arduino Mega 2560 + custom shield PCB", "หน้าจอ": "Display", "ESP32-S3 7″ จอสัมผัส 800×480": "ESP32-S3 7″ touch, 800×480", "ไฟเลี้ยง": "Power", "ตัวขับมอเตอร์": "Motor drivers", "ปริมาณต่อรอบ": "Per batch", "กรด 500 mL · ไคโตซาน 30 g · ไบโอชาร์ 10.6 g": "acid 500 mL · chitosan 30 g · biochar 10.6 g", "ถังผง": "Hoppers", "ไคโตซาน ≈ 140 g · ไบโอชาร์ ≈ 45 g (4 รอบ)": "chitosan ≈ 140 g · biochar ≈ 45 g (4 batches)", "ชิ้นงานพิมพ์ 3 มิติ": "3D-printed parts", "39 ชิ้น PETG ≈ 1.5 kg": "39 parts, PETG ≈ 1.5 kg", "ค่าวัสดุ": "Material cost", "≈ 12,926 บาท": "≈ 12,926 THB", "ดูเพิ่มเติม": "More", "เข้าไปดูข้อมูลเชิงลึก": "Dig deeper", "แดชบอร์ด": "Dashboard", "ดูสถานะ สั่งเริ่ม/หยุด เร่งเวลาจำลอง และบันทึกผลทดลอง": "Live status, start/stop, fast simulation and the experiment log", "โมเดล 3 มิติ": "3D model", "หมุน ซูม คลิกดูชื่อชิ้นส่วน เติมวัตถุดิบและเดินเครื่องเอง": "Rotate, zoom, click parts, fill it and run it yourself", "เปิดโมเดล →": "Open model →", "รายงานและเอกสาร": "Report & documents", "ผังวงจร แผ่น PCB รายการวัสดุพร้อมราคา ผลวิเคราะห์ความเป็นไปได้": "Wiring diagram, PCB, priced bill of materials, feasibility study", "อ่านรายงาน →": "Read the report →", "GeoWrisX · โครงงานเครื่องผลิตเม็ดไฮโดรเจลไคโตซาน–ไบโอชาร์ · ออกแบบด้วย Fusion, KiCad, Arduino": "GeoWrisX · chitosan–biochar hydrogel bead machine · designed with Fusion, KiCad, Arduino", "แผงควบคุม: จอ 7″ + ปุ่ม START/STOP/E-stop": "Control panel: 7″ screen + START/STOP/E-stop", "ถังขึ้นรูป NaOH + กล่องหยด 12 เข็ม": "NaOH forming tank + 12-needle drip box", "ถังผงไคโตซาน เติมจากด้านบนเครื่อง": "Chitosan hopper, filled from the top", "ตะกร้าล้าง + ถาดตาก": "Rinse basket + drying tray", "ช่องอิเล็กทรอนิกส์": "Electronics bay", "มุมขวา": "Right side", "ด้านหน้า": "Front"};
 // TH / EN: every Thai text node with an entry in EN is swapped; choice kept in localStorage (?lang=en also works)
 const TH = new Map();
 function setLang(l) {
@@ -426,10 +448,10 @@ function setLang(l) {
   document.querySelectorAll('[alt]').forEach((e) => { e.dataset.th = e.dataset.th || e.alt; e.alt = l === 'en' && EN[e.dataset.th] ? EN[e.dataset.th] : e.dataset.th; });
   document.documentElement.lang = l === 'en' ? 'en' : 'th'; document.getElementById('lang').textContent = l === 'en' ? 'ไทย' : 'EN';
   document.querySelectorAll('a[href^="app.html"]').forEach((a) => { const u = new URL(a.getAttribute('href'), location.href); if (l === 'en') u.searchParams.set('lang', 'en'); else u.searchParams.delete('lang'); a.href = u.pathname.split('/').pop() + u.search + u.hash; });
-  try { localStorage.setItem('hk15_lang', l); } catch (e) {}
+  try { localStorage.setItem('gwx_lang', l); } catch (e) {}
   window.LANG = l; window.dispatchEvent(new Event('hklang'));
 }
-let L0 = new URLSearchParams(location.search).get('lang'); try { L0 = L0 || localStorage.getItem('hk15_lang'); } catch (e) {}
+let L0 = new URLSearchParams(location.search).get('lang'); try { L0 = L0 || localStorage.getItem('gwx_lang'); } catch (e) {}
 setLang(L0 === 'en' ? 'en' : 'th');
 document.getElementById('lang').onclick = () => setLang(window.LANG === 'en' ? 'th' : 'en');
 
@@ -472,5 +494,6 @@ addEventListener('scroll', () => document.getElementById('nav').classList.toggle
 <script src="pwa.js"></script>
 <script src="crops.js"></script>
 <script>HKCrops.mount(document.getElementById('cropTool'));</script>
+<script src="site_content.js"></script>
 </body>
 </html>

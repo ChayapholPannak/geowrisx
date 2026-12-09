@@ -1,5 +1,8 @@
 User-agent: *
 Allow: /
+Disallow: /admin.html
+Disallow: /admin.js
+Disallow: /data/
 Disallow: /fw/
 
-Sitemap: https://chayapholpannak.github.io/hk-green-15-pro/sitemap.xml
+Sitemap: https://chayapholpannak.github.io/geowrisx/sitemap.xml

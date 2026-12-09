@@ -1,219 +1,117 @@
-# HK-Green-15 — v2
+# GeoWrisX
 
-**เครื่องผลิตเม็ดไฮโดรเจลไคโตซาน–ไบโอชาร์อัตโนมัติ** · automatic chitosan–biochar hydrogel bead machine
-พร้อมแดชบอร์ด โมเดล 3 มิติ จอสัมผัสจำลอง 7 นิ้ว และ **backend ที่รันได้จริง**
+เว็บไซต์และซอฟต์แวร์ชุดเครื่องผลิตเม็ดไฮโดรเจลไคโตซาน–ไบโอชาร์อัตโนมัติ
+ประกอบด้วยหน้าแนะนำเครื่อง แดชบอร์ดควบคุม โมเดล 3 มิติ ทัวร์ 10 ฉาก
+จอควบคุม 7″ (WASM) แปลงทดลอง ตลาดชุมชน และโหมดจำลองที่รันได้ในเบราว์เซอร์
 
-> A rebuilt, hardened and completed version of the original HK-Green-15 artifact.
-> The original site is a static demo; this one ships the backend it promised.
+**เว็บที่ใช้งานจริง:** https://chayapholpannak.github.io/geowrisx/
+**หลังบ้าน (admin):** https://chayapholpannak.github.io/geowrisx/admin.html
 
 ---
 
-## 🔗 Live demo
+## หน้าในเว็บไซต์
 
-**https://chayapholpannak.github.io/hk-green-15-pro/**
-
-| หน้า | ลิงก์ |
+| หน้า | ใช้ทำอะไร |
 |---|---|
-| หน้าแรก / showcase | `/` |
-| แดชบอร์ด + Simulation | `/app.html` |
-| ทัวร์ 3 มิติ 10 ฉาก | `/app.html?tour=1` |
-| จอ 7 นิ้ว (WASM) | `/app.html#screen` |
-| แปลงทดลอง | `/trials.html` |
-| ตลาดไบโอชาร์ | `/market.html` |
-| สำรอง/ย้ายข้อมูล | `/backup.html` |
+| `index.html` | หน้าแนะนำเครื่อง วิดีโอ จุดเด่น ขั้นตอน สเปก และคลังภาพ |
+| `app.html` | แดชบอร์ด: สถานะเครื่อง, สั่งงาน, 3D (`?tour=1`), จอ 7″, รอบการผลิต, ทดสอบ |
+| `learn.html` | สูตรการผลิต ความรู้เรื่องไคโตซาน/ไบโอชาร์ และวิธีตรวจคุณภาพ |
+| `trials.html` | แผนทดลองดินและพืช ผลการทดลอง |
+| `market.html` | ตลาดชุมชนสำหรับรับซื้อวัตถุดิบและขายเม็ด |
+| `business.html` | โมเดลธุรกิจและต้นทุน |
+| `judges.html` | สรุปสำหรับคณะกรรมการ |
+| `backup.html` | ส่งออก/นำเข้าข้อมูลในเบราว์เซอร์ |
+| `admin.html` | **หลังบ้าน**: เข้าสู่ระบบเพื่อแก้ไขเนื้อหาเว็บ ตลาด และดูข้อมูล |
 
-On the hosted build the in-browser simulator is active — everything works with **no server**.
-
----
-
-## ✨ What this version adds
-
-| # | Improvement | Why it matters |
-|---|---|---|
-| 1 | **`server.py` — the missing backend** | Upstream README says `python3 server.py`; the file did not exist. Now it does, stdlib-only. |
-| 2 | **Server-side persistence** | Batches are written to `data/batches.json`, so results survive reloads and are shared across browsers. |
-| 3 | **Simulator on every host** | `?sim=1` forces simulation (works on `localhost`, `file://`, anywhere); `?real=1` forces hardware. |
-| 4 | **Optional real-hardware bridge** | `--serial COM4` streams the same NDJSON protocol as the browser Web Serial path. |
-| 5 | **`backup.html`** | Export / import all local data as one JSON file — move a field trial between devices. |
-| 6 | **Proper offline + 404** | Dedicated `offline.html` / `404.html`; service worker covers every page, not just the dashboard. |
-| 7 | **SEO / social cards** | Canonical URLs, Open Graph, Twitter cards, `robots.txt`, `sitemap.xml`. |
-| 8 | **Richer PWA manifest** | Screenshots, categories, four shortcuts, `id`, `display_override`. |
-| 9 | **Accessibility pass** | Visible focus rings, reduced-motion support, print styles. |
-| 10 | **Fixed upstream bugs** | Two gallery images (`electronics.jpg`, `rinse_tray.jpg`) returned 404 — now present. |
-| 11 | **Security headers** | `_headers` for Cloudflare Pages / Netlify (CSP, nosniff, frame options). |
-| 12 | **Docs** | This README, architecture notes and attribution (see `NOTICE.md`). |
+ทุกหน้าใช้ภาษาไทยเป็นหลักและสลับเป็นอังกฤษได้ ปุ่ม `◐` สลับธีมสว่าง/มืด
 
 ---
 
-## 🚀 Quick start
+## หลังบ้าน (admin)
 
-### A. Static demo (no server)
+- เปิด `/admin.html`
+- **ชื่อผู้ใช้:** `GeoWrisX`
+- **รหัสผ่าน:** `CCLP001`
+
+สิ่งที่แก้ได้
+
+1. **ตั้งค่าเว็บไซต์** — ชื่อแบรนด์ คำโปรย สีแบรนด์ ข้อความ footer แถบประกาศ และช่องทางติดต่อ
+2. **เนื้อหาหน้าแรก** — ย่อหน้าคำอธิบาย แถบตัวเลข 5 ช่อง และการ์ดจุดเด่น 6 ใบ (เพิ่ม/ลบได้)
+3. **ตลาด / สินค้า** — แก้ `shops.json` ผ่านหน้าเว็บ พร้อมตรวจ JSON ก่อนบันทึก
+4. **รอบการผลิต** — ดู/ลบ/Dowload CSV ของข้อมูลที่แดชบอร์ดโหมดจำลองบันทึกไว้
+5. **สำรองข้อมูล** — ส่งออก/นำเข้าทุกอย่างเป็นไฟล์ JSON ไฟล์เดียว
+6. **ความปลอดภัย** — เปลี่ยนรหัสผ่าน (เก็บเป็น SHA-256 ในเบราว์เซอร์)
+
+### ปุ่ม “บันทึก” กับ “เผยแพร่” ต่างกันอย่างไร
+
+| ปุ่ม | ผล |
+|---|---|
+| บันทึก | เก็บใน `localStorage` ของเบราว์เซอร์นี้ — เห็นผลทันทีในแท็บนี้และแท็บอื่นของเครื่องเดียวกัน |
+| เผยแพร่ | ส่ง `POST /api/content` ไปที่ `server.py` (ตรวจ Basic Auth ฝั่งเซิร์ฟเวอร์) แล้วเขียนทับ `data/content.json` ให้ทุกคนเห็น · ถ้าเป็นโฮสต์ static จะดาวน์โหลด `content.json` มาให้แทน เพื่อเอาไปอัปโหลดที่ `data/` |
+
+> **ข้อจำกัดที่ต้องรู้:** บน GitHub Pages ไม่มีเซิร์ฟเวอร์ การตรวจรหัสผ่านจึงเกิดขึ้นในเบราว์เซอร์
+> (เก็บเป็น SHA-256 ไม่ได้เก็บรหัสจริง) — กันคนทั่วไปได้ แต่ไม่ใช่ความปลอดภัยระดับเซิร์ฟเวอร์
+> ถ้าต้องการยืนยันตัวตนจริง ให้รัน `server.py` เอง ซึ่งตรวจรหัสฝั่งเซิร์ฟเวอร์ทุกครั้งที่เขียน
+
+---
+
+## รันเองในเครื่อง
 
 ```bash
+# เว็บ static ล้วน (ไม่มี backend)
 python -m http.server 8080
-# open http://localhost:8080/app.html?sim=1
-```
 
-Or simply open the deployed link above. The simulator lives entirely in the browser
-(`static_mode.js` swaps `fetch` and `EventSource`).
-
-### B. Real backend (simulated machine)
-
-```bash
-python server.py
-# open http://localhost:8080/app.html
-```
-
-The dashboard talks to `/api/*` and `/events` for real; the machine itself is simulated
-server-side so you can drive a full 9-hour cycle at ×600 (≈ 1 minute).
-
-```bash
+# หรือเปิด backend จริง (แนะนำ)
 python server.py --port 8080 --speed 600 --open
+python server.py --serial COM4          # ต่อ Arduino Mega (ต้อง pip install pyserial)
+python server.py --admin-pass "รหัสใหม่" # เปลี่ยนรหัสหลังบ้าน
 ```
 
-### C. Real hardware
+- แดชบอร์ด: http://localhost:8080/app.html
+- หลังบ้าน: http://localhost:8080/admin.html
 
-```bash
-pip install pyserial
-python server.py --serial COM4        # Windows
-python server.py --serial /dev/ttyACM0 # Linux / macOS
-```
+### API
 
-The serial protocol is newline-delimited:
-
-```
-host -> Mega : START | STOP | RESET | SET:<key>=<val> | TEST:<out>=<val>
-Mega -> host : {"t":"rig", ...} | {"t":"log","msg":"..."}
-```
-
----
-
-## 🧠 Architecture
-
-```
-                    ┌──────────────────────────────┐
-                    │  app.html  (dashboard)       │
-                    │  app.js · model3d.js · i18n  │
-                    └───────────────┬──────────────┘
-                                    │  fetch /api/* · EventSource /events
-        ┌───────────────────────────┼────────────────────────────┐
-        │                           │                            │
-  static_mode.js              server.py                    Web Serial
-  (browser simulator)      (reference backend)          (Arduino Mega)
-        │                           │                            │
-   GitHub Pages                data/batches.json       115200 baud NDJSON
-   no backend                 optional --serial
-```
-
-### Batch cycle
-
-```
-IDLE → DOSE → DISSOLVE → DRIP → SET → DRAIN →
-RINSE_SPRAY → RINSE_WAIT → (rinse until pH ≤ target)
-→ TILT → TILT_BACK → DONE            (+ SAFE on stop / E-stop)
-```
-
-### Core formulas (shared by the JS and Python simulators)
-
-| Quantity | Formula |
-|---|---|
-| Auger dose time | `dose_g / 0.89 / 30 × 60` s |
-| Biochar dose time | `(acid_ml + dose_g) × biochar_pct/100 / 0.09 / 30 × 60` s |
-| Pump flow | `max(0, (PWM−30)/110 × 12.5) × flow_k` mL/min |
-| Bead diameter | `cbrt(6 × 0.02 × 1000 / π) × 0.8 ≈ 2.70 mm` |
-| Bead count | `floor(dripped_ml / 0.02)` |
-| pH | `14 + log10([OH⁻])`, floor 6.8 |
-| Rinse decay | `[OH⁻] *= true_k × U(0.9, 1.1)` |
-| Dissolution | `dissolved += (1 − dissolved)(1 − e^(−dt/τ))`, `τ = 535500 / max(top_pwm,1)` ms |
-
-`true_k ∈ U(0.10, 0.16)` and `flow_k ∈ U(0.92, 1.08)` are redrawn per session, so two runs of
-the same recipe are never identical.
-
----
-
-## 🔌 API
-
-| Method | Path | Description |
+| Method | Path | หมายเหตุ |
 |---|---|---|
-| GET | `/api/info` | `{mode, history, logs, bead_d_model_mm, needles, sol_ml}` |
-| POST | `/api/cmd` | `{cmd: start\|stop\|reset\|set\|test\|sim, ...}` |
-| GET | `/api/batches` | batch log array |
-| POST | `/api/batches` | append a row, or `{delete: id}` |
-| GET | `/api/batches.csv` | CSV export (UTF-8 BOM for Excel) |
-| GET | `/api/history.csv` | rig history CSV |
-| GET | `/api/components` | exploded-part manifest |
-| GET | `/api/project` | market/project data |
-| GET | `/events` | SSE stream of `{t:"rig"\|"log"}` |
-
-`mode` is `sim` · `serial` · `online`, and the dashboard adapts its controls to it.
+| GET | `/api/info` | สถานะเครื่อง เวอร์ชัน จำนวนเข็ม |
+| POST | `/api/cmd` | `start` / `stop` / `reset` / `set` / `test` |
+| GET/POST | `/api/batches` | อ่าน/เพิ่ม/ลบรอบการผลิต (เก็บที่ `data/batches.json`) |
+| GET | `/api/batches.csv`, `/api/history.csv` | ดาวน์โหลด CSV (UTF-8 BOM เปิดใน Excel ได้) |
+| GET | `/api/content` | เนื้อหาเว็บที่เผยแพร่ |
+| POST | `/api/content` | เขียนเนื้อหาใหม่ (Basic auth) |
+| GET | `/api/components`, `/api/project` | ชิ้นส่วนและข้อมูลตลาด |
+| GET | `/events` | SSE สถานะเครื่องและ log แบบสด |
 
 ---
 
-## 🗂 Project layout
+## โหมดจำลอง
+
+- ค่าเริ่มต้น: จำลองเมื่อไม่ได้อยู่บน `localhost`/`127.0.0.1`
+- บังคับเลือกได้ด้วย query string: `?sim=1` (จำลอง) หรือ `?real=1` (ต่อ backend)
+- ใช้ค่าเดียวกับ `static_mode.js`: สารละลาย 500 mL, เม็ด 0.02 g, sphericity 0.8, Ø ≈ 2.70 mm
+
+---
+
+## โครงสร้างไฟล์
 
 ```
-index.html          landing / showcase
-app.html            dashboard (live, run, 3D, screen, batch, test, cal, doc)
-learn.html          explainer
-trials.html         field-trial planner/logger
-market.html         biochar marketplace
-business.html       business case
-judges.html         judging summary
-backup.html         data export / import
-404.html offline.html
-
-app.js              dashboard controller
-static_mode.js      in-browser simulator + fetch/SSE shims
-model3d.js          three.js scene, part groups, 10-scene tour
-screen.js           WASM 7" screen bridge
-crops.js trial.js   agronomy helpers
-i18n.js             Thai / English
-sw.js pwa.js        offline + install
-server.py           reference backend (this version)
-data/batches.json   server-side batch store (created at runtime)
-
-model/              GLB models
-display/            ESP32 LVGL UI compiled to WASM
-parts/              exploded part renders + manifest
-doc/                manuals, SOP, PCB, wiring, BOM
-vendor/             three.js modules
-fw/                 camera firmware binary
+index.html app.html admin.html …   หน้าเว็บ (static, ไม่มี build step)
+style.css admin.css crops.css      ธีมและเลย์เอาต์
+app.js static_mode.js model3d.js   แดชบอร์ด, ตัวจำลอง, โมเดล 3 มิติ
+site_content.js                    ชั้นเนื้อหาที่อ่าน data/content.json + ค่าที่แอดมินแก้
+admin.js                           ตรรกะหลังบ้าน
+data/content.json                  เนื้อหาที่เผยแพร่ (แก้ผ่านหลังบ้าน)
+shops.json                         ข้อมูลตลาดเริ่มต้น
+server.py                          backend อ้างอิง (stdlib เท่านั้น)
+sw.js manifest.webmanifest         PWA / ออฟไลน์
 ```
 
 ---
 
-## 🧪 Data & privacy
+## เครดิตและลิขสิทธิ์
 
-- Static build: everything stays in `localStorage` (`hk15_batches`, `hk15_trial`, `hk15_3d`, `hk15_lang`, `theme`).
-- Server build: batches are stored in `data/batches.json` on the machine running `server.py`.
-- Sample rows are labelled **“ข้อมูลตัวอย่าง (สมมติ)”** — they are not real measurements.
-- No analytics, no tracking, no accounts.
-
----
-
-## ⚠️ Security notes
-
-- The optional MQTT path (`?dev=<id>&k=<key>`) uses the **public** `broker.hivemq.com` with a
-  plaintext key prefix as the only gate. Do not use it on a live machine over the internet.
-  Prefer Web Serial or this local backend.
-- `_headers` provides a CSP and hardening for hosts that honour it. GitHub Pages ignores it.
-
----
-
-## 📄 Attribution & licence
-
-Original design, 3D model, firmware and content: **HK-Green-15 project**
-(upstream: [`TANACHAT007/hk-green-15`](https://github.com/TANACHAT007/hk-green-15)).
-This repository keeps that attribution and adds the backend, fixes and documentation
-described above. The upstream repository does not declare a licence; see `NOTICE.md`
-before redistributing or using it commercially.
-
----
-
-## 🧾 Not included upstream (and not recovered here)
-
-- Arduino Mega firmware source (`.ino` / `.cpp`)
-- ESP32 LVGL screen source (only the compiled `hk_display.wasm` is published)
-- Original Fusion 360 / KiCad source files
-
-Everything else — site, 3D models, WASM screen, parts, documents, media — is included.
+โครงการต้นทาง: [TANACHAT007/hk-green-15](https://github.com/TANACHAT007/hk-green-15)
+งานนี้เป็นเวอร์ชันต่อยอด (รีแบรนด์เป็น GeoWrisX พร้อมหลังบ้านและ backend ที่ต้นทางไม่มี)
+repo ต้นทางไม่มีไฟล์สัญญาอนุญาต จึงไม่ถือว่าเป็น open source โดยปริยาย —
+อ่านรายละเอียดใน [NOTICE.md](NOTICE.md) ก่อนนำไปใช้เชิงพาณิชย์

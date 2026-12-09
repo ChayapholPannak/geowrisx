@@ -3,23 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#10b981">
+<meta name="theme-color" content="#125e71">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<title>สำรองข้อมูล — HK-Green-15</title>
-<meta name="description" content="ส่งออกและนำเข้าข้อมูลผลการผลิต แปลงทดลอง และสถานะ 3D ของ HK-Green-15 เป็นไฟล์เดียว">
+<title>สำรองข้อมูล — GeoWrisX</title>
+<meta name="description" content="ส่งออกและนำเข้าข้อมูลผลการผลิต แปลงทดลอง และสถานะ 3D ของ GeoWrisX เป็นไฟล์เดียว">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#f7f8ff; --panel:#fff; --panel2:#f1f3ff; --line:#e6e8f5; --text:#1d1b3a; --muted:#5d6180;
-    --accent:#10b981; --accent2:#22c3a6; --warn:#f59e0b; --danger:#ef4444;
-    --shadow:0 2px 4px rgba(60,50,140,.04), 0 14px 34px rgba(60,50,140,.08);
+    --bg:#f4f7f6; --panel:#fff; --panel2:#eef4f2; --line:#dce6e3; --text:#122e36; --muted:#4f6a71;
+    --accent:#125e71; --accent2:#1b7d8f; --warn:#f59e0b; --danger:#ef4444;
+    --shadow:0 2px 4px rgba(12,68,83,.04), 0 14px 34px rgba(12,68,83,.08);
   }
   @media (prefers-color-scheme: dark){ :root{
-    --bg:#13122a; --panel:#1c1b38; --panel2:#25244a; --line:#302f58; --text:#eeeefe; --muted:#a3a2cc;
+    --bg:#0d1b1f; --panel:#12262b; --panel2:#17333a; --line:#24444c; --text:#eef4f4; --muted:#a3a2cc;
     --shadow:0 1px 2px rgba(0,0,0,.35);
   }}
   *{box-sizing:border-box}
@@ -59,8 +59,8 @@
 </head>
 <body>
 <header><div class="wrap">
-  <div class="logo">HK</div>
-  <div><b>HK-Green-15</b><small>สำรองข้อมูล · Data backup</small></div>
+  <div class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false" style="width:100%;height:100%;display:block"><path d="M16 3.6 26.9 9.9v12.2L16 28.4 5.1 22.1V9.9z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><circle cx="16" cy="16" r="2.9" fill="currentColor"/><path d="M16 13.1V6.6M18.5 17.4 24.2 20.7M13.5 17.4 7.8 20.7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></div>
+  <div><b>GeoWrisX</b><small>สำรองข้อมูล · Data backup</small></div>
   <div class="sp"></div>
   <a class="btn" href="app.html">← แดชบอร์ด</a>
 </div></header>
@@ -97,11 +97,11 @@
 
   <section class="card">
     <h2>ล้างข้อมูล</h2>
-    <p class="hint">This clears all HK-Green-15 data in this browser. It cannot be undone.</p>
+    <p class="hint">This clears all GeoWrisX data in this browser. It cannot be undone.</p>
     <div class="row"><button class="btn danger" id="clear">ล้างข้อมูลทั้งหมด</button></div>
   </section>
 
-  <footer>HK-Green-15 · ข้อมูลอยู่ในเบราว์เซอร์ของคุณเท่านั้น</footer>
+  <footer>GeoWrisX · ข้อมูลอยู่ในเบราว์เซอร์ของคุณเท่านั้น</footer>
 </main>
 
 <div class="toast" id="toast"></div>
@@ -109,7 +109,7 @@
 <script>
 (function () {
   "use strict";
-  var KEYS = ["hk15_batches", "hk15_trial", "hk15_3d", "hk15_lang", "theme", "hk15_pwa"];
+  var KEYS = ["gwx_batches", "gwx_trial", "gwx_3d", "gwx_lang", "theme", "gwx_pwa"];
   var CSV = ["id","time","biochar_pct","rep","dose_g","drip_min","beads_n","bead_d_mm","bead_d_sd","yield_wet_g","dry_g","swell_g","swelling_pct","final_ph","rinse_cycles","run_h","note"];
 
   function $(id){ return document.getElementById(id); }
@@ -125,7 +125,7 @@
     var data = {};
     KEYS.forEach(function(k){ var v = read(k); if (v != null) data[k] = v; });
     return {
-      app: "hk-green-15",
+      app: "geowrisx",
       version: 2,
       exported_at: new Date().toISOString(),
       source: location.origin + location.pathname,
@@ -134,14 +134,14 @@
   }
 
   function renderStats(){
-    var b = read("hk15_batches") || [];
-    var t = read("hk15_trial");
-    var d = read("hk15_3d");
+    var b = read("gwx_batches") || [];
+    var t = read("gwx_trial");
+    var d = read("gwx_3d");
     var items = [
       ["แบทช์ / batches", count(b)],
       ["แปลงทดลอง / trials", t && (t.trials || t.plants) ? count(t.trials || t.plants) : count(t)],
       ["สถานะ 3D / inventory", count(d)],
-      ["ภาษา / language", readRaw("hk15_lang") || "th"]
+      ["ภาษา / language", readRaw("gwx_lang") || "th"]
     ];
     $("stats").innerHTML = items.map(function(it){
       return '<div class="stat"><b>' + String(it[1]) + '</b><span>' + it[0] + '</span></div>';
@@ -167,7 +167,7 @@
 
   $("expJson").addEventListener("click", function(){
     var stamp = new Date().toISOString().slice(0, 10);
-    download("hk-green-15-backup-" + stamp + ".json", JSON.stringify(collect(), null, 2));
+    download("geowrisx-backup-" + stamp + ".json", JSON.stringify(collect(), null, 2));
     toast("ส่งออก JSON แล้ว");
   });
 
@@ -179,7 +179,7 @@
   });
 
   $("expCsv").addEventListener("click", function(){
-    var rows = read("hk15_batches") || [];
+    var rows = read("gwx_batches") || [];
     if (!Array.isArray(rows) || !rows.length) { toast("ยังไม่มีข้อมูลแบทช์"); return; }
     download("batches.csv", csvText(rows), "text/csv;charset=utf-8");
     toast("ส่งออก CSV แล้ว");
@@ -226,7 +226,7 @@
   });
 
   $("clear").addEventListener("click", function(){
-    if (!confirm("ลบข้อมูล HK-Green-15 ทั้งหมดในเบราว์เซอร์นี้?\nDelete all HK-Green-15 data in this browser?")) return;
+    if (!confirm("ลบข้อมูล GeoWrisX ทั้งหมดในเบราว์เซอร์นี้?\nDelete all GeoWrisX data in this browser?")) return;
     KEYS.forEach(function(k){ try { localStorage.removeItem(k); } catch(e){} });
     toast("ล้างข้อมูลแล้ว"); renderStats();
   });

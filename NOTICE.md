@@ -1,39 +1,43 @@
-# NOTICE — attribution and licensing
+# NOTICE — ที่มา ลิขสิทธิ์ และขอบเขตของงาน
 
-## Original work
+## 1. งานต้นทาง
 
-This repository is a derivative of the **HK-Green-15** project:
+เว็บไซต์ชุดนี้ต่อยอดจากโครงการ **HK-Green-15**
 
-- Upstream repository: https://github.com/TANACHAT007/hk-green-15
-- Upstream live site: https://tanachat007.github.io/hk-green-15/
-- Original author/owner: the HK-Green-15 project (GitHub user `TANACHAT007`)
+- Repository: https://github.com/TANACHAT007/hk-green-15
+- เจ้าของผลงานต้นทาง: TANACHAT007 และทีมผู้จัดทำโครงงาน
+- เนื้อหาวิทยาศาสตร์ (สูตรไคโตซาน–ไบโอชาร์, ขั้นตอนผลิต, ผลการทดลอง, ภาพถ่าย, โมเดล 3 มิติ,
+  ไฟล์ `hk_display.wasm`) เป็นผลงานของทีมต้นทาง
 
-The original design, 3D models, firmware binary, screen build (WASM), documents, images,
-videos and Thai copy originate from that project and remain the property of their authors.
+## 2. สิ่งที่เพิ่มในเวอร์ชันนี้ (GeoWrisX)
 
-## What this repository adds (v2)
+- การรีแบรนด์เป็น **GeoWrisX**: ชื่อ สี โลโก้ ไอคอน และถ้อยคำบนหน้าเว็บ
+- `server.py` — backend อ้างอิงที่เขียนใหม่ทั้งหมดด้วย Python standard library
+  (API `/api/*`, SSE, ที่เก็บข้อมูลฝั่งเซิร์ฟเวอร์, serial bridge)
+- `admin.html` / `admin.js` / `admin.css` — แผงควบคุมหลังบ้านสำหรับแก้ไขเนื้อหา
+- `site_content.js` + `data/content.json` — ชั้นเนื้อหาที่แยกจากโค้ดหน้าเว็บ
+- `backup.html`, `offline.html`, `404.html`, service worker, manifest, sitemap, robots
+- ส่วนปรับปรุง SEO, accessibility และการแก้รูปที่เสียลิงก์
 
-- `server.py` — a reference backend implementing the documented `/api/*` and `/events` contract
-- Server-side persistence for the batch log (`data/batches.json`)
-- `backup.html` — local data export/import
-- `offline.html`, `404.html`, expanded `sw.js`
-- SEO / social metadata, `robots.txt`, `sitemap.xml`, `_headers`
-- Accessibility and print styles
-- `?sim=1` / `?real=1` runtime override
-- Two missing gallery images restored from existing renders
-- Documentation (`README.md`, this file)
+ซอร์สโค้ดส่วนที่เพิ่มในเวอร์ชันนี้อยู่ภายใต้สัญญาอนุญาต MIT (ดู [LICENSE](LICENSE))
 
-These additions are released under the MIT licence (see `LICENSE`).
+## 3. ข้อควรระวังเรื่องลิขสิทธิ์
 
-## Licensing caution
+repo ต้นทาง **ไม่มีไฟล์สัญญาอนุญาต (LICENSE)** ซึ่งตามกฎหมายลิขสิทธิ์หมายความว่า
+สงวนลิขสิทธิ์โดยปริยาย (all rights reserved) การเผยแพร่ต่อสาธารณะ การใช้เชิงพาณิชย์
+หรือการดัดแปลงควรได้รับอนุญาตจากเจ้าของผลงานต้นทางก่อน
 
-The upstream repository **does not contain a licence file**. Under default copyright,
-that means “all rights reserved” — the original code and assets are not automatically
-free to redistribute.
+ไฟล์สัญญาอนุญาต MIT ใน repo นี้ครอบคลุมเฉพาะโค้ดที่เขียนเพิ่มในเวอร์ชัน GeoWrisX
+ไม่ได้ให้สิทธิ์ใด ๆ เหนือผลงานต้นทาง
 
-If you intend to publish, sell, or use this project beyond private study, you should:
+## 4. สิ่งที่ยังไม่มีใน repo
 
-1. Contact the original author and obtain permission or a licence, and/or
-2. Replace the original assets with your own.
+- ซอร์สเฟิร์มแวร์ Arduino Mega (มีเพียงโปรโตคอลที่ opis ใน `server.py`)
+- ซอร์สจอ ESP32 / LVGL (มีเพียงไฟล์ WASM ที่คอมไพล์แล้วใน `display/`)
+- ข้อมูลผลทดลองภาคสนามจริง (หน้า `trials.html` เป็นแผนและผลจากทีมต้นทาง)
 
-This notice is informational, not legal advice.
+## 5. ความปลอดภัย
+
+- รหัสหลังบ้านบนโฮสต์ static ถูกตรวจในเบราว์เซอร์ — ใช้กันผู้ใช้ทั่วไป ไม่ใช่ระบบยืนยันตัวตนที่แข็งแรง
+- MQTT ในโค้ดต้นทางชี้ไปที่ broker สาธารณะ (`broker.hivemq.com`) — ห้ามใช้ควบคุมเครื่องจริงผ่านอินเทอร์เน็ต
+- ใช้ `server.py` และ Web Serial ในวง LAN/เครื่องเดียวกันสำหรับงานจริง

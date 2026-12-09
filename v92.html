@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>HK-Green-15 v9.2 · โมเดล 3 มิติ</title>
+<title>GeoWrisX v9.2 · โมเดล 3 มิติ</title>
 <style>
 :root { --bg:#f3f7ff; --card:#ffffff; --ink:#1d2a44; --mut:#6a7894; --acc:#2f80ff; --ok:#17b26a; --line:#e1e8f5; }
 @media (prefers-color-scheme: dark) { :root { --bg:#0f1626; --card:#18223a; --ink:#e8eefc; --mut:#9aa8c7; --acc:#6aa5ff; --line:#27345a; } }
@@ -36,7 +36,7 @@ label.g input { accent-color: var(--acc); }
 <body>
 <header>
   <a class="back" href="index.html#roadmap">← แผนพัฒนา</a>
-  <h1>HK-Green-15 · โมเดล 3 มิติ v9.2</h1>
+  <h1>GeoWrisX · โมเดล 3 มิติ v9.2</h1>
   <span class="tag">แบบ CAD · ยังไม่ได้สร้างจริง</span>
 </header>
 <main>
@@ -87,7 +87,7 @@ const groups = {}; let home = null, xray = false;
 const KNOWN = Object.keys(LABEL).sort((x, y) => y.length - x.length);
 const keyOf = (n) => { n = (n || '').replace(/:\d+$/, ''); const k = KNOWN.find((x) => n.startsWith(x)); if (k) return k;
   if (/^M\d/.test(n)) return 'Fasteners'; return n.replace(/\s*\(\d+\)$/, '').replace(/\d+$/, ''); };
-new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).load('model/hk-green-15-v92r2.glb', (g) => {
+new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).load('model/geowrisx-v92r2.glb', (g) => {
   const model = g.scene; model.scale.setScalar(1000); model.rotation.x = -Math.PI / 2;      // m -> mm, Fusion Z-up -> Y-up
   const top = model.children[0] || model;
   for (const c of top.children) {

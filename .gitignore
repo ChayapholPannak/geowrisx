@@ -1,6 +1,7 @@
 __pycache__/
 *.pyc
 data/*.json
+!data/content.json
 data/*.csv
 .DS_Store
 Thumbs.db

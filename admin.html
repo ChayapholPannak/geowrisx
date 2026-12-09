@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#125e71">
+<title>GeoWrisX Admin — แผงควบคุมหลังบ้าน</title>
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="icons/mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="admin.css">
+<script src="diag.js"></script>
+</head>
+<body>
+
+<!-- ============ login ============ -->
+<div class="auth" id="loginView">
+  <div class="auth-card">
+    <div class="lockmark" aria-hidden="true">
+      <svg viewBox="0 0 32 32" fill="none">
+        <path d="M16 3.6 26.9 9.9v12.2L16 28.4 5.1 22.1V9.9z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/>
+        <circle cx="16" cy="16" r="2.9" fill="currentColor"/>
+        <path d="M16 13.1V6.6M18.5 17.4 24.2 20.7M13.5 17.4 7.8 20.7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <h1>GeoWrisX <span>Admin</span></h1>
+    <p class="sub">แผงควบคุมหลังบ้าน · สำหรับผู้ดูแลระบบเท่านั้น</p>
+    <form id="loginForm" autocomplete="on">
+      <label class="field"><span>ชื่อผู้ใช้</span>
+        <input id="loginUser" name="username" type="text" autocomplete="username" placeholder="GeoWrisX" required>
+      </label>
+      <label class="field"><span>รหัสผ่าน</span>
+        <input id="loginPass" name="password" type="password" autocomplete="current-password" placeholder="••••••••" required>
+      </label>
+      <div class="err" id="loginErr" role="alert" aria-live="polite"></div>
+      <button class="btn pri wide" type="submit">เข้าสู่ระบบ</button>
+    </form>
+    <p class="tiny">เซสชันจะสิ้นสุดอัตโนมัติใน 8 ชั่วโมง · <a href="index.html">กลับไปเว็บไซต์</a></p>
+  </div>
+</div>
+
+<!-- ============ panel ============ -->
+<div class="shell" id="shellView" hidden>
+  <aside class="side">
+    <a class="brand" href="index.html" title="เปิดเว็บไซต์">
+      <span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M16 3.6 26.9 9.9v12.2L16 28.4 5.1 22.1V9.9z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><circle cx="16" cy="16" r="2.9" fill="currentColor"/><path d="M16 13.1V6.6M18.5 17.4 24.2 20.7M13.5 17.4 7.8 20.7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+      <div><b>GeoWrisX</b><small>admin console</small></div>
+    </a>
+    <nav id="nav">
+      <button type="button" data-p="overview" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span>ภาพรวม</span></button>
+      <button type="button" data-p="site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg><span>ตั้งค่าเว็บไซต์</span></button>
+      <button type="button" data-p="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16M4 12h10M4 19h13"/></svg><span>เนื้อหาหน้าแรก</span></button>
+      <button type="button" data-p="shops"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h16l-1.2 10.2a2 2 0 0 1-2 1.8H7.2a2 2 0 0 1-2-1.8z"/><path d="M8 9V6.5A4 4 0 0 1 16 6.5V9"/></svg><span>ตลาด / สินค้า</span></button>
+      <button type="button" data-p="batches"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h12l4 4v10H4z"/><path d="M8 12h8M8 16h5"/></svg><span>รอบการผลิต</span></button>
+      <button type="button" data-p="backup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 11l4 4 4-4"/><path d="M4 17v3h16v-3"/></svg><span>สำรองข้อมูล</span></button>
+      <button type="button" data-p="security"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span>ความปลอดภัย</span></button>
+    </nav>
+    <div class="sidefoot">
+      <a href="index.html" target="_blank" rel="noopener">เปิดเว็บไซต์ ↗</a>
+      <a href="app.html">แดชบอร์ดเครื่อง ↗</a>
+      <button type="button" id="logoutBtn">ออกจากระบบ</button>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="top">
+      <div>
+        <h2 id="pTitle">ภาพรวม</h2>
+        <p id="pSub">สรุปสถานะเว็บและข้อมูลในเครื่องนี้</p>
+      </div>
+      <div class="actions">
+        <span class="chip saved" id="saveState">บันทึกแล้ว</span>
+        <button class="btn ghost" type="button" id="themeBtn" title="สลับธีม">◐ ธีม</button>
+        <button class="btn ghost" type="button" id="resetBtn">คืนค่าเดิม</button>
+        <button class="btn" type="button" id="publishBtn">เผยแพร่</button>
+        <button class="btn pri" type="button" id="saveBtn">บันทึก</button>
+      </div>
+    </header>
+
+    <div class="content">
+
+      <!-- overview -->
+      <section class="panel on" data-panel="overview">
+        <div class="grid4">
+          <div class="metric"><small>รอบการผลิตที่บันทึก</small><b id="mBatches">0</b><span class="tag" id="mBatchesTag">—</span></div>
+          <div class="metric"><small>เม็ดรวมโดยประมาณ</small><b id="mBeads">0</b><span class="tag">จากทุกรอบ</span></div>
+          <div class="metric"><small>รายการในตลาด</small><b id="mItems">0</b><span class="tag" id="mShopsTag">—</span></div>
+          <div class="metric"><small>โหมดการทำงาน</small><b id="mMode">static</b><span class="tag" id="mModeTag">GitHub Pages</span></div>
+        </div>
+
+        <div class="card">
+          <header><h3>ข้อมูลระบบ</h3></header>
+          <div class="kv">
+            <span>โฮสต์</span><b id="sysHost">—</b>
+            <span>โฟลเดอร์เว็บ</span><b id="sysBase">—</b>
+            <span>แบ็กเอนด์</span><b id="sysApi">กำลังตรวจสอบ…</b>
+            <span>เนื้อหาที่แก้ไข</span><b id="sysEdited">ค่าเริ่มต้นจาก data/content.json</b>
+            <span>ที่เก็บข้อมูล</span><b id="sysStore">localStorage ของเบราว์เซอร์นี้</b>
+          </div>
+        </div>
+
+        <div class="card">
+          <header><h3>ทางลัด</h3></header>
+          <div class="row">
+            <button class="btn" type="button" data-goto="site">แก้ชื่อเว็บและประกาศ</button>
+            <button class="btn" type="button" data-goto="home">แก้ข้อความหน้าแรก</button>
+            <button class="btn" type="button" data-goto="shops">จัดการสินค้าในตลาด</button>
+            <button class="btn" type="button" data-goto="backup">ส่งออกข้อมูลทั้งหมด</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- site -->
+      <section class="panel" data-panel="site">
+        <div class="card">
+          <header><h3>ตัวตนของเว็บไซต์</h3><span class="pill">แสดงทุกหน้า</span></header>
+          <div class="grid2">
+            <label class="field"><span>ชื่อเว็บ / แบรนด์</span><input id="fName" type="text" maxlength="40" placeholder="GeoWrisX"></label>
+            <label class="field"><span>คำโปรยสั้น (tagline)</span><input id="fTagline" type="text" maxlength="90" placeholder="ระบบผลิตเม็ดไฮโดรเจลชีวภาพอัตโนมัติ"></label>
+            <label class="field"><span>สีแบรนด์</span>
+              <div class="row"><input id="fAccent" type="color" value="#125e71" style="max-width:76px"><input id="fAccentHex" type="text" maxlength="7" class="code" style="max-width:120px"></div>
+              <small>ใช้กับปุ่ม ลิงก์ และแถบประกาศ</small>
+            </label>
+            <label class="field"><span>ข้อความท้ายเว็บ (footer)</span><input id="fFooter" type="text" maxlength="120" placeholder="ชุดเครื่องผลิตเม็ดไฮโดรเจลไคโตซาน–ไบโอชาร์อัตโนมัติ"></label>
+          </div>
+        </div>
+
+        <div class="card">
+          <header><h3>แถบประกาศ</h3><span class="pill">ปิดได้</span></header>
+          <p class="hint">เว้นว่างไว้ถ้าไม่ต้องการแสดงประกาศ แถบจะขึ้นบนสุดของทุกหน้าที่โหลด site_content.js</p>
+          <div class="grid2">
+            <label class="field"><span>ข้อความประกาศ</span><input id="fAnn" type="text" maxlength="140" placeholder="เช่น เปิดรับสมัครทดลองใช้เม็ดไฮโดรเจล รุ่นที่ 2"></label>
+            <label class="field"><span>ลิงก์ปลายทาง (ไม่บังคับ)</span><input id="fAnnHref" type="text" maxlength="200" placeholder="trials.html"></label>
+          </div>
+        </div>
+
+        <div class="card">
+          <header><h3>ช่องทางติดต่อ</h3></header>
+          <div class="grid2">
+            <label class="field"><span>อีเมล</span><input id="fEmail" type="email" maxlength="80" placeholder="name@example.com"></label>
+            <label class="field"><span>โทรศัพท์</span><input id="fPhone" type="tel" maxlength="30" placeholder="08x-xxx-xxxx"></label>
+            <label class="field"><span>LINE ID</span><input id="fLine" type="text" maxlength="40" placeholder="@geowrisx"></label>
+          </div>
+          <p class="note">ช่องทางที่กรอกจะถูกใช้เฉพาะเมื่อมีปุ่มที่ผูกด้วย <code>data-gwx-href</code> ในหน้าเว็บ</p>
+        </div>
+      </section>
+
+      <!-- home -->
+      <section class="panel" data-panel="home">
+        <div class="card">
+          <header><h3>ข้อความนำหน้าแรก</h3></header>
+          <label class="field"><span>ย่อหน้าคำอธิบายใต้หัวข้อใหญ่</span>
+            <textarea id="fLead" rows="4" maxlength="600"></textarea>
+          </label>
+        </div>
+
+        <div class="card">
+          <header><h3>แถบตัวเลข (5 ช่อง)</h3><button class="btn sm ghost" type="button" id="addStat">+ เพิ่มช่อง</button></header>
+          <div class="rep" id="statsEditor"></div>
+        </div>
+
+        <div class="card">
+          <header><h3>จุดเด่น (6 การ์ด)</h3><button class="btn sm ghost" type="button" id="addFeat">+ เพิ่มการ์ด</button></header>
+          <div class="rep" id="featuresEditor"></div>
+        </div>
+      </section>
+
+      <!-- shops -->
+      <section class="panel" data-panel="shops">
+        <div class="card">
+          <header><h3>ข้อมูลตลาดชุมชน</h3><span class="pill">JSON</span></header>
+          <p class="hint">แก้ไขแล้วกด “บันทึกตลาด” ข้อมูลจะถูกเก็บในเบราว์เซอร์นี้และใช้แทน shops.json ในหน้า market.html</p>
+          <textarea id="fShops" class="code" rows="22" spellcheck="false"></textarea>
+          <div class="row" style="margin-top:12px">
+            <button class="btn" type="button" id="shopLoad">โหลดค่าปัจจุบัน</button>
+            <button class="btn ghost" type="button" id="shopFormat">จัดรูปแบบ</button>
+            <button class="btn ghost" type="button" id="shopReset">คืนค่า shops.json</button>
+            <span class="spacer"></span>
+            <button class="btn pri" type="button" id="shopSave">บันทึกตลาด</button>
+          </div>
+          <p class="err" id="shopMsg" role="alert" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <!-- batches -->
+      <section class="panel" data-panel="batches">
+        <div class="card">
+          <header><h3>รอบการผลิตในเครื่องนี้</h3>
+            <div class="row">
+              <button class="btn sm ghost" type="button" id="batchCsv">ดาวน์โหลด CSV</button>
+              <button class="btn sm danger" type="button" id="batchClear">ล้างทั้งหมด</button>
+            </div>
+          </header>
+          <p class="hint">ข้อมูลนี้ถูกเขียนโดยแดชบอร์ด (โหมดจำลอง) เก็บใน localStorage คีย์ <code>gwx_batches</code></p>
+          <div class="tblwrap">
+            <table>
+              <thead><tr><th>#</th><th>เวลา</th><th class="num">ไบโอชาร์ %</th><th class="num">เม็ด</th><th class="num">Ø มม.</th><th class="num">ชม.</th><th>หมายเหตุ</th><th></th></tr></thead>
+              <tbody id="batchBody"></tbody>
+            </table>
+          </div>
+          <p class="note" id="batchEmpty">ยังไม่มีข้อมูลรอบการผลิต</p>
+        </div>
+      </section>
+
+      <!-- backup -->
+      <section class="panel" data-panel="backup">
+        <div class="card">
+          <header><h3>ส่งออก / นำเข้า</h3></header>
+          <p class="hint">ไฟล์เดียวรวมทุกอย่าง: เนื้อหาเว็บ ตลาด รอบการผลิต และค่าที่ตั้งไว้ในเบราว์เซอร์นี้</p>
+          <div class="row">
+            <button class="btn pri" type="button" id="exportBtn">ดาวน์โหลดข้อมูลทั้งหมด (.json)</button>
+            <label class="btn" style="display:inline-flex;align-items:center">นำเข้าไฟล์<input id="importFile" type="file" accept="application/json,.json" hidden></label>
+          </div>
+          <p class="err" id="importMsg" role="alert" aria-live="polite"></p>
+          <hr class="sep">
+          <div class="row">
+            <button class="btn danger" type="button" id="purgeBtn">ล้างข้อมูลที่แก้ไขทั้งหมด</button>
+          </div>
+          <p class="note warn">การล้างจะไม่แตะ data/content.json บนเซิร์ฟเวอร์ — หน้าเว็บจะกลับไปใช้ค่าเริ่มต้น</p>
+        </div>
+        <div class="card">
+          <header><h3>ความหมายของปุ่ม</h3></header>
+          <div class="kv">
+            <span>บันทึก</span><b>เก็บการแก้ไขในเบราว์เซอร์นี้ (เห็นทันทีในแท็บเดียวกัน)</b>
+            <span>เผยแพร่</span><b>ส่งขึ้นเซิร์ฟเวอร์เมื่อรัน server.py · บนโฮสต์ static จะดาวน์โหลด content.json ให้อัปโหลดแทน</b>
+            <span>คืนค่าเดิม</span><b>ลบค่าที่แก้ไข แล้วกลับไปใช้ data/content.json</b>
+          </div>
+        </div>
+      </section>
+
+      <!-- security -->
+      <section class="panel" data-panel="security">
+        <div class="card">
+          <header><h3>บัญชีผู้ดูแล</h3></header>
+          <div class="kv">
+            <span>ชื่อผู้ใช้</span><b>GeoWrisX</b>
+            <span>รหัสผ่าน</span><b>•••••••• <span class="note">(เปลี่ยนได้ด้านล่าง)</span></b>
+            <span>เซสชัน</span><b id="sessLeft">—</b>
+          </div>
+        </div>
+        <div class="card">
+          <header><h3>เปลี่ยนรหัสผ่าน</h3></header>
+          <div class="grid2">
+            <label class="field"><span>รหัสผ่านปัจจุบัน</span><input id="pCur" type="password" autocomplete="current-password"></label>
+            <label class="field"><span>รหัสผ่านใหม่</span><input id="pNew" type="password" autocomplete="new-password"></label>
+            <label class="field"><span>ยืนยันรหัสผ่านใหม่</span><input id="pNew2" type="password" autocomplete="new-password"></label>
+          </div>
+          <div class="row" style="margin-top:12px"><button class="btn pri" type="button" id="passBtn">บันทึกรหัสผ่านใหม่</button></div>
+          <p class="err" id="passMsg" role="alert" aria-live="polite"></p>
+          <p class="note warn">บนโฮสต์ static รหัสผ่านถูกตรวจในเบราว์เซอร์ (เก็บเป็น SHA-256) จึงกันคนทั่วไปได้ แต่ไม่ใช่ความปลอดภัยระดับเซิร์ฟเวอร์ — ถ้าต้องการยืนยันตัวตนจริง ให้รัน <code>server.py</code> ซึ่งตรวจ Basic Auth ฝั่งเซิร์ฟเวอร์</p>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="admin.js"></script>
+</body>
+</html>

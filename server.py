@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-HK-Green-15 — reference backend (v2)
+GeoWrisX — reference backend (v2)
 
 The upstream repository advertises `python3 server.py` but does not ship it.
 This file implements the same API contract the dashboard (app.js) expects, using
@@ -15,6 +15,8 @@ only the Python standard library:
     GET  /api/history.csv
     GET  /api/components   -> parts/modules.json
     GET  /api/project      -> shops.json (if present)
+    GET  /api/content      -> data/content.json (content published from the admin panel)
+    POST /api/content      -> write data/content.json  (requires admin Basic auth)
     GET  /events           -> text/event-stream of {t:"rig"|"log",...}
 
 By default the machine is *simulated in the backend* (mode="sim") and batch data
@@ -36,6 +38,8 @@ Usage:
 """
 
 import argparse
+import base64
+import hmac
 import json
 import math
 import os
@@ -58,6 +62,12 @@ except Exception:  # pragma: no cover
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.path.join(ROOT, "data")
 BATCHES_FILE = os.path.join(DATA_DIR, "batches.json")
+CONTENT_FILE = os.path.join(DATA_DIR, "content.json")
+
+# Admin credentials for the /admin.html panel. Override with --admin-user /
+# --admin-pass (or the GEOWRISX_ADMIN_PASS environment variable) in production.
+ADMIN_USER = "GeoWrisX"
+ADMIN_PASS = os.environ.get("GEOWRISX_ADMIN_PASS", "CCLP001")
 
 SOL_ML = 500.0          # solution volume used by the simulator
 BEAD_MASS = 0.02        # g per bead
@@ -476,7 +486,7 @@ SIM = None  # set in main()
 
 class Handler(SimpleHTTPRequestHandler):
     protocol_version = "HTTP/1.1"
-    server_version = "HKGreen15/2.0"
+    server_version = "GeoWrisX/2.0"
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, directory=ROOT, **kwargs)
@@ -518,6 +528,34 @@ class Handler(SimpleHTTPRequestHandler):
             return json.loads(self.rfile.read(n) or b"{}")
         except Exception:
             return {}
+
+    def _authed(self):
+        """Basic-auth check for admin writes (constant-time compare)."""
+        hdr = self.headers.get("Authorization") or ""
+        if not hdr.startswith("Basic "):
+            return False
+        try:
+            raw = base64.b64decode(hdr[6:]).decode("utf-8")
+        except Exception:
+            return False
+        user, _, pw = raw.partition(":")
+        return (hmac.compare_digest(user, ADMIN_USER)
+                and hmac.compare_digest(pw, ADMIN_PASS))
+
+    def _load_content(self):
+        try:
+            with open(CONTENT_FILE, "r", encoding="utf-8") as f:
+                return json.load(f)
+        except Exception:
+            return {}
+
+    def _save_content(self, obj):
+        os.makedirs(DATA_DIR, exist_ok=True)
+        tmp = CONTENT_FILE + ".tmp"
+        with open(tmp, "w", encoding="utf-8", newline="\n") as f:
+            json.dump(obj, f, ensure_ascii=False, indent=2)
+            f.write("\n")
+        os.replace(tmp, CONTENT_FILE)
 
     def _sse(self):
         self.send_response(200)
@@ -574,10 +612,22 @@ class Handler(SimpleHTTPRequestHandler):
                     return self._json(json.load(f))
             except Exception:
                 return self._json({})
+        if path == "/api/content":
+            return self._json(self._load_content())
         return super().do_GET()
 
     def do_POST(self):
         path = urlparse(self.path).path
+        if path == "/api/content":
+            if not self._authed():
+                return self._json({"ok": False, "error": "unauthorized",
+                                   "hint": "POST with HTTP Basic auth (admin user/password)"}, 401)
+            body = self._body()
+            if not isinstance(body, dict) or not isinstance(body.get("site"), dict):
+                return self._json({"ok": False, "error": "invalid content payload"}, 400)
+            body["updated"] = datetime.now().strftime("%Y-%m-%d")
+            self._save_content(body)
+            return self._json({"ok": True, "saved": True, "updated": body["updated"]})
         if path == "/api/cmd":
             body = self._body()
             return self._json(SIM.command(body))
@@ -639,14 +689,19 @@ def start_serial(port_name, sim):
 
 # --------------------------------------------------------------------------- #
 def main(argv=None):
-    global SIM
-    ap = argparse.ArgumentParser(description="HK-Green-15 reference backend")
+    global SIM, ADMIN_USER, ADMIN_PASS
+    ap = argparse.ArgumentParser(description="GeoWrisX reference backend")
     ap.add_argument("--host", default="0.0.0.0")
     ap.add_argument("--port", type=int, default=8080)
     ap.add_argument("--speed", type=float, default=60, help="simulator speed multiplier (default 60)")
     ap.add_argument("--serial", default=None, help="serial port for real hardware, e.g. COM4")
     ap.add_argument("--open", action="store_true", help="open the dashboard in a browser")
+    ap.add_argument("--admin-user", default=ADMIN_USER, help="admin panel user (default GeoWrisX)")
+    ap.add_argument("--admin-pass", default=ADMIN_PASS, help="admin panel password (default CCLP001)")
     args = ap.parse_args(argv)
+
+    ADMIN_USER = args.admin_user
+    ADMIN_PASS = args.admin_pass
 
     SIM = Simulator(speed=max(1, min(3600, int(args.speed))))
     if args.serial:
@@ -658,12 +713,13 @@ def main(argv=None):
     httpd = ThreadingHTTPServer((args.host, args.port), Handler)
     httpd.daemon_threads = True
     url = "http://localhost:%d/app.html" % args.port
-    print("HK-Green-15 backend v2")
+    print("GeoWrisX backend v2")
     print("  mode   : %s" % SIM.mode)
     print("  root   : %s" % ROOT)
     print("  data   : %s" % BATCHES_FILE)
     print("  serve  : http://%s:%d/" % (args.host, args.port))
     print("  dash   : %s" % url)
+    print("  admin  : http://localhost:%d/admin.html  (%s)" % (args.port, ADMIN_USER))
     print("  (Ctrl+C to stop)")
 
     if args.open:
