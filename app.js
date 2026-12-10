@@ -93,7 +93,7 @@
         var row = document.createElement("div");
         row.className = "setrow";
         row.innerHTML = '<span class="num">' + s.n + '</span>' +
-          '<input class="input" type="time" value="' + s.time + '" data-k="time" data-n="' + s.n + '">' +
+          '<input class="input" type="time" value="' + s.time + '" data-k="time" data-n="' + s.n + '" aria-label="เวลา / time">' +
           '<input class="input" value="' + s.label + '" data-k="label" data-n="' + s.n + '" aria-label="label">' +
           '<input class="input med" value="' + s.med + '" data-k="med" data-n="' + s.n + '" aria-label="medicine">';
         $("schedRows").appendChild(row);

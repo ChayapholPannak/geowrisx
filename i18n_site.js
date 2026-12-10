@@ -42,7 +42,12 @@
       m.content = lang === "en" ? m.dataset.en : m.dataset.th;
     });
 
-    each("[data-lang-label]", function (el) { el.textContent = lang === "en" ? "TH" : "EN"; });
+    each("[data-lang-label]", function (el) {
+      el.textContent = lang === "en" ? "TH" : "EN";
+      // Accessible name must contain the visible label, or screen readers
+      // announce something the sighted user cannot see.
+      el.setAttribute("aria-label", lang === "en" ? "TH · switch to Thai" : "EN · เปลี่ยนภาษา");
+    });
     each("[data-lang-value]", function (el) { el.textContent = lang === "en" ? "English" : "ไทย"; });
 
     try { localStorage.setItem(KEY, lang); } catch (e) {}
