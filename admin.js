@@ -14,7 +14,8 @@
     shops: 'gwx_shops',
     batches: 'gwx_batches',
     theme: 'gwx_admin_theme',
-    tries: 'gwx_admin_tries'
+    tries: 'gwx_admin_tries',
+    gh: 'gwx_gh'
   };
   var SESSION_MS = 8 * 60 * 60 * 1000;
   var LOCK_MS = 60 * 1000;
@@ -215,21 +216,31 @@
     [].forEach.call(box.querySelectorAll('.idx'), function (el, i) { el.textContent = i + 1; });
   }
 
+  function keepEn(out, prev, keys) {
+    if (!prev) return out;
+    keys.forEach(function (k) { if (prev[k]) out[k] = prev[k]; });
+    return out;
+  }
+
   function collect() {
-    var stats = [].map.call($('statsEditor').querySelectorAll('.rep-item'), function (r) {
-      return {
+    var prevHome = (state.content && state.content.home) || {};
+    var prevStats = Array.isArray(prevHome.stats) ? prevHome.stats : [];
+    var prevFeatures = Array.isArray(prevHome.features) ? prevHome.features : [];
+
+    var stats = [].map.call($('statsEditor').querySelectorAll('.rep-item'), function (r, i) {
+      return keepEn({
         value: r.querySelector('.s-value').value.trim(),
         label: r.querySelector('.s-label').value.trim()
-      };
+      }, prevStats[i], ['value_en', 'label_en']);
     }).filter(function (s) { return s.value || s.label; });
 
-    var features = [].map.call($('featuresEditor').querySelectorAll('.rep-item'), function (r) {
-      return {
+    var features = [].map.call($('featuresEditor').querySelectorAll('.rep-item'), function (r, i) {
+      return keepEn({
         icon: r.querySelector('.f-icon').value.trim(),
         tint: r.querySelector('.f-tint').value,
         title: r.querySelector('.f-title').value.trim(),
         text: r.querySelector('.f-text').value.trim()
-      };
+      }, prevFeatures[i], ['title_en', 'text_en']);
     }).filter(function (f) { return f.title || f.text; });
 
     var c = merge(state.content || DEFAULTS, {
@@ -280,11 +291,12 @@
 
   var shopCount = { shops: 0, items: 0 };
   function updateShopHint(j) {
-    if (!j || !Array.isArray(j.shops)) return;
-    shopCount.shops = j.shops.length;
-    shopCount.items = j.shops.reduce(function (n, s) { return n + ((s.items || []).length); }, 0);
-    $('mItems').textContent = shopCount.items;
-    $('mShopsTag').textContent = shopCount.shops ? shopCount.shops + ' ร้าน' : 'ยังไม่มีร้าน';
+    if (!j) return;
+    var ch = Array.isArray(j.channels) ? j.channels : (Array.isArray(j.shops) ? j.shops : []);
+    shopCount.shops = ch.length;
+    shopCount.items = ch.reduce(function (n, s) { return n + ((s.items || s.incl_th || []).length); }, 0);
+    $('mItems').textContent = ch.length;
+    $('mShopsTag').textContent = ch.length ? ch.length + ' ช่องทาง' : 'ยังไม่มี';
   }
 
   /* ---------------- batches ---------------- */
@@ -300,12 +312,10 @@
       return '<tr data-id="' + esc(b.id) + '">' +
         '<td class="num">' + esc(b.id) + '</td>' +
         '<td>' + esc((b.time || '').replace('T', ' ').slice(0, 16)) + '</td>' +
-        '<td class="num">' + (b.biochar_pct != null ? esc(b.biochar_pct) : '—') + '</td>' +
-        '<td class="num">' + (b.beads_n != null ? esc(b.beads_n) : '—') + '</td>' +
-        '<td class="num">' + (b.bead_d_mm != null ? esc(b.bead_d_mm) : '—') + '</td>' +
-        '<td class="num">' + (b.run_h != null ? esc(b.run_h) : '—') + '</td>' +
+        '<td class="num">' + (b.units != null ? esc(b.units) : '—') + '</td>' +
+        '<td class="num">' + (b.passed != null ? esc(b.passed) : '—') + '</td>' +
         '<td>' + esc(b.note || '') + '</td>' +
-        '<td><button class="rm btn sm ghost" type="button" title="ลบรอบนี้">×</button></td></tr>';
+        '<td><button class="rm btn sm ghost" type="button" title="ลบล็อตนี้">×</button></td></tr>';
     }).join('');
 
     [].forEach.call(body.querySelectorAll('tr'), function (tr) {
@@ -314,15 +324,15 @@
         var next = batches().filter(function (b) { return String(b.id) !== String(id); });
         localStorage.setItem(K.batches, JSON.stringify(next));
         renderBatches();
-        toast('ลบรอบ #' + id + ' แล้ว', 'ok');
+        toast('ลบล็อต #' + id + ' แล้ว', 'ok');
       };
     });
 
     $('batchEmpty').hidden = list.length > 0;
     $('mBatches').textContent = list.length;
     $('mBatchesTag').textContent = list.length ? 'ล่าสุด #' + list[0].id : 'ยังไม่มีข้อมูล';
-    var beads = list.reduce(function (n, b) { return n + (Number(b.beads_n) || 0); }, 0);
-    $('mBeads').textContent = beads.toLocaleString('th-TH');
+    var units = list.reduce(function (n, b) { return n + (Number(b.units) || 0); }, 0);
+    $('mBeads').textContent = units.toLocaleString('th-TH');
   }
 
   function download(name, text, type) {
@@ -349,7 +359,7 @@
       probe = Promise.reject(new Error('static host'));
       return probe;
     }
-    probe = fetch('api/info', { cache: 'no-store' }).then(function (r) {
+    probe = fetch('api/health', { cache: 'no-store' }).then(function (r) {
       if (!r.ok) throw new Error('HTTP ' + r.status);
       return r.json();
     });
@@ -400,6 +410,115 @@
     toast('โฮสต์ static: ดาวน์โหลด content.json แล้ว — อัปโหลดทับไฟล์ที่ data/content.json', 'bad');
   }
 
+  /* ---------------- GitHub contents API ---------------- */
+  function ghCfg() { return readJSON(K.gh, null); }
+  function ghMsg(text, kind) {
+    var el = $('ghMsg');
+    el.textContent = text;
+    el.className = 'err ' + (kind || '');
+  }
+  function b64(str) {
+    return btoa(unescape(encodeURIComponent(str)));
+  }
+  function ghHeaders(cfg) {
+    return {
+      'Authorization': 'Bearer ' + cfg.token,
+      'Accept': 'application/vnd.github+json',
+      'X-GitHub-Api-Version': '2022-11-28'
+    };
+  }
+  function ghUrl(cfg, path) {
+    return 'https://api.github.com/repos/' + cfg.repo + '/contents/' + path;
+  }
+
+  function ghLoad() {
+    var cfg = ghCfg() || {};
+    $('ghRepo').value = cfg.repo || '';
+    $('ghBranch').value = cfg.branch || 'main';
+    $('ghToken').value = cfg.token || '';
+    if (cfg.repo && /^[^/]+\/[^/]+$/.test(cfg.repo)) {
+      var p = cfg.repo.split('/');
+      $('ghLink').href = 'https://' + p[0].toLowerCase() + '.github.io/' + p[1] + '/';
+    }
+    ghMsg(cfg.token ? 'บันทึกโทเคนไว้ในเบราว์เซอร์นี้แล้ว' : 'ยังไม่ได้ตั้งค่า — เผยแพร่จะดาวน์โหลดไฟล์แทน', cfg.token ? 'ok' : '');
+  }
+
+  function ghSaveCfg() {
+    var cfg = {
+      repo: ($('ghRepo').value || '').trim(),
+      branch: ($('ghBranch').value || '').trim() || 'main',
+      token: ($('ghToken').value || '').trim()
+    };
+    if (!/^[\w.-]+\/[\w.-]+$/.test(cfg.repo)) {
+      ghMsg('Repository ต้องอยู่ในรูป owner/name เช่น ChayapholPannak/geowrisx', 'bad');
+      return null;
+    }
+    if (!cfg.token) {
+      ghMsg('ยังไม่ได้ใส่โทเคน GitHub', 'bad');
+      return null;
+    }
+    localStorage.setItem(K.gh, JSON.stringify(cfg));
+    ghMsg('บันทึกการตั้งค่าในเบราว์เซอร์นี้แล้ว — กด “ทดสอบการเชื่อมต่อ” เพื่อยืนยัน', 'ok');
+    return cfg;
+  }
+
+  function ghTest() {
+    var cfg = ghCfg();
+    if (!cfg || !cfg.token) { ghMsg('ยังไม่ได้บันทึกโทเคน', 'bad'); return; }
+    ghMsg('กำลังตรวจสิทธิ์…');
+    fetch('https://api.github.com/repos/' + cfg.repo, { headers: ghHeaders(cfg) })
+      .then(function (r) {
+        if (r.status === 401) throw new Error('โทเคนไม่ถูกต้องหรือหมดอายุ (401)');
+        if (r.status === 404) throw new Error('ไม่พบ repo หรือโทเคนไม่มีสิทธิ์อ่าน (404)');
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      })
+      .then(function (j) {
+        var canWrite = j.permissions && j.permissions.push;
+        ghMsg('เชื่อมต่อได้ · ' + j.full_name + ' · branch ' + (j.default_branch || cfg.branch) +
+          (canWrite ? ' · มีสิทธิ์เขียน' : ' · โทเคนนี้อ่านได้แต่เขียนไม่ได้'), canWrite ? 'ok' : 'bad');
+      })
+      .catch(function (e) { ghMsg(e.message, 'bad'); });
+  }
+
+  function ghPut(cfg, path, obj, message) {
+    var body = JSON.stringify(obj, null, 2) + '\n';
+    return fetch(ghUrl(cfg, path) + '?ref=' + encodeURIComponent(cfg.branch), { headers: ghHeaders(cfg) })
+      .then(function (r) {
+        if (r.status === 404) return null;
+        if (!r.ok) throw new Error(path + ': HTTP ' + r.status);
+        return r.json();
+      })
+      .then(function (cur) {
+        var payload = {
+          message: message,
+          content: b64(body),
+          branch: cfg.branch
+        };
+        if (cur && cur.sha) payload.sha = cur.sha;
+        return fetch(ghUrl(cfg, path), {
+          method: 'PUT',
+          headers: ghHeaders(cfg),
+          body: JSON.stringify(payload)
+        });
+      })
+      .then(function (r) {
+        if (!r.ok) {
+          return r.json().catch(function () { return {}; }).then(function (j) {
+            throw new Error(path + ': ' + (j.message || ('HTTP ' + r.status)));
+          });
+        }
+        return r.json();
+      });
+  }
+
+  function ghPublish(payload, cfg) {
+    var jobs = [ghPut(cfg, 'data/content.json', payload, 'content: update from admin panel')];
+    var local = readJSON(K.shops, null);
+    if (local) jobs.push(ghPut(cfg, 'shops.json', local, 'shops: update from admin panel'));
+    return Promise.all(jobs);
+  }
+
   function publish() {
     var payload = collect();
     localStorage.setItem(K.content, JSON.stringify(payload));
@@ -407,32 +526,50 @@
 
     var btn = $('publishBtn');
     btn.disabled = true;
+    var label = btn.textContent;
+    btn.textContent = 'กำลังเผยแพร่…';
 
-    probeBackend().then(function () {
-      var cred = state.creds;
-      if (!cred) {
-        var u = prompt('ชื่อผู้ใช้สำหรับเผยแพร่', ADMIN_USER);
-        var p = u ? prompt('รหัสผ่าน') : null;
-        if (!u || !p) throw new Error('cancelled');
-        cred = { user: u, pass: p };
-      }
-      return fetch('api/content', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': 'Basic ' + btoa(unescape(encodeURIComponent(cred.user + ':' + cred.pass)))
-        },
-        body: JSON.stringify(payload)
-      }).then(function (r) {
-        if (!r.ok) throw new Error('HTTP ' + r.status);
-        state.creds = cred;
-        toast('เผยแพร่ขึ้นเซิร์ฟเวอร์แล้ว · ทุกคนเห็นเนื้อหาใหม่', 'ok');
+    var cfg = ghCfg();
+    var step;
+    if (cfg && cfg.token) {
+      step = ghPublish(payload, cfg).then(function () {
+        toast('คอมมิตขึ้น GitHub แล้ว · Pages จะอัปเดตในราว 1 นาที', 'ok');
+        ghMsg('เผยแพร่ล่าสุด: ' + new Date().toLocaleTimeString('th-TH') + ' · ' + cfg.repo + ' @ ' + cfg.branch, 'ok');
       });
-    }).catch(function (e) {
-      if (e && e.message === 'cancelled') return;
-      exportPublish(payload);
+    } else {
+      step = probeBackend().then(function () {
+        var cred = state.creds;
+        if (!cred) {
+          var u = prompt('ชื่อผู้ใช้สำหรับเผยแพร่', ADMIN_USER);
+          var p = u ? prompt('รหัสผ่าน') : null;
+          if (!u || !p) throw new Error('cancelled');
+          cred = { user: u, pass: p };
+        }
+        return fetch('api/content', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': 'Basic ' + btoa(unescape(encodeURIComponent(cred.user + ':' + cred.pass)))
+          },
+          body: JSON.stringify(payload)
+        }).then(function (r) {
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          state.creds = cred;
+          toast('เผยแพร่ขึ้นเซิร์ฟเวอร์แล้ว · ทุกคนเห็นเนื้อหาใหม่', 'ok');
+        });
+      }).catch(function (e) {
+        if (e && e.message === 'cancelled') return;
+        if (cfg && cfg.token) throw e;
+        exportPublish(payload);
+      });
+    }
+
+    step.catch(function (e) {
+      toast('เผยแพร่ไม่สำเร็จ: ' + e.message, 'bad');
+      ghMsg('เผยแพร่ไม่สำเร็จ: ' + e.message, 'bad');
     }).then(function () {
       btn.disabled = false;
+      btn.textContent = label;
     });
   }
 
@@ -442,7 +579,8 @@
     site: ['ตั้งค่าเว็บไซต์', 'ชื่อแบรนด์ สี ประกาศ และช่องทางติดต่อ'],
     home: ['เนื้อหาหน้าแรก', 'ข้อความนำ ตัวเลขเด่น และการ์ดจุดเด่น'],
     shops: ['ตลาด / สินค้า', 'รายการร้านและสินค้าที่แสดงในหน้า market.html'],
-    batches: ['รอบการผลิต', 'บันทึกจากแดชบอร์ดโหมดจำลอง'],
+    batches: ['ล็อตการผลิต', 'จำนวนเครื่องที่ประกอบและผ่านทดสอบในแต่ละล็อต'],
+    online: ['เผยแพร่เว็บ', 'คอมมิตเนื้อหาขึ้น GitHub Pages ด้วยโทเคนในเครื่องนี้'],
     backup: ['สำรองข้อมูล', 'ส่งออก นำเข้า หรือล้างข้อมูลในเบราว์เซอร์นี้'],
     security: ['ความปลอดภัย', 'บัญชีผู้ดูแลและรหัสผ่าน']
   };
@@ -459,6 +597,7 @@
     $('pSub').textContent = META[name][1];
     if (name === 'overview') refreshOverview();
     if (name === 'batches') renderBatches();
+    if (name === 'online') ghLoad();
     if (name === 'security') tickSession();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
@@ -472,6 +611,16 @@
   $('logoutBtn').onclick = function () { signOut(); toast('ออกจากระบบแล้ว'); };
   $('saveBtn').onclick = function () { saveContent(false); };
   $('publishBtn').onclick = publish;
+
+  $('ghSave').onclick = function () { ghSaveCfg(); };
+  $('ghTest').onclick = ghTest;
+  $('ghClear').onclick = function () {
+    localStorage.removeItem(K.gh);
+    $('ghRepo').value = '';
+    $('ghBranch').value = 'main';
+    $('ghToken').value = '';
+    ghMsg('ลบโทเคนออกจากเบราว์เซอร์นี้แล้ว', 'ok');
+  };
 
   $('resetBtn').onclick = function () {
     if (!confirm('ลบการแก้ไขที่บันทึกไว้ และกลับไปใช้ค่าเริ่มต้นจาก data/content.json?')) return;
@@ -551,18 +700,18 @@
   };
 
   $('batchCsv').onclick = function () {
-    var cols = ['id', 'time', 'biochar_pct', 'rep', 'dose_g', 'drip_min', 'beads_n', 'bead_d_mm', 'sphericity', 'run_h', 'note'];
+    var cols = ['id', 'time', 'units', 'passed', 'note'];
     var rows = [cols.join(',')].concat(batches().map(function (b) {
       return cols.map(function (c) { return csvCell(b[c]); }).join(',');
     }));
-    download('geoWrisX-batches.csv', '\ufeff' + rows.join('\r\n'), 'text/csv;charset=utf-8');
+    download('geowrisx-batches.csv', '\ufeff' + rows.join('\r\n'), 'text/csv;charset=utf-8');
     toast('ดาวน์โหลด CSV แล้ว', 'ok');
   };
   $('batchClear').onclick = function () {
-    if (!confirm('ลบรอบการผลิตทั้งหมดในเบราว์เซอร์นี้?')) return;
+    if (!confirm('ลบล็อตการผลิตทั้งหมดในเบราว์เซอร์นี้?')) return;
     localStorage.setItem(K.batches, '[]');
     renderBatches();
-    toast('ล้างข้อมูลรอบการผลิตแล้ว', 'ok');
+    toast('ล้างข้อมูลล็อตการผลิตแล้ว', 'ok');
   };
 
   $('exportBtn').onclick = function () {

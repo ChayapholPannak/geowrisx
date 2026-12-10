@@ -1,10 +1,11 @@
 MIT License
 
-Copyright (c) 2026 Chayaphol Pannak — v2 additions (server.py, backup.html, offline/404,
-service worker, metadata, documentation).
+Copyright (c) 2026 Chayaphol Pannak — GeoWrisX additions (site design, 3D model and
+render scripts, dashboard, admin panel, content layer, server.py, documentation).
 
-The original HK-Green-15 design, 3D models, firmware, WASM screen, documents and media are
-NOT covered by this licence. See NOTICE.md for attribution and licensing of the upstream work.
+The original HK-Green-15 project provided the starting point for this site's layout.
+All GeoWrisX copy, imagery, 3D assets, dashboard code and documentation in this repository
+were created for this version. See NOTICE.md for attribution and licensing of the upstream work.
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

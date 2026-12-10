@@ -1,77 +1,102 @@
 {
   "version": 2,
-  "updated": "2026-12-09",
+  "updated": "2026-12-10",
   "site": {
     "name": "GeoWrisX",
-    "tagline": "ระบบผลิตเม็ดไฮโดรเจลชีวภาพอัตโนมัติ",
+    "tagline": "กล่องยาอัจฉริยะ 6 ช่อง สำหรับผู้ป่วยและผู้ดูแล",
+    "tagline_en": "A smart six-compartment pill box for patients and caregivers",
     "accent": "#125e71",
     "announce": "",
     "announceHref": "",
-    "footer": "ชุดเครื่องผลิตเม็ดไฮโดรเจลไคโตซาน–ไบโอชาร์อัตโนมัติ",
+    "footer": "กล่องยาอัจฉริยะ 6 ช่อง · ไฟบอกช่อง · แจ้งเตือนด้วยเสียง · บันทึกการกินยาอัตโนมัติ",
+    "footer_en": "Smart six-compartment pill box · light-guided slots · spoken reminders · automatic dose log",
     "contactEmail": "",
     "contactPhone": "",
     "contactLine": ""
   },
   "home": {
-    "heroLead": "เติมวัตถุดิบ กดปุ่มเดียว เครื่องผสม หยดขึ้นรูปเม็ด แช่ ล้างจนเป็นกลาง แล้วเทลงถาดตากให้เองทั้งหมด ราว 9 ชั่วโมงต่อรอบโดยไม่ต้องเฝ้า",
+    "heroLead": "ใส่ยาไว้ 6 ช่อง ตั้งเวลาในแอป กล่องจะส่องไฟบอกช่องที่ต้องกินพร้อมเสียงเตือน และบันทึกทุกโดสให้ผู้ดูแลเห็นทันที — ทำงานต่อได้แม้เน็ตหลุด",
+    "heroLead_en": "Fill six compartments once, set the times in the app, and the box lights the right compartment, speaks a reminder and logs every dose for the caregiver — even when the internet is down.",
     "stats": [
       {
-        "value": "500 mL",
-        "label": "สารละลายต่อรอบ"
+        "value": "6 ช่อง",
+        "value_en": "6 slots",
+        "label": "แยกอิสระ ตั้งเวลาได้ทุกช่อง",
+        "label_en": "Independent schedule in every slot"
       },
       {
-        "value": "12",
-        "label": "เข็มหยดพร้อมกัน"
+        "value": "20 วัน",
+        "value_en": "20 days",
+        "label": "แบตเตอรี่ต่อการชาร์จ",
+        "label_en": "Battery life per charge"
       },
       {
-        "value": "≈ 9 ชม.",
-        "label": "ต่อรอบ อัตโนมัติ"
+        "value": "14×8×3.5",
+        "value_en": "14×8×3.5",
+        "label": "เซนติเมตร พกพาและซ้อนได้",
+        "label_en": "Centimetres — pocketable and stackable"
       },
       {
-        "value": "4 รอบ",
-        "label": "ถังผงเติมครั้งเดียว"
+        "value": "2 นาที",
+        "value_en": "2 min",
+        "label": "ติดตั้งและตั้งเวลาครั้งแรก",
+        "label_en": "First-time setup and schedule"
       },
       {
-        "value": "≈ 12.9k",
-        "label": "บาท ค่าวัสดุทั้งเครื่อง"
+        "value": "≤ 1,900",
+        "value_en": "≤ 1,900",
+        "label": "บาท ต้นทุนวัสดุต่อเครื่อง",
+        "label_en": "Baht material cost per unit"
       }
     ],
     "features": [
       {
+        "tint": "#e4f7f4",
+        "icon": "💡",
+        "title": "ไฟบอกช่องที่ต้องกิน",
+        "title_en": "Light on the right slot",
+        "text": "แถบ LED หน้าเครื่องและไฟใต้ฝาช่องสว่างพร้อมกัน เป็นสัญญาณที่ผู้ป่วยระยะเริ่มต้นอ่านออกได้แม้ไม่ได้ยินเสียง",
+        "text_en": "A front LED bar and a light under each lid come on together, so the cue reads even when the spoken reminder is not heard."
+      },
+      {
         "tint": "#fff3d6",
-        "icon": "🥄",
-        "title": "ชั่งผงด้วยสกรู 2 ชุด",
-        "text": "สกรูใหญ่ป้อนไคโตซาน สกรูมอเตอร์ N20 ป้อนไบโอชาร์ 2 % ของน้ำหนักกรด + ไคโตซาน (≈ 10.6 g ต่อรอบ)"
+        "icon": "🔔",
+        "title": "เตือนซ้ำจนกว่าจะหยิบ",
+        "title_en": "Repeats until it is taken",
+        "text": "เสียงพูดและเสียงเตือนดังตามเวลาที่ตั้งไว้ เตือนซ้ำเป็นรอบจนกว่าฝาช่องนั้นจะถูกเปิด แล้วบันทึกว่า \"กินแล้ว\" ให้อัตโนมัติ",
+        "text_en": "Spoken and tonal reminders repeat at the set time until that compartment's lid opens, then the dose is logged automatically."
       },
       {
         "tint": "#e3f6ff",
-        "icon": "🌀",
-        "title": "กวนด้วยแม่เหล็ก",
-        "text": "ไม่มีแกนทะลุถัง ไม่รั่ว ล้างง่าย พัดลม 12 V หมุนแม่เหล็กใต้ถังผสมและถังขึ้นรูป"
-      },
-      {
-        "tint": "#ffe6f2",
-        "icon": "💧",
-        "title": "หยดพร้อมกัน 12 เข็ม",
-        "text": "ปั๊มรีดท่อคุมอัตราไหล ~1 mL/นาที/เข็ม ให้หยดเป็นเม็ด ไม่เป็นสาย"
-      },
-      {
-        "tint": "#e4fbef",
-        "icon": "🧪",
-        "title": "ล้างจนเป็นกลางเอง",
-        "text": "สเปรย์ล้าง รอสะเด็ด วัด pH น้ำที่ออก ทำซ้ำจนถึงเป้า ไม่ต้องยืนเช็กกระดาษ pH"
+        "icon": "🧲",
+        "title": "ฝาแม่เหล็กถอดได้",
+        "title_en": "Magnetic lid, no hinges",
+        "text": "ฝาช่องยาติดด้วยแม่เหล็ก ถอดออกมาล้างได้ทั้งแผง ไม่มีบานพับเป็นซอกอับเชื้อรา และซ้อนกล่องได้เมื่อไม่ได้ใช้",
+        "text_en": "Compartment lids are held by magnets. The whole cover lifts off to wash, with no hinge crevice for mould, and boxes stack when stored."
       },
       {
         "tint": "#efe8ff",
-        "icon": "🛑",
-        "title": "ปลอดภัยไว้ก่อน",
-        "text": "E-stop ตัดไฟมอเตอร์ด้วยฮาร์ดแวร์ · เซนเซอร์ระดับ 3 จุดติดนอกถัง: กรดไม่พอไม่ยอมเริ่ม น้ำล้างหมดหรือถังน้ำทิ้งเต็มเครื่องจะรอ"
+        "icon": "📱",
+        "title": "แอปสำหรับผู้ดูแล",
+        "title_en": "A caregiver app",
+        "text": "เห็นตารางยาทั้งสัปดาห์ สถานะแต่ละช่อง และประวัติการกินยาของผู้ป่วย พร้อมแจ้งเตือนเมื่อถึงเวลาหรือเมื่อลืมกิน",
+        "text_en": "See the week's schedule, each compartment's state and the dose history, with an alert when a dose is due or missed."
       },
       {
-        "tint": "#fff0e0",
-        "icon": "📱",
-        "title": "สั่งงานได้หลายทาง",
-        "text": "จอสัมผัส 7″ ภาษาไทยหน้าเครื่อง เว็บแดชบอร์ด และปุ่ม START/STOP บนแผงหน้า"
+        "tint": "#e8f0ff",
+        "icon": "📶",
+        "title": "ทำงานได้แม้เน็ตหลุด",
+        "title_en": "Works with no internet",
+        "text": "ตารางยาถูกเก็บในกล่องเอง ใช้ RTC เดินเวลาและแจ้งเตือนได้แม้ไม่มี Wi-Fi แล้วค่อยซิงก์ประวัติกับแอปเมื่อกลับมาออนไลน์",
+        "text_en": "The schedule lives in the box. An RTC keeps time and reminders run without Wi-Fi; history syncs when the phone is back online."
+      },
+      {
+        "tint": "#e4fbef",
+        "icon": "🔋",
+        "title": "USB-C + ถ่านสำรอง",
+        "title_en": "USB-C plus AA backup",
+        "text": "แบตเตอรี่ลิเธียมชาร์จผ่าน USB-C ใช้ได้ราว 20 วัน และมีช่องถ่าน AA สำรอง 2 ก้อน ทำงานต่อได้อีกหลายสัปดาห์หากลืมชาร์จ",
+        "text_en": "A rechargeable lithium pack lasts about 20 days, and a two-cell AA bay keeps the box running for weeks if charging is forgotten."
       }
     ]
   }

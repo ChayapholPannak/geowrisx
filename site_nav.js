@@ -1,18 +1,121 @@
-(function(){const u=[{th:"\u0E40\u0E04\u0E23\u0E37\u0E48\u0E2D\u0E07 GeoWrisX",en:"The machine",items:[["index.html#video","\u0E27\u0E34\u0E14\u0E35\u0E42\u0E2D\u0E41\u0E19\u0E30\u0E19\u0E33","Intro video"],["index.html#feat","\u0E08\u0E38\u0E14\u0E40\u0E14\u0E48\u0E19","Features"],["index.html#how","\u0E01\u0E32\u0E23\u0E17\u0E33\u0E07\u0E32\u0E19 7 \u0E02\u0E31\u0E49\u0E19\u0E15\u0E2D\u0E19","How it works"],["index.html#screen","\u0E08\u0E2D\u0E04\u0E27\u0E1A\u0E04\u0E38\u0E21","Touch screen"],["index.html#spec","\u0E2A\u0E40\u0E1B\u0E01\u0E40\u0E04\u0E23\u0E37\u0E48\u0E2D\u0E07","Specs"],["index.html#roadmap","\u0E41\u0E1C\u0E19\u0E1E\u0E31\u0E12\u0E19\u0E32 v9","Roadmap v9"],["app.html","\u0E41\u0E14\u0E0A\u0E1A\u0E2D\u0E23\u0E4C\u0E14 / \u0E40\u0E04\u0E23\u0E37\u0E48\u0E2D\u0E07\u0E08\u0E33\u0E25\u0E2D\u0E07","Dashboard / simulator"]]},{th:"\u0E07\u0E32\u0E19\u0E27\u0E34\u0E08\u0E31\u0E22",en:"Research",items:[["learn.html#bead","\u0E2A\u0E39\u0E15\u0E23\u0E41\u0E25\u0E30\u0E1C\u0E25\u0E17\u0E14\u0E25\u0E2D\u0E07","Recipe and results"],["trials.html","\u0E41\u0E1C\u0E19\u0E17\u0E14\u0E25\u0E2D\u0E07\u0E14\u0E34\u0E19\u0E41\u0E25\u0E30\u0E1E\u0E37\u0E0A","Soil and crop trials"],["index.html#crop","\u0E40\u0E25\u0E37\u0E2D\u0E01\u0E2A\u0E39\u0E15\u0E23\u0E15\u0E32\u0E21\u0E1E\u0E37\u0E0A","Recipe by crop"]]},{th:"\u0E0A\u0E38\u0E21\u0E0A\u0E19",en:"Community",items:[["learn.html","\u0E04\u0E25\u0E31\u0E07\u0E04\u0E27\u0E32\u0E21\u0E23\u0E39\u0E49\u0E40\u0E01\u0E29\u0E15\u0E23\u0E01\u0E23","Farmer guide"],["business.html","\u0E42\u0E21\u0E40\u0E14\u0E25\u0E18\u0E38\u0E23\u0E01\u0E34\u0E08","Business model"],["market.html","\u0E15\u0E25\u0E32\u0E14\u0E0A\u0E38\u0E21\u0E0A\u0E19","Community market"]]}],x=`section[id]{scroll-margin-top:76px}
-.links.sn{display:flex;gap:2px;margin-left:auto;align-items:center}
-.sn .grp{position:relative}
-.sn .grp>button{border:0;background:none;font:inherit;font-size:15px;color:var(--muted);padding:8px 12px;border-radius:999px;cursor:pointer;white-space:nowrap}
-.sn .grp>button:hover,.sn .grp.open>button{background:var(--panel2);color:var(--text)}
-.sn .grp>button::after{content:"\u25BE";font-size:11px;margin-left:5px;opacity:.7}
-.sn .menu{display:none;position:absolute;right:0;top:calc(100% + 6px);min-width:220px;background:var(--panel);border-radius:16px;box-shadow:0 18px 40px rgba(9,52,63,.18);padding:6px;z-index:50}
-.sn .grp.open .menu{display:block}
-.sn .menu a{display:block;padding:9px 12px;border-radius:10px;color:var(--text);text-decoration:none;font-size:15px;white-space:nowrap}
-.sn .menu a:hover,.sn .menu a.cur{background:var(--panel2)}
-.sncart{position:relative;display:grid;place-items:center;width:38px;height:38px;border-radius:999px;background:var(--panel2);text-decoration:none;font-size:18px}
-.sncart b{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;padding:0 4px;border-radius:999px;background:#ef4444;color:#fff;font-size:11px;display:none;place-items:center}
-.snb{display:none;border:0;cursor:pointer;font:inherit;font-weight:700;font-size:18px;padding:6px 12px;border-radius:999px;background:var(--panel2);color:var(--text)}
-@media (max-width:900px){.links.sn{display:none!important}.snb{display:inline-block;margin-left:auto}
- .links.sn.mob{display:block!important;position:fixed;left:0;right:0;top:60px;max-height:calc(100vh - 60px);overflow:auto;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 16px 16px;z-index:40}
- .links.sn.mob .grp>button{display:block;width:100%;text-align:left;font-weight:700;color:var(--text);padding:10px 4px}
- .links.sn.mob .grp>button::after{content:""}
- .links.sn.mob .menu{display:block;position:static;box-shadow:none;background:none;padding:0 0 6px 8px;min-width:0}}`;function l(e){const p=document.documentElement.lang==="en",a=location.pathname.split("/").pop()||"index.html";e.innerHTML="",u.forEach(o=>{const t=document.createElement("div");t.className="grp";const n=document.createElement("button");n.type="button",n.textContent=p?o.en:o.th;const r=document.createElement("div");r.className="menu",o.items.forEach(([i,s,d])=>{const c=document.createElement("a");c.href=i,c.textContent=p?d:s,i.split("#")[0]===a&&!i.includes("#")&&(c.className="cur"),c.onclick=()=>{e.classList.remove("mob"),t.classList.remove("open")},r.appendChild(c)}),n.onclick=i=>{i.stopPropagation();const s=t.classList.contains("open");e.querySelectorAll(".grp").forEach(d=>d.classList.remove("open")),s||t.classList.add("open")},t.appendChild(n),t.appendChild(r),e.appendChild(t)})}function m(){const e=document.querySelector("nav .links");if(!e)return;const p=document.createElement("style");p.textContent=x,document.head.appendChild(p),e.classList.add("sn"),l(e);const a=document.createElement("button");a.className="snb",a.type="button",a.setAttribute("aria-label","Menu"),a.textContent="\u2630",a.onclick=n=>{n.stopPropagation(),e.classList.toggle("mob")},e.after(a);const o=document.createElement("a");o.className="sncart",o.href="market.html#cart",o.setAttribute("aria-label","Cart"),o.innerHTML="\u{1F6D2}<b></b>",a.after(o);const t=()=>{let n={};try{n=JSON.parse(localStorage.getItem("gwx_cart")||"{}")}catch{}const r=Object.values(n).filter(s=>s>0).length,i=o.querySelector("b");i.textContent=r||"",i.style.display=r?"grid":"none"};t(),window.addEventListener("hkcart",t),window.addEventListener("storage",t),document.addEventListener("click",()=>e.querySelectorAll(".grp").forEach(n=>n.classList.remove("open"))),window.addEventListener("hklang",()=>l(e))}document.readyState==="loading"?document.addEventListener("DOMContentLoaded",m):m()})();
+/* GeoWrisX navigation — grouped dropdowns, mobile drawer, current-page mark */
+(function () {
+  var MENU = [
+    {
+      th: "ผลิตภัณฑ์", en: "Product",
+      items: [
+        ["index.html#top", "ภาพรวมสินค้า", "Product overview"],
+        ["index.html#feat", "จุดเด่น", "Highlights"],
+        ["index.html#how", "วิธีใช้ 4 ขั้นตอน", "How it works"],
+        ["index.html#spec", "สเปกเครื่อง", "Specs"],
+        ["index.html#gallery", "แกลเลอรี", "Gallery"]
+      ]
+    },
+    {
+      th: "เทคโนโลยี", en: "Technology",
+      items: [
+        ["learn.html", "สถาปัตยกรรมระบบ", "System architecture"],
+        ["learn.html#safety", "ความปลอดภัย", "Safety"],
+        ["learn.html#assistant", "ผู้ช่วยเสียง AI", "AI voice assistant"],
+        ["app.html", "แอปผู้ดูแล (เดโม)", "Caregiver app (demo)"]
+      ]
+    },
+    {
+      th: "โครงงาน", en: "Project",
+      items: [
+        ["trials.html", "แผนทดสอบและผล", "Test plan & results"],
+        ["market.html", "ตลาดและราคา", "Market & pricing"],
+        ["business.html", "โมเดลธุรกิจ", "Business model"],
+        ["judges.html", "สรุปสำหรับกรรมการ", "Judge brief"]
+      ]
+    }
+  ];
+
+  var CSS = [
+    ".links.sn{display:flex;gap:2px;margin-left:auto;align-items:center}",
+    ".sn .grp{position:relative}",
+    ".sn .grp>button{border:0;background:none;font:inherit;font-size:15px;color:var(--muted);padding:8px 12px;border-radius:999px;cursor:pointer;white-space:nowrap}",
+    ".sn .grp>button:hover,.sn .grp.open>button{background:var(--panel2);color:var(--text)}",
+    ".sn .grp>button::after{content:'\\25BE';font-size:10px;margin-left:5px;opacity:.7}",
+    ".sn .menu{display:none;position:absolute;left:0;top:calc(100% + 6px);min-width:232px;background:var(--panel);border-radius:16px;box-shadow:0 18px 40px rgba(9,52,63,.18);padding:6px;z-index:50}",
+    ".sn .grp.open .menu{display:block}",
+    ".sn .menu a{display:block;padding:9px 12px;border-radius:10px;color:var(--text);font-size:15px;white-space:nowrap}",
+    ".sn .menu a:hover,.sn .menu a.cur{background:var(--panel2)}",
+    "@media (max-width:920px){.links.sn{display:none!important}.links.sn.open{display:flex!important;position:fixed;left:0;right:0;top:64px;max-height:calc(100vh - 64px);overflow:auto;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 16px 18px;z-index:40;flex-direction:column;align-items:stretch}",
+    ".links.sn.open .grp>button{display:block;width:100%;text-align:left;font-weight:700;color:var(--text);padding:10px 4px}",
+    ".links.sn.open .grp>button::after{content:''}",
+    ".links.sn.open .menu{display:block;position:static;box-shadow:none;background:none;padding:0 0 6px 8px;min-width:0}}"
+  ].join("\n");
+
+  function build(links, isEn) {
+    links.innerHTML = "";
+    var here = (location.pathname.split("/").pop() || "index.html").toLowerCase();
+    MENU.forEach(function (group) {
+      var box = document.createElement("div");
+      box.className = "grp";
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.textContent = isEn ? group.en : group.th;
+      var menu = document.createElement("div");
+      menu.className = "menu";
+      group.items.forEach(function (it) {
+        var a = document.createElement("a");
+        a.href = it[0];
+        a.textContent = isEn ? it[2] : it[1];
+        var page = it[0].split("#")[0];
+        if (page === here && it[0].indexOf("#") === -1) a.className = "cur";
+        a.addEventListener("click", function () {
+          links.classList.remove("open");
+          box.classList.remove("open");
+        });
+        menu.appendChild(a);
+      });
+      btn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        var wasOpen = box.classList.contains("open");
+        links.querySelectorAll(".grp").forEach(function (g) { g.classList.remove("open"); });
+        if (!wasOpen) box.classList.add("open");
+      });
+      box.appendChild(btn);
+      box.appendChild(menu);
+      links.appendChild(box);
+    });
+  }
+
+  function mount() {
+    var links = document.querySelector("nav .links");
+    if (!links) return;
+    var style = document.createElement("style");
+    style.textContent = CSS;
+    document.head.appendChild(style);
+    links.classList.add("sn");
+
+    build(links, document.documentElement.lang === "en");
+
+    var burger = document.querySelector("[data-burger]");
+    if (burger) {
+      burger.addEventListener("click", function (e) {
+        e.stopPropagation();
+        links.classList.toggle("open");
+      });
+    }
+    document.addEventListener("click", function () {
+      links.querySelectorAll(".grp").forEach(function (g) { g.classList.remove("open"); });
+      links.classList.remove("open");
+    });
+    links.addEventListener("click", function (e) { e.stopPropagation(); });
+    document.addEventListener("gwxlang", function (e) {
+      build(links, e.detail.lang === "en");
+    });
+
+    var nav = document.querySelector("nav");
+    if (nav) {
+      var onScroll = function () { nav.classList.toggle("scrolled", window.scrollY > 10); };
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+    }
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount);
+  else mount();
+})();

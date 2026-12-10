@@ -70,7 +70,41 @@
     document.head.appendChild(s);
   }
 
+  var lastContent = null;
+
+  function isEn() {
+    return (window.GWX_I18N && window.GWX_I18N.lang === 'en') || document.documentElement.lang === 'en';
+  }
+
+  function pick(obj, thKey, enKey) {
+    if (!obj) return '';
+    if (isEn() && obj[enKey]) return obj[enKey];
+    return obj[thKey] || '';
+  }
+
+  function renderLists(c) {
+    var home = (c && c.home) || {};
+    var statBox = document.querySelector('[data-gwx-list="home.stats"]');
+    if (statBox && Array.isArray(home.stats) && home.stats.length) {
+      statBox.innerHTML = home.stats.map(function (s) {
+        return '<div class="stat"><b>' + esc(pick(s, 'value', 'value_en') || s.value) + '</b><small>' +
+          esc(pick(s, 'label', 'label_en') || s.label) + '</small></div>';
+      }).join('');
+    }
+    var featBox = document.querySelector('[data-gwx-list="home.features"]');
+    if (featBox && Array.isArray(home.features) && home.features.length) {
+      featBox.innerHTML = home.features.map(function (f) {
+        return '<div class="feat"><div class="ic" style="background:' + esc(f.tint || '#eef4f2') + '">' +
+          esc(f.icon || '•') + '</div><b>' + esc(pick(f, 'title', 'title_en') || f.title) + '</b><p>' +
+          esc(pick(f, 'text', 'text_en') || f.text) + '</p></div>';
+      }).join('');
+    }
+  }
+
+  document.addEventListener('gwxlang', function () { if (lastContent) renderLists(lastContent); });
+
   function apply(c) {
+    lastContent = c;
     var site = c.site || {};
     var home = c.home || {};
 
@@ -80,16 +114,24 @@
     var t = document.title || '';
     if (t.indexOf('GeoWrisX') === 0) document.title = t.replace(/^GeoWrisX/, name);
 
-    [].forEach.call(document.querySelectorAll('[data-gwx="site.tagline"]'), function (el) { el.textContent = site.tagline || ''; });
-    [].forEach.call(document.querySelectorAll('[data-gwx="site.footer"]'), function (el) { el.textContent = site.footer || ''; });
-    [].forEach.call(document.querySelectorAll('[data-gwx="home.heroLead"]'), function (el) { el.textContent = home.heroLead || el.textContent; });
+    [].forEach.call(document.querySelectorAll('[data-gwx="site.tagline"]'), function (el) {
+      el.textContent = pick(site, 'tagline', 'tagline_en');
+    });
+    [].forEach.call(document.querySelectorAll('[data-gwx="site.footer"]'), function (el) {
+      el.textContent = pick(site, 'footer', 'footer_en');
+    });
+    [].forEach.call(document.querySelectorAll('[data-gwx="home.heroLead"]'), function (el) {
+      var lead = pick(home, 'heroLead', 'heroLead_en');
+      if (lead) el.textContent = lead;
+    });
 
     /* keep the SEO description in step with the tagline */
-    if (site.tagline) {
+    var activeTagline = pick(site, 'tagline', 'tagline_en');
+    if (activeTagline) {
       var desc = document.querySelector('meta[name="description"]');
-      if (desc) desc.setAttribute('content', name + ' — ' + site.tagline);
+      if (desc) desc.setAttribute('content', name + ' — ' + activeTagline);
       var ogd = document.querySelector('meta[property="og:description"]');
-      if (ogd) ogd.setAttribute('content', name + ' — ' + site.tagline);
+      if (ogd) ogd.setAttribute('content', name + ' — ' + activeTagline);
     }
 
     /* brand colour */
@@ -103,22 +145,8 @@
       if (meta) meta.setAttribute('content', site.accent);
     }
 
-    /* stats strip */
-    var statBox = document.querySelector('[data-gwx-list="home.stats"]');
-    if (statBox && Array.isArray(home.stats) && home.stats.length) {
-      statBox.innerHTML = home.stats.map(function (s) {
-        return '<div class="stat"><b>' + esc(s.value) + '</b><small>' + esc(s.label) + '</small></div>';
-      }).join('');
-    }
-
-    /* feature grid */
-    var featBox = document.querySelector('[data-gwx-list="home.features"]');
-    if (featBox && Array.isArray(home.features) && home.features.length) {
-      featBox.innerHTML = home.features.map(function (f) {
-        return '<div class="feat reveal"><div class="ic" style="background:' + esc(f.tint || '#eef4f2') + '">' +
-          esc(f.icon || '•') + '</div><b>' + esc(f.title) + '</b><p>' + esc(f.text) + '</p></div>';
-      }).join('');
-    }
+    /* stats + features (language-aware) */
+    renderLists(c);
 
     /* contact links */
     [].forEach.call(document.querySelectorAll('[data-gwx-href]'), function (el) {

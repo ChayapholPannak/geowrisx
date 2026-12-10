@@ -1,8 +1,8 @@
 {
   "id": "https://chayapholpannak.github.io/geowrisx/",
-  "name": "GeoWrisX — เครื่องผลิตเม็ดไฮโดรเจลชีวภาพอัตโนมัติ",
+  "name": "GeoWrisX — กล่องยาอัจฉริยะ 6 ช่อง",
   "short_name": "GeoWrisX",
-  "description": "ชุดเครื่องผลิตเม็ดไฮโดรเจลไคโตซาน–ไบโอชาร์: หน้าแนะนำ แดชบอร์ด 3 มิติ จอควบคุม และโหมดจำลองในเบราว์เซอร์",
+  "description": "กล่องยาอัจฉริยะ 6 ช่องสำหรับผู้ป่วยอัลไซเมอร์: ไฟบอกช่อง เสียงเตือนซ้ำ บันทึกการกินยาอัตโนมัติ และแอปผู้ดูแลที่ทำงานได้แม้เน็ตหลุด",
   "lang": "th",
   "dir": "ltr",
   "start_url": "./index.html",
@@ -12,20 +12,20 @@
   "orientation": "any",
   "background_color": "#f4f7f6",
   "theme_color": "#125e71",
-  "categories": ["education", "productivity", "utilities"],
+  "categories": ["medical", "health", "productivity"],
   "icons": [
     { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
     { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" },
     { "src": "icons/mark.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
   ],
   "screenshots": [
-    { "src": "img/display_02_home_drip.png", "sizes": "800x480", "type": "image/png", "form_factor": "wide", "label": "จอควบคุม 7 นิ้ว — หน้าหลัก" },
-    { "src": "img/display_07_recipe.png", "sizes": "800x480", "type": "image/png", "form_factor": "wide", "label": "หน้าตั้งสูตรการผลิต" }
+    { "src": "img/hero.png", "sizes": "1500x1100", "type": "image/png", "form_factor": "wide", "label": "กล่องยา 6 ช่อง เปิดฝาแม่เหล็ก" },
+    { "src": "img/box_internals.png", "sizes": "1200x900", "type": "image/png", "form_factor": "wide", "label": "ภายใน: ESP32-S3, แบต Li-ion และถ่านสำรอง" }
   ],
   "shortcuts": [
-    { "name": "แดชบอร์ด", "short_name": "Dashboard", "url": "./app.html", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
-    { "name": "จำลอง 3 มิติ", "short_name": "Simulation", "url": "./app.html?tour=1", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
-    { "name": "แปลงทดลอง", "short_name": "Trials", "url": "./trials.html", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
-    { "name": "ตลาดชุมชน", "short_name": "Market", "url": "./market.html", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+    { "name": "แดชบอร์ดผู้ดูแล", "short_name": "Dashboard", "url": "./app.html", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "วิธีทำงาน", "short_name": "How it works", "url": "./learn.html", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "แผนทดสอบ", "short_name": "Tests", "url": "./trials.html", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "ราคา", "short_name": "Pricing", "url": "./market.html", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
   ]
 }

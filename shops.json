@@ -1,75 +1,104 @@
 {
- "_how_to_add_a_shop": "Team buys raw materials (shop 'hk', side 'buy'). Other sellers: after approving an application, add a new object to 'shops' with their products (side 'shop'). 'img' optional (photo in img/market/). Never put personal phone numbers or ID numbers here.",
- "shops": [
-  {
-   "id": "hk",
-   "official": true,
-   "th": "ศูนย์ผลิต GeoWrisX",
-   "en": "GeoWrisX production centre",
-   "area_th": "โครงงานนักเรียน (ต้นแบบ)",
-   "area_en": "Student project (prototype)",
-   "desc_th": "รับซื้อวัตถุดิบจากชุมชน และผลิตไบโอชาร์กับเม็ดอุ้มน้ำ",
-   "desc_en": "Buys raw materials from communities and makes biochar and water beads",
-   "items": [
+  "_how_to_add_a_shop": "Add a channel object to 'channels' with th/en names, a type and optional contact. Never put personal phone numbers or ID numbers here — those live in the admin panel only.",
+  "version": 2,
+  "updated": "2026-12-10",
+  "channels": [
     {
-     "id": "cob",
-     "side": "buy",
-     "em": "🌽",
-     "th": "ซังข้าวโพดแห้ง",
-     "en": "Dry corn cobs",
-     "unit": [
-      "กก.",
-      "kg"
-     ],
-     "nt": [
-      "ตากแห้ง ไม่ขึ้นรา ไม่ปนดินหรือพลาสติก",
-      "Sun-dried, no mould, no soil or plastic"
-     ],
-     "learn": "learn.html#biochar",
-     "img": "img/market/cob.jpg",
-     "credit": "Empty corn cob — Penny Mayes, geograph.org.uk, CC BY-SA 2.0",
-     "credit_url": "https://commons.wikimedia.org/wiki/File:Empty_corn_cob_-_geograph.org.uk_-_365620.jpg"
+      "id": "direct",
+      "official": true,
+      "type": "direct",
+      "th": "สั่งตรงจากทีม GeoWrisX",
+      "en": "Order direct from the GeoWrisX team",
+      "area_th": "ปทุมธานี · ส่งทั่วประเทศ",
+      "area_en": "Pathum Thani · nationwide delivery",
+      "desc_th": "เครื่องจากล็อตนำร่อง ผ่านการทดสอบรายเครื่องก่อนส่ง พร้อมตั้งค่าตารางยาให้ฟรีก่อนส่งถึงบ้าน",
+      "desc_en": "Pilot-batch units, individually tested before shipping, with the medication schedule pre-configured for free.",
+      "price": 3490,
+      "lead_th": "ส่งภายใน 5–7 วัน",
+      "lead_en": "Ships in 5–7 days",
+      "incl_th": ["กล่องยา 1 เครื่อง", "สายชาร์จ USB-C", "ถ่าน AA สำรอง 2 ก้อน", "การ์ดตั้งค่าตารางยา", "ประกัน 12 เดือน"],
+      "incl_en": ["1 pill box", "USB-C cable", "2× AA backup cells", "Schedule setup card", "12-month warranty"],
+      "cta_th": "จองล็อตนำร่อง",
+      "cta_en": "Reserve a pilot unit"
     },
     {
-     "id": "shell",
-     "side": "buy",
-     "em": "🦐",
-     "th": "เปลือกกุ้ง / เปลือกปู",
-     "en": "Shrimp / crab shells",
-     "unit": [
-      "กก.",
-      "kg"
-     ],
-     "nt": [
-      "ต้มสุกแล้วตากแห้ง แยกเนื้อและหัวออก",
-      "Boiled, then dried; meat and heads removed"
-     ],
-     "learn": "learn.html#chitosan",
-     "img": "img/market/shell.jpg",
-     "credit": "Shrimp shells — W.carter, CC BY-SA 4.0",
-     "credit_url": "https://commons.wikimedia.org/wiki/File:A_heap_of_shrimp_shells_in_Tuntorp_2.jpg"
+      "id": "pharmacy",
+      "official": false,
+      "type": "pharmacy",
+      "th": "ร้านยาที่เข้าร่วมนำร่อง",
+      "en": "Participating pharmacies",
+      "area_th": "ปทุมธานี · นนทบุรี · กรุงเทพฯ",
+      "area_en": "Pathum Thani · Nonthaburi · Bangkok",
+      "desc_th": "เภสัชกรช่วยตรวจรายการยาว่าซึ่งควรอยู่ในช่องใด และตั้งค่าตารางให้ลูกค้าที่หน้าร้าน",
+      "desc_en": "A pharmacist reviews which medicines belong in which compartment and sets the schedule in store.",
+      "price": 3490,
+      "lead_th": "มีสินค้าในร้าน",
+      "lead_en": "In stock",
+      "incl_th": ["เครื่อง 1 ชุด", "บริการตั้งค่าที่ร้าน", "ตรวจอันตรกิริยาระหว่างยาโดยเภสัชกร"],
+      "incl_en": ["1 unit", "In-store setup", "Pharmacist interaction check"],
+      "cta_th": "ดูรายชื่อร้าน",
+      "cta_en": "See partner list"
     },
     {
-     "id": "char",
-     "side": "buy",
-     "em": "⚫",
-     "th": "ไบโอชาร์จากชุมชน",
-     "en": "Community biochar",
-     "unit": [
-      "กก.",
-      "kg"
-     ],
-     "nt": [
-      "ผ่านเกณฑ์ มผช.1752/2569 (ความชื้น ≤ 20%, pH ≥ 7)",
-      "Meets TCPS 1752/2569 (moisture ≤ 20%, pH ≥ 7)"
-     ],
-     "learn": "learn.html#check",
-     "img": "img/market/charpile.jpg",
-     "credit": "Biochar pile — U.S. Department of Agriculture, public domain",
-     "credit_url": "https://commons.wikimedia.org/wiki/File:Biochar_pile_in_tarp.jpg"
+      "id": "homecare",
+      "official": false,
+      "type": "care",
+      "th": "ศูนย์ดูแลผู้สูงอายุ / โฮมแคร์",
+      "en": "Elder-care centres & home-care agencies",
+      "area_th": "ให้บริการในเขตกรุงเทพฯ และปริมณฑล",
+      "area_en": "Bangkok metropolitan area",
+      "desc_th": "เช่าใช้รายเดือนสำหรับศูนย์ดูแล พร้อมแดชบอร์ดผู้ดูแลหลายคนและรายงานการกินยารายเดือน",
+      "desc_en": "Monthly rental for care centres, with a multi-caregiver dashboard and monthly adherence reports.",
+      "price": 390,
+      "priceNote_th": "บาท/เดือน ต่อเครื่อง",
+      "priceNote_en": "THB / month per unit",
+      "lead_th": "ติดตั้งภายใน 3 วัน",
+      "lead_en": "Installed within 3 days",
+      "incl_th": ["เครื่องพร้อมใช้งาน", "แดชบอร์ดหลายผู้ดูแล", "เปลี่ยนอะไหล่ฟรี", "อบรมเจ้าหน้าที่ 1 ชั่วโมง"],
+      "incl_en": ["Ready-to-use unit", "Multi-caregiver dashboard", "Free part replacement", "1-hour staff training"],
+      "cta_th": "ขอใบเสนอราคา",
+      "cta_en": "Request a quote"
     }
-   ],
-   "img": "img/hero.jpg"
-  }
- ]
+  ],
+  "tiers": [
+    {
+      "id": "single",
+      "th": "1 เครื่อง",
+      "en": "Single unit",
+      "price": 3490,
+      "unit_th": "บาท",
+      "unit_en": "THB",
+      "per_th": "สำหรับบ้านหนึ่งหลัง",
+      "per_en": "For one household",
+      "feats_th": ["กล่องยา 1 เครื่อง", "ตั้งค่าตารางฟรี", "ประกัน 12 เดือน", "อัปเดตเฟิร์มแวร์ฟรี"],
+      "feats_en": ["1 pill box", "Free schedule setup", "12-month warranty", "Free firmware updates"],
+      "best": false
+    },
+    {
+      "id": "family",
+      "th": "ชุดครอบครัว 2 เครื่อง",
+      "en": "Family pack · 2 units",
+      "price": 6290,
+      "unit_th": "บาท",
+      "unit_en": "THB",
+      "per_th": "ประหยัด 690 บาท",
+      "per_en": "Save 690 THB",
+      "feats_th": ["กล่องยา 2 เครื่อง", "บัญชีผู้ดูแลร่วมกัน", "ตั้งค่าถึงบ้าน 1 ครั้ง", "ประกัน 18 เดือน"],
+      "feats_en": ["2 pill boxes", "Shared caregiver account", "One home setup visit", "18-month warranty"],
+      "best": true
+    },
+    {
+      "id": "clinic",
+      "th": "ชุดศูนย์ดูแล 10 เครื่อง",
+      "en": "Care-centre pack · 10 units",
+      "price": 29900,
+      "unit_th": "บาท",
+      "unit_en": "THB",
+      "per_th": "เครื่องละ 2,990 บาท",
+      "per_en": "2,990 THB per unit",
+      "feats_th": ["กล่องยา 10 เครื่อง", "แดชบอร์ดหลายผู้ดูแล", "อบรมเจ้าหน้าที่", "สัญญาบริการ 12 เดือน"],
+      "feats_en": ["10 pill boxes", "Multi-caregiver dashboard", "Staff training", "12-month service agreement"],
+      "best": false
+    }
+  ]
 }

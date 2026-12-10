@@ -3,265 +3,256 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#125e71"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<title>ตลาดชุมชน</title>
-<meta name="description" content="ตลาดชุมชน GeoWrisX: รับซื้อซังข้าวโพดและเปลือกกุ้งจากชุมชน และสั่งจองไบโอชาร์กับเม็ดอุ้มน้ำ (ต้นแบบ)">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-:root {
-  --bg: #f4f7f6; --panel: #fff; --panel2: #eef4f2; --line: #dce6e3; --text: #122e36; --muted: #4f6a71;
-  --accent: #125e71; --accent2: #1b7d8f; --sky: #5b8cff; --grape: #0f6d7f; --sun: #ffc23d; --bad: #ef4444; --char: #3a3a46;
-  --shadow: 0 2px 4px rgba(12, 68, 83, .04), 0 14px 34px rgba(12, 68, 83, .08); --r: 22px;
-}
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --bg: #0d1b1f; --panel: #12262b; --panel2: #17333a; --line: #24444c; --text: #eef4f4; --muted: #a3a2cc; --char: #c9c9da; --shadow: 0 1px 2px rgba(0,0,0,.3); } }
-:root[data-theme="dark"] { --bg: #0d1b1f; --panel: #12262b; --panel2: #17333a; --line: #24444c; --text: #eef4f4; --muted: #a3a2cc; --char: #c9c9da; --shadow: 0 1px 2px rgba(0,0,0,.3); }
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body { margin: 0; overflow-wrap: break-word; background: var(--bg); color: var(--text); font: 17px/1.7 "Anuphan", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
-a { color: var(--sky); }
-.wrap { max-width: 980px; margin: 0 auto; padding: 0 16px; min-width: 0; }
-html { overflow-x: hidden; }
-td:first-child { min-width: 92px; }
-nav { position: sticky; top: 0; z-index: 20; backdrop-filter: blur(14px); background: color-mix(in srgb, var(--bg) 85%, transparent); border-bottom: 1px solid var(--line); }
-nav .wrap { display: flex; align-items: center; gap: 10px; height: 60px; }
-.brand { display: flex; align-items: center; gap: 9px; font-weight: 700; color: var(--text); text-decoration: none; white-space: nowrap; }
-.logo { width: 34px; height: 34px; border-radius: 12px; display: grid; place-items: center; background: linear-gradient(135deg, #125e71, #7fc4bd); }
-.links { display: flex; gap: 2px; margin-left: auto; overflow-x: auto; scrollbar-width: none; min-width: 0; }
-.links a { white-space: nowrap; padding: 6px 11px; border-radius: 999px; color: var(--muted); font-size: 15px; text-decoration: none; }
-.links a:hover { background: var(--panel2); color: var(--text); }
-.tbtn { border: 0; cursor: pointer; font: inherit; font-weight: 700; font-size: 14px; padding: 7px 11px; border-radius: 999px; background: var(--panel2); color: var(--text); }
-header { padding: 34px 0 10px; }
-h1 { font-size: clamp(28px, 6vw, 44px); line-height: 1.2; margin: 0 0 10px; letter-spacing: -.01em; }
-h1 em { font-style: normal; background: linear-gradient(135deg, #125e71, #7fc4bd); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.lead { color: var(--muted); font-size: 18px; margin: 0 0 18px; max-width: 720px; }
-.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; }
-.chip { font-size: 13px; padding: 4px 11px; border-radius: 999px; background: var(--panel); box-shadow: var(--shadow); color: var(--muted); }
-section { padding: 26px 0 8px; }
-h2 { font-size: clamp(22px, 4.5vw, 30px); line-height: 1.3; margin: 0 0 6px; display: flex; gap: 10px; align-items: center; }
-h2 .ic { width: 42px; height: 42px; flex: none; border-radius: 14px; display: grid; place-items: center; font-size: 22px; background: var(--panel2); }
-h3 { font-size: 19px; margin: 18px 0 6px; }
-.sub { color: var(--muted); margin: 0 0 14px; }
-.card { background: var(--panel); border-radius: var(--r); box-shadow: var(--shadow); padding: 18px 20px; margin: 12px 0; }
-.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
-ol.steps { list-style: none; counter-reset: s; padding: 0; margin: 6px 0; }
-ol.steps > li { counter-increment: s; position: relative; padding: 4px 0 12px 48px; }
-ol.steps > li::before { content: counter(s); position: absolute; left: 0; top: 2px; width: 34px; height: 34px; border-radius: 11px; display: grid; place-items: center;
-  font-weight: 700; color: #fff; background: linear-gradient(135deg, var(--accent), var(--accent2)); }
-ol.steps.char > li::before { background: linear-gradient(135deg, #4b4b5c, #22222c); }
-ol.steps.shell > li::before { background: linear-gradient(135deg, #ff8a5c, #ff5e7a); }
-b.k { color: var(--accent); }
-.warn { border-left: 5px solid var(--bad); background: color-mix(in srgb, var(--bad) 8%, var(--panel)); }
-.tip { border-left: 5px solid var(--sun); background: color-mix(in srgb, var(--sun) 10%, var(--panel)); }
-.ok { border-left: 5px solid var(--accent); background: color-mix(in srgb, var(--accent) 8%, var(--panel)); }
-.src { font-size: 13px; color: var(--muted); margin-top: 8px; }
-table { width: 100%; border-collapse: collapse; font-size: 15px; }
-th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
-th { color: var(--muted); font-weight: 600; font-size: 14px; }
-.tw { overflow-x: auto; }
-.calc label { display: block; font-size: 14px; color: var(--muted); margin: 8px 0 3px; }
-.calc input { width: 100%; font: inherit; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel2); color: var(--text); }
-.out { margin-top: 12px; padding: 12px 14px; border-radius: 14px; background: var(--panel2); font-weight: 600; min-height: 50px; }
-.pass { color: var(--accent); } .fail { color: var(--bad); }
-.flow { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 6px 0 4px; font-size: 14px; }
-.flow span { background: var(--panel2); padding: 5px 10px; border-radius: 10px; }
-.flow i { font-style: normal; color: var(--muted); }
-.hero-ill { margin: 8px 0 0; background: var(--panel); border-radius: var(--r); box-shadow: var(--shadow); padding: 10px 8px 4px; }
-.hero-ill svg { width: 100%; height: auto; display: block; }
-.split { display: grid; grid-template-columns: 220px 1fr; gap: 14px; align-items: start; }
-.kiln { margin: 0; } .kiln svg { width: 100%; height: auto; }
-@media (max-width: 640px) { .split { grid-template-columns: 1fr; } .kiln { max-width: 220px; margin: 0 auto; } }
-.photo2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin: 10px 0; }
-.ph { margin: 0; background: var(--panel); border-radius: var(--r); box-shadow: var(--shadow); overflow: hidden; }
-.ph img { width: 100%; height: 220px; object-fit: cover; display: block; background: #fff; }
-.ph figcaption { font-size: 14px; color: var(--muted); padding: 8px 12px 10px; }
-img.chart { width: 100%; height: auto; display: block; border-radius: 12px; background: #fff; margin: 8px 0; }
-.grid4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin-top: 8px; }
-.mini { background: var(--panel2); border-radius: 14px; padding: 10px 12px; font-size: 15px; }
-.mini b { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 9px; margin-right: 6px; color: #fff; background: linear-gradient(135deg, #125e71, #7fc4bd); }
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin: 12px 0 4px; }
-.stat { background: var(--panel); border-radius: 18px; box-shadow: var(--shadow); padding: 12px 16px; }
-.stat b { display: block; font-size: 30px; line-height: 1.1; background: linear-gradient(135deg, #125e71, #7fc4bd); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.stat span { font-size: 14px; color: var(--muted); }
-footer { color: var(--muted); font-size: 14px; padding: 30px 0 40px; border-top: 1px solid var(--line); margin-top: 30px; }
-@media print { nav, .calc, .tbtn, #community .grid4 { display: none !important; } body { background: #fff; font-size: 13px; }
-  .card, .hero-ill, .stat, .ph { box-shadow: none; border: 1px solid #ddd; break-inside: avoid; } section { break-inside: auto; } h2 { break-after: avoid; } }
-.chain { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr; align-items: stretch; gap: 6px; }
-.st { border-radius: 18px; padding: 14px 10px; text-align: center; font-size: 15px; color: #122e36; }
-.st b { display: block; font-size: 17px; margin: 2px 0 4px; } .st .e { font-size: 30px; display: block; }
-.arw { display: grid; place-items: center; color: var(--accent); font-size: 26px; font-weight: 800; }
-@media (max-width: 760px) { .chain { grid-template-columns: 1fr; } .arw { transform: rotate(90deg); height: 26px; } }
-.money { margin-top: 12px; border: 2px dashed #e5484d; border-radius: 16px; padding: 10px 14px; color: #e5484d; font-weight: 600; text-align: center; }
-.inc { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-top: 10px; }
-.inc div { background: color-mix(in srgb, #e5484d 9%, var(--panel)); border-radius: 16px; padding: 12px 14px; }
-.inc b { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 9px; background: #e5484d; color: #fff; margin-right: 8px; }
-.canvas { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
-.cv { background: var(--panel); border-radius: 18px; box-shadow: var(--shadow); padding: 14px 16px; font-size: 15.5px; }
-.cv h3 { margin: 0 0 4px; font-size: 17px; color: var(--accent); }
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
-.stat { background: var(--panel); border-radius: 18px; box-shadow: var(--shadow); padding: 12px 16px; }
-.stat b { display: block; font-size: 30px; line-height: 1.1; background: linear-gradient(135deg, #125e71, #7fc4bd); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.stat span { font-size: 14px; color: var(--muted); }
-.sdg { display: flex; flex-wrap: wrap; gap: 8px; } .sdg span { color: #fff; font-weight: 700; font-size: 14px; border-radius: 10px; padding: 6px 12px; }
-.prob li { margin: 4px 0; } .prob b { color: #e5484d; }
-.ph { margin: 0; } .ph img { width: 100%; border-radius: 16px; display: block; }
-.dl { display: inline-flex; gap: 8px; align-items: center; padding: 10px 18px; border-radius: 999px; background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #fff; font-weight: 700; text-decoration: none; }
-table.imp { width: 100%; border-collapse: collapse; font-size: 15px; } table.imp th, table.imp td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; } table.imp th { color: var(--muted); font-size: 14px; }
-.lb { display: block; font-size: 14px; color: var(--muted); margin: 8px 0 3px; }
-.in { width: 100%; font: inherit; padding: 9px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel2); color: var(--text); }
-.out2 { margin-top: 14px; padding: 12px 14px; border-radius: 14px; background: var(--panel2); font-weight: 600; line-height: 1.8; }
-.phd { display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: center; margin-bottom: 8px; }
-.phd .n { width: 46px; height: 46px; border-radius: 15px; display: grid; place-items: center; font-weight: 800; font-size: 20px; color: #fff; background: linear-gradient(135deg, #125e71, #7fc4bd); }
-table.t { width: 100%; border-collapse: collapse; font-size: 15px; } table.t th, table.t td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
-table.t th { color: var(--muted); font-size: 14px; font-weight: 600; } .tw { overflow-x: auto; }
-.tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; } .tags span { font-size: 14px; padding: 4px 11px; border-radius: 999px; background: var(--panel2); }
-.grid-pots { display: grid; gap: 6px; margin-top: 10px; }
-.pot { border-radius: 10px; padding: 6px 4px; text-align: center; font-size: 12px; line-height: 1.3; color: #122e36; }
-.ctl { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0; }
-.ctl select, .ctl button { font: inherit; font-size: 15px; padding: 8px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel2); color: var(--text); cursor: pointer; }
-.ctl button.go { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #fff; border: 0; font-weight: 700; }
-.legend { display: flex; flex-wrap: wrap; gap: 10px; font-size: 13px; color: var(--muted); margin-top: 8px; } .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 4px; margin-right: 4px; vertical-align: -1px; }
-.mk { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
-.it { background: var(--panel); border-radius: 20px; box-shadow: var(--shadow); padding: 16px; display: flex; flex-direction: column; gap: 6px; }
-.it .em { font-size: 40px; line-height: 1; } .it h3 { margin: 4px 0 0; font-size: 18px; }
-.it .pr { font-weight: 700; color: var(--accent); } .it .nt { font-size: 13.5px; color: var(--muted); }
-.it .row { margin-top: auto; display: flex; gap: 8px; align-items: center; padding-top: 8px; }
-.it input { width: 80px; font: inherit; padding: 7px 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel2); color: var(--text); }
-.btn2 { border: 0; cursor: pointer; font: inherit; font-weight: 700; padding: 9px 16px; border-radius: 999px; background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #fff; }
-.btn2.alt { background: linear-gradient(135deg, #f59e0b, #f97316); }
-.badge { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: var(--panel2); }
-#cart table { width: 100%; border-collapse: collapse; font-size: 15px; } #cart td, #cart th { padding: 8px; border-bottom: 1px solid var(--line); text-align: left; }
-#cart textarea { width: 100%; min-height: 150px; font: inherit; font-size: 14px; padding: 10px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel2); color: var(--text); }
-#cart .lb { display: block; font-size: 14px; color: var(--muted); margin: 8px 0 3px; } #cart input.in { width: 100%; font: inherit; padding: 9px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel2); color: var(--text); }
-.warnb { border-left: 5px solid #f59e0b; background: color-mix(in srgb, #f59e0b 10%, var(--panel)); }
-.it img.pimg { width: 100%; height: 150px; object-fit: cover; border-radius: 14px; }
-select.in { width: 100%; font: inherit; padding: 9px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel2); color: var(--text); }
-#apply textarea { width: 100%; min-height: 150px; font: inherit; font-size: 14px; padding: 10px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel2); color: var(--text); margin-top: 8px; }
-#apply .lb { display: block; font-size: 14px; color: var(--muted); margin: 8px 0 3px; } #apply input.in { width: 100%; font: inherit; padding: 9px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel2); color: var(--text); }
-.simg { width: 100%; height: 170px; object-fit: contain; background: #fff; border-radius: 14px; }
-.pf { margin: 0; } .pf figcaption { font-size: 10.5px; color: var(--muted); margin-top: 3px; line-height: 1.3; } .pf figcaption a { color: inherit; }
-</style>
-<script src="farm_i18n.js"></script>
-<script src="site_nav.js" defer></script>
+<title data-en="GeoWrisX — pricing and where to buy">GeoWrisX — ราคาและช่องทางสั่งซื้อ</title>
+<meta name="description" content="ราคากล่องยาอัจฉริยะ GeoWrisX 3,490 บาท ชุดครอบครัวและชุดศูนย์ดูแล พร้อมช่องทางสั่งซื้อและเปรียบเทียบกับตลับยาแบบเดิม">
+<meta name="theme-color" content="#125e71">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="icons/mark.svg">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
+<style>
+  .pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
+  .price-card{background:var(--panel);border-radius:var(--r);padding:26px 24px;box-shadow:var(--shadow);display:flex;flex-direction:column;position:relative;border:2px solid transparent;transition:transform .35s var(--spring)}
+  .price-card:hover{transform:translateY(-5px)}
+  .price-card.best{border-color:color-mix(in srgb,var(--accent) 45%,transparent);box-shadow:var(--shadow-lg)}
+  .price-card .flag{position:absolute;top:-13px;left:24px;background:var(--accent);color:#fff;font-size:12px;font-weight:700;padding:4px 12px;border-radius:999px;letter-spacing:.02em}
+  .price-card h3{font-size:17px;color:var(--muted);margin:0 0 6px;font-weight:600}
+  .price-card .amt{font-family:"IBM Plex Mono",monospace;font-size:38px;font-weight:600;letter-spacing:-.03em;line-height:1.1}
+  .price-card .amt small{font-family:"Anuphan",sans-serif;font-size:14px;color:var(--muted);font-weight:500;margin-left:6px}
+  .price-card .per{color:var(--muted);font-size:13.5px;margin:2px 0 16px}
+  .price-card ul{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:9px;font-size:14.5px}
+  .price-card ul li{display:flex;gap:9px;align-items:flex-start}
+  .price-card ul li::before{content:"✓";color:var(--ok);font-weight:700}
+  .price-card .btn{margin-top:auto}
+  .cmp{overflow-x:auto;border-radius:var(--r);box-shadow:var(--shadow);background:var(--panel)}
+  .cmp table{min-width:720px}
+  .cmp th:nth-child(2),.cmp td:nth-child(2){background:color-mix(in srgb,var(--accent) 5%,transparent)}
+  .cmp td:first-child{font-weight:600;width:30%}
+  .cmp .y{color:var(--ok);font-weight:700}
+  .cmp .n{color:var(--bad);font-weight:700}
+  .cmp .m{color:var(--warn);font-weight:700}
+  .chan{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .ch{background:var(--panel);border-radius:22px;padding:22px;box-shadow:var(--shadow);display:flex;flex-direction:column}
+  .ch .tag{display:inline-flex;align-self:flex-start;gap:6px;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--panel2);color:var(--muted);margin-bottom:10px}
+  .ch .tag.off{background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent)}
+  .ch h3{font-size:17px;margin:0 0 4px}
+  .ch .area{font-size:13px;color:var(--muted);margin-bottom:10px}
+  .ch p{font-size:14.5px;color:var(--muted);margin:0 0 14px}
+  .ch .price{font-family:"IBM Plex Mono",monospace;font-size:22px;font-weight:600}
+  .ch .price small{font-family:"Anuphan",sans-serif;font-size:12.5px;color:var(--muted);font-weight:400;margin-left:4px}
+  .ch .incl{list-style:none;padding:0;margin:12px 0 18px;display:grid;gap:6px;font-size:13.5px;color:var(--muted)}
+  .ch .incl li::before{content:"· ";color:var(--accent);font-weight:700}
+  .ch .btn{margin-top:auto;align-self:flex-start}
+  .faq details{background:var(--panel);border-radius:18px;padding:16px 20px;box-shadow:var(--shadow);margin-bottom:10px}
+  .faq summary{cursor:pointer;font-weight:600;font-size:16px;list-style:none}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";float:right;color:var(--accent);font-weight:700}
+  .faq details[open] summary::after{content:"–"}
+  .faq p{margin:10px 0 0;color:var(--muted);font-size:15px}
+  @media (max-width:920px){.pricing,.chan{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
+
 <nav><div class="wrap">
-  <a class="brand" href="index.html"><span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false" style="width:100%;height:100%;display:block"><path d="M16 3.6 26.9 9.9v12.2L16 28.4 5.1 22.1V9.9z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><circle cx="16" cy="16" r="2.9" fill="currentColor"/><path d="M16 13.1V6.6M18.5 17.4 24.2 20.7M13.5 17.4 7.8 20.7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span><span data-gwx="site.name">GeoWrisX</span></a>
+  <a class="brand" href="index.html" aria-label="GeoWrisX"><span class="logo"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 3.2 27 9.6v12.8L16 28.8 5 22.4V9.6L16 3.2Z" stroke="#fff" stroke-width="2.1" stroke-linejoin="round"/><circle cx="16" cy="12.4" r="2.6" fill="#fff"/><path d="M16 15v7.4M10.8 18.6h10.4" stroke="#fff" stroke-width="2.1" stroke-linecap="round"/></svg></span><span data-gwx="site.name">GeoWrisX</span></a>
   <div class="links"></div>
-  <button class="tbtn" id="lang" title="ภาษา / Language" aria-label="ภาษา / Language">EN</button>
-  <button class="tbtn" id="themeBtn" title="สว่าง / มืด" aria-label="สว่าง / มืด">◐</button>
+  <div class="navtools">
+    <button class="tbtn" data-lang-toggle data-lang-label type="button">EN</button>
+    <button class="tbtn" id="themeBtn" type="button" aria-label="สลับโหมดสว่าง/มืด">◐</button>
+    <button class="burger" data-burger type="button" aria-label="เมนู">☰</button>
+  </div>
 </div></nav>
 
-<header class="wrap">
-  <div class="chips"><span class="chip">🛒 ตลาดชุมชน</span><span class="chip">ต้นแบบ ยังไม่เปิดขายจริง</span></div>
-  <h1>ขายของเหลือทิ้งให้เรา<br>หรือ<em>เปิดร้านของคุณ</em></h1>
-  <p class="lead">ทีมรับซื้อซังข้าวโพด เปลือกกุ้ง และไบโอชาร์จากชุมชน ส่วนวิสาหกิจชุมชนและเกษตรกรเปิดร้านขายสินค้าของตัวเองในตลาดนี้ได้ พร้อมลิงก์ความรู้วิธีทำและวิธีใช้</p>
-</header>
+<header class="hero"><div class="wrap">
+  <span class="tagline"><i></i><span data-en="Pricing &amp; availability">ราคาและช่องทาง</span></span>
+  <h1><span data-en="One price, no subscription">ราคาเดียว ไม่มีค่าสมาชิกรายเดือน</span><br><em data-en="for the whole household">สำหรับทั้งบ้าน</em></h1>
+  <p class="lead" data-en="The app, the schedule and the firmware updates are included. You buy the box once; the reminders keep working even if you never connect it again.">แอป ตารางยา และอัปเดตเฟิร์มแวร์รวมอยู่ในราคาแล้ว จ่ายค่ากล่องครั้งเดียว การเตือนก็ยังทำงานต่อแม้คุณจะไม่เคยเชื่อมต่ออีก</p>
+</div></header>
+
 <main class="wrap">
-<section><div class="card warnb"><b>สถานะ</b> หน้านี้เป็นต้นแบบระบบ ยังไม่รับเงินผ่านเว็บ ราคารับซื้อจะประกาศหลังผลิตนำร่อง กดเสนอขายแล้วจะได้ข้อความไว้คัดลอกส่งทีมงาน</div></section>
 
-<section id="buy"><h2><span class="ic">♻️</span>เรารับซื้อ</h2><p class="sub">ทีมรับซื้อวัตถุดิบจากชุมชน เพื่อนำไปผลิตไบโอชาร์และไคโตซาน</p><div class="mk" id="buyList"></div></section>
-<section id="shop"><h2><span class="ic">🏪</span>ร้านค้าในตลาด</h2><p class="sub">สินค้าจากร้านค้าที่มาเปิดร้านในตลาดนี้ แต่ละร้านดูแลสินค้าของตัวเอง</p><div class="mk" id="shopList"></div><p style="margin-top:10px"><a class="btn2" href="#apply" style="text-decoration:none;display:inline-block">➕ เปิดร้านในตลาด</a></p></section>
+<section id="tiers" style="padding-top:24px">
+  <div class="kicker reveal" data-en="Bundles">ชุดสินค้า</div>
+  <h2 class="reveal" data-en="Three ways to buy">สามแบบให้เลือก</h2>
+  <p class="sub reveal" data-en="All prices include VAT and the caregiver app. Delivery is free within Thailand for the family pack.">ราคาทั้งหมดรวม VAT และแอปผู้ดูแลแล้ว ชุดครอบครัวส่งฟรีทั่วประเทศไทย</p>
+  <div class="pricing" id="tiersHost">
+    <article class="price-card reveal">
+      <h3 data-en="Single unit">1 เครื่อง</h3>
+      <div class="amt">3,490<small data-en="THB">บาท</small></div>
+      <div class="per" data-en="For one household">สำหรับบ้านหนึ่งหลัง</div>
+      <ul><li data-en="1 pill box">กล่องยา 1 เครื่อง</li><li data-en="Free schedule setup">ตั้งค่าตารางฟรี</li><li data-en="12-month warranty">ประกัน 12 เดือน</li><li data-en="Free firmware updates">อัปเดตเฟิร์มแวร์ฟรี</li></ul>
+      <a class="btn ghost" href="#order" data-en="Reserve">จองเลย</a>
+    </article>
+    <article class="price-card best reveal">
+      <span class="flag" data-en="Most chosen">เลือกมากที่สุด</span>
+      <h3 data-en="Family pack · 2 units">ชุดครอบครัว 2 เครื่อง</h3>
+      <div class="amt">6,290<small data-en="THB">บาท</small></div>
+      <div class="per" data-en="Save 690 THB">ประหยัด 690 บาท</div>
+      <ul><li data-en="2 pill boxes">กล่องยา 2 เครื่อง</li><li data-en="Shared caregiver account">บัญชีผู้ดูแลร่วมกัน</li><li data-en="One home setup visit">ตั้งค่าถึงบ้าน 1 ครั้ง</li><li data-en="18-month warranty">ประกัน 18 เดือน</li></ul>
+      <a class="btn go" href="#order" data-en="Reserve">จองเลย</a>
+    </article>
+    <article class="price-card reveal">
+      <h3 data-en="Care-centre pack · 10 units">ชุดศูนย์ดูแล 10 เครื่อง</h3>
+      <div class="amt">29,900<small data-en="THB">บาท</small></div>
+      <div class="per" data-en="2,990 THB per unit">เครื่องละ 2,990 บาท</div>
+      <ul><li data-en="10 pill boxes">กล่องยา 10 เครื่อง</li><li data-en="Multi-caregiver dashboard">แดชบอร์ดหลายผู้ดูแล</li><li data-en="Staff training">อบรมเจ้าหน้าที่</li><li data-en="12-month service agreement">สัญญาบริการ 12 เดือน</li></ul>
+      <a class="btn ghost" href="#order" data-en="Request a quote">ขอใบเสนอราคา</a>
+    </article>
+  </div>
+</section>
 
-<section id="apply"><h2><span class="ic">📝</span>เปิดร้านในตลาด</h2><div class="card">
-  <p class="sub" style="margin-top:0">วิสาหกิจชุมชน กลุ่มเกษตรกร หรือโรงเรียน ที่ผลิตวัตถุดิบหรือสินค้าปรับปรุงดิน สมัครได้ ทีมจะตรวจข้อมูลก่อนเพิ่มร้านขึ้นเว็บ</p>
-  <label class="lb" for="apName">ชื่อร้าน / กลุ่ม / วิสาหกิจชุมชน</label><input class="in" id="apName" autocomplete="off">
-  <label class="lb" for="apType">ประเภท</label><select class="in" id="apType"><option>วิสาหกิจชุมชน</option><option>กลุ่มเกษตรกร</option><option>โรงเรียน / สถานศึกษา</option><option>เกษตรกรรายบุคคล</option><option>อื่น ๆ</option></select>
-  <label class="lb" for="apArea">อำเภอ จังหวัด</label><input class="in" id="apArea" autocomplete="off">
-  <label class="lb" for="apItems">สินค้าหรือวัตถุดิบที่จะขาย/รับซื้อ (ปริมาณต่อเดือนโดยประมาณ)</label><input class="in" id="apItems" autocomplete="off">
-  <label class="lb" for="apStd">มาตรฐานหรือการรับรองที่มี (เช่น มผช. ถ้ามี)</label><input class="in" id="apStd" autocomplete="off">
-  <label class="lb" for="apContact">ช่องทางให้ทีมติดต่อกลับ (เช่น LINE ของกลุ่ม)</label><input class="in" id="apContact" autocomplete="off">
-  <label class="lb" style="display:flex;gap:8px;align-items:flex-start"><input type="checkbox" id="apOk" style="margin-top:4px"> ยืนยันว่าข้อมูลเป็นความจริง และยินยอมให้แสดงชื่อร้าน พื้นที่ และสินค้าบนเว็บ (ไม่แสดงเบอร์โทรหรือข้อมูลส่วนตัว)</label>
-  <button class="btn2" id="apMk" style="margin-top:10px">📝 สร้างข้อความสมัคร</button>
-  <textarea id="apMsg" readonly placeholder="ข้อความสมัครจะขึ้นที่นี่"></textarea>
-  <button class="btn2" id="apCp" style="margin-top:8px">📋 คัดลอกข้อความ</button>
-  <p class="src">ส่งข้อความนี้ให้ทีมงาน เว็บไม่เก็บข้อมูลที่กรอก</p></div></section>
+<section id="compare">
+  <div class="kicker reveal" data-en="Comparison">เปรียบเทียบ</div>
+  <h2 class="reveal" data-en="Why not a seven-day plastic box?">ทำไมไม่ใช้ตลับยาเจ็ดวันแบบพลาสติก</h2>
+  <p class="sub reveal" data-en="A normal organizer is cheaper and always will be. It also cannot tell anyone whether the 12:30 dose actually happened.">ตลับยาธรรมดาถูกกว่าและจะถูกกว่าตลอดไป — แต่มันบอกไม่ได้ว่าโดส 12:30 เกิดขึ้นจริงหรือไม่</p>
+  <div class="cmp reveal">
+    <table>
+      <thead><tr>
+        <th data-en="What matters">สิ่งที่สำคัญ</th>
+        <th>GeoWrisX</th>
+        <th data-en="Plastic 7-day box">ตลับยา 7 วัน</th>
+        <th data-en="Automatic dispenser">เครื่องจ่ายยาอัตโนมัติ</th>
+      </tr></thead>
+      <tbody>
+        <tr><td data-en="Tells the patient which compartment, now">บอกผู้ป่วยว่าช่องไหนตอนนี้</td><td class="y" data-en="Light + voice">ไฟ + เสียง</td><td class="n" data-en="Nothing">ไม่มี</td><td class="m" data-en="Beeps, drops a cup">เสียงบี๊บ จ่ายลงถ้วย</td></tr>
+        <tr><td data-en="Records whether the dose was taken">บันทึกว่าโดสนั้นถูกกินหรือไม่</td><td class="y" data-en="Lid sensor, logged">เซนเซอร์ฝา บันทึกให้</td><td class="n" data-en="Manual">ต้องจดเอง</td><td class="m" data-en="Assumes the cup was taken">ถือว่าหยิบถ้วยแล้ว</td></tr>
+        <tr><td data-en="Caregiver sees it remotely">ผู้ดูแลเห็นจากที่อื่น</td><td class="y" data-en="App, offline queue">แอป ต่อคิวออฟไลน์</td><td class="n" data-en="Phone call">ต้องโทรถาม</td><td class="m" data-en="Cloud only">ต้องมีคลาวด์</td></tr>
+        <tr><td data-en="Works with no internet">ทำงานได้โดยไม่มีเน็ต</td><td class="y" data-en="Fully offline">ออฟไลน์เต็มรูปแบบ</td><td class="y" data-en="Always">ได้เสมอ</td><td class="n" data-en="Usually not">มักไม่ได้</td></tr>
+        <tr><td data-en="Patient can still open it">ผู้ป่วยยังเปิดได้เอง</td><td class="y" data-en="Never locks">ไม่ล็อกเลย</td><td class="y" data-en="Yes">ได้</td><td class="n" data-en="Locks by design">ล็อกโดยดีไซน์</td></tr>
+        <tr><td data-en="Can be washed">ล้างได้</td><td class="y" data-en="Lids off, tray washable">ถอดฝา ล้างถาดได้</td><td class="y" data-en="Yes">ได้</td><td class="n" data-en="No">ไม่ได้</td></tr>
+        <tr><td data-en="Price">ราคา</td><td>3,490</td><td data-en="150–400">150–400</td><td data-en="25,000+">25,000+</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note reveal" style="margin-top:12px" data-en="The dispenser column describes the class of device, not one product. Locking dispensers suit some patients, but they remove the patient's control and trap medicine when they jam.">คอลัมน์เครื่องจ่ายยาอธิบายอุปกรณ์ประเภทนี้โดยรวม ไม่ได้เจาะจงยี่ห้อใด เครื่องจ่ายแบบล็อกเหมาะกับผู้ป่วยบางกลุ่ม แต่ตัดการควบคุมของผู้ป่วยและกักยาไว้เมื่อเครื่องติดขัด</p>
+</section>
 
-<section id="cart"><h2><span class="ic">🧺</span>รายการของฉัน</h2><div class="card">
-  <div id="cartBody"></div>
-  <label class="lb" for="cname">ชื่อ / กลุ่ม / วิสาหกิจชุมชน</label><input class="in" id="cname" autocomplete="off">
-  <label class="lb" for="carea">อำเภอ จังหวัด</label><input class="in" id="carea" autocomplete="off">
-  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn2" id="mk">📝 สร้างข้อความสั่งจอง/เสนอขาย</button><button class="btn2 alt" id="clr">ล้างรายการ</button></div>
-  <textarea id="msg" readonly placeholder="ข้อความจะขึ้นที่นี่"></textarea>
-  <button class="btn2" id="cp" style="margin-top:8px">📋 คัดลอกข้อความ</button>
-  <p class="src">ส่งข้อความนี้ให้ทีมงานทางช่องทางที่ทีมประกาศ ระบบนี้ไม่เก็บข้อมูลของคุณไว้บนเว็บ ข้อมูลอยู่ในเครื่องของคุณเท่านั้น</p></div></section>
+<section id="channels">
+  <div class="kicker reveal" data-en="Where to buy">ช่องทางสั่งซื้อ</div>
+  <h2 class="reveal" data-en="Three channels, one price">สามช่องทาง ราคาเดียวกัน</h2>
+  <p class="sub reveal" data-en="The pharmacy channel matters most: a pharmacist can check that the medicines you plan to sort are safe to keep at room temperature.">ช่องทางร้านยาสำคัญที่สุด เพราะเภสัชกรช่วยตรวจได้ว่ายาที่จะแบ่งใส่กล่องเก็บในอุณหภูมิห้องได้อย่างปลอดภัย</p>
+  <div class="chan" id="chanHost">
+    <article class="ch reveal">
+      <span class="tag off" data-en="Official">ทางการ</span>
+      <h3 data-en="Order direct from the GeoWrisX team">สั่งตรงจากทีม GeoWrisX</h3>
+      <div class="area" data-en="Pathum Thani · nationwide delivery">ปทุมธานี · ส่งทั่วประเทศ</div>
+      <p data-en="Pilot-batch units, individually tested, with the schedule pre-configured for free.">เครื่องจากล็อตนำร่อง ผ่านการทดสอบรายเครื่อง พร้อมตั้งค่าตารางยาให้ฟรีก่อนส่ง</p>
+      <div class="price">3,490<small data-en="THB">บาท</small></div>
+      <ul class="incl"><li data-en="Ships in 5–7 days">ส่งภายใน 5–7 วัน</li><li data-en="12-month warranty">ประกัน 12 เดือน</li></ul>
+      <a class="btn go sm" href="#order" data-en="Reserve a pilot unit">จองล็อตนำร่อง</a>
+    </article>
+  </div>
+</section>
+
+<section id="order">
+  <div class="kicker reveal" data-en="Reserve">จอง</div>
+  <h2 class="reveal" data-en="Reserve without paying yet">จองก่อน ยังไม่ต้องจ่ายเงิน</h2>
+  <p class="sub reveal" data-en="Leave a contact and the team replies within two working days to confirm the batch and arrange payment. Nothing is charged on this page.">ฝากช่องทางติดต่อไว้ ทีมจะตอบภายในสองวันทำการเพื่อยืนยันล็อตและนัดชำระเงิน หน้านี้ไม่มีการเรียกเก็บเงิน</p>
+  <form class="card reveal" id="orderForm" style="max-width:640px">
+    <div class="field"><label for="oName" data-en="Name">ชื่อ</label><input class="input" id="oName" required autocomplete="name"></div>
+    <div class="field"><label for="oContact" data-en="Phone or LINE ID">เบอร์โทรหรือ LINE ID</label><input class="input" id="oContact" required></div>
+    <div class="field"><label for="oPack" data-en="Bundle">ชุดที่สนใจ</label>
+      <select id="oPack">
+        <option value="single" data-en="Single unit · 3,490 THB">1 เครื่อง · 3,490 บาท</option>
+        <option value="family" data-en="Family pack · 6,290 THB">ชุดครอบครัว 2 เครื่อง · 6,290 บาท</option>
+        <option value="clinic" data-en="Care-centre pack · 29,900 THB">ชุดศูนย์ดูแล 10 เครื่อง · 29,900 บาท</option>
+      </select>
+    </div>
+    <div class="field"><label for="oNote" data-en="Anything we should know? (optional)">มีอะไรให้ทีมทราบเพิ่มไหม (ไม่บังคับ)</label><textarea class="input" id="oNote" rows="3" data-en-ph="e.g. two caregivers, medicine taken three times a day"></textarea></div>
+    <button class="btn go" type="submit" data-en="Send reservation">ส่งคำจอง</button>
+    <p class="note" id="orderMsg" style="margin-top:12px" data-en="Your details stay in this browser; nothing is uploaded from this demo page.">ข้อมูลของคุณถูกเก็บไว้ในเบราว์เซอร์นี้ หน้านี้ไม่มีการอัปโหลดข้อมูล</p>
+  </form>
+</section>
+
+<section id="faq">
+  <div class="kicker reveal" data-en="Questions">คำถามที่พบบ่อย</div>
+  <h2 class="reveal" data-en="The things families ask first">สิ่งที่ครอบครัวถามก่อนซื้อ</h2>
+  <div class="faq reveal">
+    <details open><summary data-en="Does it need a phone or Wi-Fi to remind?">ต้องมีมือถือหรือ Wi-Fi ถึงจะเตือนได้ไหม</summary><p data-en="No. The schedule lives in the box with its own clock. Wi-Fi only matters for syncing history to the caregiver app.">ไม่ต้อง ตารางยาอยู่ในกล่องพร้อมนาฬิกาของตัวเอง Wi-Fi ใช้แค่ซิงก์ประวัติขึ้นแอปผู้ดูแล</p></details>
+    <details><summary data-en="Can I put any medicine in it?">ใส่ยาได้ทุกชนิดไหม</summary><p data-en="Only medicines your pharmacist says are safe at room temperature and not light-sensitive. Insulins, liquids and some capsules need the fridge or their original packaging.">เฉพาะยาที่เภสัชกรยืนยันว่าเก็บในอุณหภูมิห้องได้และไม่ไวต่อแสง อินซูลิน ยาน้ำ และแคปซูลบางชนิดต้องแช่เย็นหรือเก็บในบรรจุภัณฑ์เดิม</p></details>
+    <details><summary data-en="What if the patient refuses to use it?">ถ้าผู้ป่วยไม่ยอมใช้ล่ะ</summary><p data-en="Then it is not the right tool yet. The box is meant to reduce arguments, not create one. Start with one compartment and one meal, and let the caregiver set it up together with the patient.">แปลว่ายังไม่ใช่เครื่องมือที่เหมาะกับเขาในตอนนี้ กล่องนี้มีไว้ลดการเถียง ไม่ใช่สร้างการเถียง เริ่มจากช่องเดียวและมื้อเดียว แล้วให้ผู้ดูแลตั้งร่วมกับผู้ป่วย</p></details>
+    <details><summary data-en="What happens when the battery dies?">แบตหมดแล้วเกิดอะไรขึ้น</summary><p data-en="Two AA backup cells keep the clock and reminders alive for weeks after the main cell is empty. If both are dead, the box keeps its schedule in flash and resumes correctly once charged.">ถ่าน AA สำรอง 2 ก้อนเลี้ยงนาฬิกาและการเตือนต่อได้หลายสัปดาห์หลังแบตหลักหมด หากหมดทั้งคู่ ตารางยายังอยู่ในหน่วยความจำและกลับมาทำงานถูกต้องเมื่อชาร์จ</p></details>
+    <details><summary data-en="Is my health data sold?">ข้อมูลสุขภาพถูกขายต่อไหม</summary><p data-en="No. Only dose events, battery and connection state leave the box. Audio never leaves the device, and the caregiver can delete the whole history at any time.">ไม่ ข้อมูลที่ออกจากกล่องมีเฉพาะเหตุการณ์กินยา แบตเตอรี่ และสถานะการเชื่อมต่อ เสียงไม่เคยออกจากเครื่อง และผู้ดูแลลบประวัติทั้งหมดได้ทุกเมื่อ</p></details>
+    <details><summary data-en="Is it a medical device?">เป็นอุปกรณ์การแพทย์ไหม</summary><p data-en="No. GeoWrisX is a reminder and logging aid. It does not diagnose, adjust doses or replace instructions from a doctor or pharmacist.">ไม่ใช่ GeoWrisX เป็นอุปกรณ์ช่วยเตือนและบันทึก ไม่วินิจฉัย ไม่ปรับขนาดยา และไม่แทนคำสั่งของแพทย์หรือเภสัชกร</p></details>
+  </div>
+</section>
+
+<section>
+  <div class="callout reveal">
+    <div>
+      <h3 data-en="Try it before you decide">ลองก่อนตัดสินใจ</h3>
+      <p data-en="The demo dashboard is the same interface the caregiver app will use. No account needed.">แดชบอร์ดเดโมคือหน้าจอเดียวกับที่แอปผู้ดูแลจะใช้ ไม่ต้องสมัครบัญชี</p>
+    </div>
+    <a class="btn" href="app.html" data-en="Open the demo →">เปิดเดโม →</a>
+  </div>
+</section>
+
 </main>
-<footer class="wrap">GeoWrisX · ตลาดชุมชน (ต้นแบบ) · <a href="business.html">โมเดลธุรกิจ</a> · <a href="learn.html">คลังความรู้</a></footer>
+
+<footer><div class="wrap">
+  <div class="cols">
+    <div><a class="brand" href="index.html" style="margin-bottom:10px"><span class="logo"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 3.2 27 9.6v12.8L16 28.8 5 22.4V9.6L16 3.2Z" stroke="#fff" stroke-width="2.1" stroke-linejoin="round"/><circle cx="16" cy="12.4" r="2.6" fill="#fff"/><path d="M16 15v7.4M10.8 18.6h10.4" stroke="#fff" stroke-width="2.1" stroke-linecap="round"/></svg></span><span data-gwx="site.name">GeoWrisX</span></a><div data-gwx="site.footer">กล่องยาอัจฉริยะ 6 ช่อง · ไฟบอกช่อง · แจ้งเตือนด้วยเสียง</div></div>
+    <div class="fgrid">
+      <div class="fl"><h4 data-en="Product">ผลิตภัณฑ์</h4><a href="index.html" data-en="Overview">ภาพรวม</a><a href="app.html" data-en="Demo">เดโม</a><a href="learn.html" data-en="Architecture">สถาปัตยกรรม</a></div>
+      <div class="fl"><h4 data-en="Project">โครงงาน</h4><a href="trials.html" data-en="Tests">การทดสอบ</a><a href="business.html" data-en="Business">ธุรกิจ</a><a href="judges.html" data-en="Judge brief">กรรมการ</a></div>
+    </div>
+  </div>
+  <p style="margin-top:22px;font-size:13px">© 2026 GeoWrisX · <a href="NOTICE.md" style="text-decoration:underline">NOTICE</a></p>
+</div></footer>
+
+<script src="i18n_site.js"></script>
+<script src="site_nav.js"></script>
+<script src="site_content.js"></script>
 <script>
-(function () {
-  const T = (th, en) => (window.tr ? window.tr(th, en) : th);
-  let SHOPS = [], ITEMS = [];
-  const KEY = 'gwx_cart', get = () => { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { return {}; } };
-  const put = (c) => { try { localStorage.setItem(KEY, JSON.stringify(c)); } catch (e) {} window.dispatchEvent(new Event('hkcart')); };
-  function cards() {
-    ['buy', 'shop'].forEach((side) => {
-      const box = document.getElementById(side + 'List'); box.innerHTML = '';
-      if (!ITEMS.some((i) => i.side === side)) box.innerHTML = '<div class="it"><span class="nt">' + T('ยังไม่มีร้านค้า เปิดร้านเป็นร้านแรกได้เลย', 'No shops yet — be the first to open one') + '</span></div>';
-      ITEMS.filter((i) => i.side === side).forEach((i) => {
-        const d = document.createElement('div'); d.className = 'it';
-        d.innerHTML = `${i.img ? `<figure class="pf"><img class="pimg" src="${i.img}" alt="${T(i.th, i.en)}" loading="lazy">${i.credit ? `<figcaption><a href="${i.credit_url}" target="_blank" rel="noopener">${T('ภาพประกอบ: ', 'Photo: ')}${i.credit}</a></figcaption>` : ''}</figure>` : `<div class="em">${i.em}</div>`}${i.shop.official ? '' : `<span class="badge">🏪 ${T(i.shop.th, i.shop.en)}</span>`}<h3>${T(i.th, i.en)}</h3><span class="pr">${side === 'buy' ? T('ราคารับซื้อ: ประกาศหลังผลิตนำร่อง', 'Buying price: announced after the pilot') : T('ราคา: สอบถามร้าน', 'Price: ask the shop')}</span>
-          <span class="nt">${T(i.nt[0], i.nt[1])}</span><a class="nt" href="${i.learn}">📖 ${T('วิธีทำ/วิธีใช้', 'How to make / use')}</a>
-          <div class="row"><input type="number" min="1" value="${side === 'buy' ? 10 : 1}" aria-label="qty"><span class="nt">${T(i.unit[0], i.unit[1])}</span>
-          <button class="btn2${side === 'buy' ? ' alt' : ''}">${side === 'buy' ? T('เสนอขาย', 'Offer to sell') : T('ใส่รถเข็น', 'Add to cart')}</button></div>`;
-        d.querySelector('button').onclick = () => { const q = Math.max(1, +d.querySelector('input').value || 1), c = get(); c[i.id] = (c[i.id] || 0) + q; put(c); list(); };
-        box.appendChild(d);
-      });
+(function(){
+  var b=document.getElementById('themeBtn');
+  function set(t){document.documentElement.dataset.theme=t;try{localStorage.setItem('theme',t)}catch(e){}}
+  var s=null;try{s=localStorage.getItem('theme')}catch(e){}
+  set(s||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
+  b.addEventListener('click',function(){set(document.documentElement.dataset.theme==='dark'?'light':'dark')});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(function(el,i){el.style.transitionDelay=(i%6)*55+'ms';io.observe(el)});
+
+  // channels from shops.json (static fallback already in the HTML)
+  fetch('shops.json').then(function(r){return r.json()}).then(function(data){
+    var host=document.getElementById('chanHost');
+    if(!host||!data.channels||!data.channels.length) return;
+    var en=window.GWX_I18N&&window.GWX_I18N.lang==='en';
+    host.innerHTML='';
+    data.channels.forEach(function(c){
+      var a=document.createElement('article');
+      a.className='ch reveal in';
+      var tag=c.official?'<span class="tag off">'+(en?'Official':'ทางการ')+'</span>':'<span class="tag">'+(en?'Partner':'พาร์ตเนอร์')+'</span>';
+      var incl=(en?c.incl_en:c.incl_th)||[];
+      a.innerHTML=tag+'<h3>'+(en?c.en:c.th)+'</h3>'+
+        '<div class="area">'+(en?c.area_en:c.area_th)+'</div>'+
+        '<p>'+(en?c.desc_en:c.desc_th)+'</p>'+
+        '<div class="price">'+Number(c.price).toLocaleString()+'<small>'+(c.priceNote_en&&en?c.priceNote_en:(c.priceNote_th||(en?'THB':'บาท')))+'</small></div>'+
+        '<ul class="incl">'+incl.map(function(t){return '<li>'+t+'</li>'}).join('')+'</ul>'+
+        '<div class="note" style="margin-bottom:12px">'+(en?c.lead_en:c.lead_th)+'</div>'+
+        '<a class="btn '+(c.official?'go':'ghost')+' sm" href="#order">'+(en?c.cta_en:c.cta_th)+'</a>';
+      host.appendChild(a);
     });
-  }
-  function list() {
-    const c = get(), ids = Object.keys(c).filter((k) => c[k] > 0 && ITEMS.find((x) => x.id === k)), b = document.getElementById('cartBody');
-    if (!ids.length) { b.innerHTML = '<p class="nt">' + T('ยังไม่มีรายการ', 'Nothing yet') + '</p>'; return; }
-    b.innerHTML = '<table><tr><th>' + T('รายการ', 'Item') + '</th><th>' + T('ประเภท', 'Type') + '</th><th>' + T('จำนวน', 'Qty') + '</th><th></th></tr>' + ids.map((k) => {
-      const i = ITEMS.find((x) => x.id === k); return `<tr><td>${i.em} ${T(i.th, i.en)}<br>${i.shop.official ? '' : `<span class="nt">🏪 ${T(i.shop.th, i.shop.en)}</span>`}</td><td><span class="badge">${i.side === 'buy' ? T('เสนอขายให้ร้าน', 'Selling to the shop') : T('สั่งจอง', 'Pre-order')}</span></td><td>${c[k]} ${T(i.unit[0], i.unit[1])}</td><td><button class="sz" data-k="${k}" style="border:0;background:none;cursor:pointer">✕</button></td></tr>`;
-    }).join('') + '</table>';
-    b.querySelectorAll('button[data-k]').forEach((x) => x.onclick = () => { const c2 = get(); delete c2[x.dataset.k]; put(c2); list(); });
-  }
-  document.getElementById('mk').onclick = () => {
-    const c = get(), ids = Object.keys(c).filter((k) => c[k] > 0 && ITEMS.find((x) => x.id === k)); if (!ids.length) return;
-    const sell = ids.filter((k) => ITEMS.find((i) => i.id === k).side === 'buy'), buy = ids.filter((k) => ITEMS.find((i) => i.id === k).side === 'shop');
-    const ln = (k) => { const i = ITEMS.find((x) => x.id === k); return '- ' + T(i.th, i.en) + ' ' + c[k] + ' ' + T(i.unit[0], i.unit[1]) + ' (' + T(i.shop.th, i.shop.en) + ')'; };
-    let m = T('สวัสดีครับ/ค่ะ ทีม GeoWrisX', 'Hello GeoWrisX team') + '\n' + T('จาก: ', 'From: ') + (document.getElementById('cname').value || '-') + ' (' + (document.getElementById('carea').value || '-') + ')\n';
-    if (sell.length) m += '\n' + T('ต้องการเสนอขายวัตถุดิบ:', 'I would like to sell:') + '\n' + sell.map(ln).join('\n') + '\n';
-    if (buy.length) m += '\n' + T('ต้องการสั่งจอง:', 'I would like to pre-order:') + '\n' + buy.map(ln).join('\n') + '\n';
-    m += '\n' + T('รบกวนแจ้งราคาและวิธีส่ง/รับของครับ/ค่ะ', 'Please let me know the price and delivery/pick-up.');
-    document.getElementById('msg').value = m;
-  };
-  document.getElementById('cp').onclick = () => { const t = document.getElementById('msg'); t.select(); try { navigator.clipboard.writeText(t.value); } catch (e) { document.execCommand('copy'); } };
-  document.getElementById('clr').onclick = () => { put({}); list(); document.getElementById('msg').value = ''; };
-  function shops() {
-    const box = document.getElementById('shopsList'); box.innerHTML = '';
-    SHOPS.forEach((sh) => { const d = document.createElement('div'); d.className = 'it';
-      d.innerHTML = `${sh.img ? `<img class="simg" src="${sh.img}" alt="" loading="lazy">` : ''}<h3>🏪 ${T(sh.th, sh.en)} ${sh.official ? '<span class="badge">' + T('ทีมผู้จัดทำ', 'Project team') + '</span>' : ''}</h3><span class="nt">📍 ${T(sh.area_th, sh.area_en)}</span><span class="nt">${T(sh.desc_th, sh.desc_en)}</span><span class="nt">${sh.items.length} ${T('รายการ', 'items')}</span>`;
-      box.appendChild(d); });
-  }
-  function all() { cards(); list(); }
-  const __gwxShops = (() => { try { return JSON.parse(localStorage.getItem('gwx_shops') || 'null'); } catch (e) { return null; } })();
-  (__gwxShops ? Promise.resolve(__gwxShops) : fetch('shops.json', { cache: 'no-store' }).then((r) => r.json())).then((j) => {
-    SHOPS = j.shops || []; ITEMS = SHOPS.flatMap((sh) => sh.items.map((i) => ({ ...i, id: sh.id + ':' + i.id, shop: sh })));
-    all();
-  }).catch(() => { document.getElementById('shopList').textContent = T('โหลดรายการไม่ได้', 'Could not load the list'); });
-  window.addEventListener('hklang', all);
-  // shop application → message for the team (nothing is stored online)
-  document.getElementById('apMk').onclick = () => {
-    const v = (id) => document.getElementById(id).value.trim();
-    if (!v('apName') || !v('apItems') || !document.getElementById('apOk').checked) { document.getElementById('apMsg').value = T('กรอกชื่อร้าน สินค้า และติ๊กยืนยันก่อน', 'Fill in the shop name and products, and tick the confirmation'); return; }
-    document.getElementById('apMsg').value = T('ขอเปิดร้านในตลาดชุมชน', 'Request to open a shop in the community market') + '\n'
-      + T('ชื่อร้าน/กลุ่ม: ', 'Shop / group: ') + v('apName') + '\n' + T('ประเภท: ', 'Type: ') + document.getElementById('apType').value + '\n'
-      + T('อำเภอ จังหวัด: ', 'District, province: ') + (v('apArea') || '-') + '\n' + T('สินค้า/วัตถุดิบ: ', 'Products / materials: ') + v('apItems') + '\n'
-      + T('มาตรฐาน/การรับรอง: ', 'Standards / certification: ') + (v('apStd') || '-') + '\n' + T('ช่องทางให้ทีมติดต่อกลับ: ', 'How the team can reach you: ') + (v('apContact') || '-') + '\n'
-      + T('ยืนยันว่าข้อมูลเป็นความจริง และยินยอมให้ทีมแสดงชื่อร้าน พื้นที่ และสินค้าบนเว็บ', 'I confirm the information is true and agree that the team may show the shop name, area and products on the website');
-  };
-  document.getElementById('apCp').onclick = () => { const t = document.getElementById('apMsg'); t.select(); try { navigator.clipboard.writeText(t.value); } catch (e) { document.execCommand('copy'); } };
-  const root = document.documentElement, TK = 'theme';
-  try { const t = localStorage.getItem(TK); if (t) root.dataset.theme = t; } catch (e) {}
-  document.getElementById('themeBtn').addEventListener('click', () => {
-    const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-    root.dataset.theme = dark ? 'light' : 'dark'; try { localStorage.setItem(TK, root.dataset.theme); } catch (e) {}
+  }).catch(function(){});
+
+  // reservation form stays local
+  var form=document.getElementById('orderForm');
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var rec={name:document.getElementById('oName').value,contact:document.getElementById('oContact').value,pack:document.getElementById('oPack').value,note:document.getElementById('oNote').value,at:new Date().toISOString()};
+    try{var all=JSON.parse(localStorage.getItem('gwx_orders')||'[]');all.push(rec);localStorage.setItem('gwx_orders',JSON.stringify(all));}catch(err){}
+    form.reset();
+    document.getElementById('orderMsg').textContent=window.GWX_I18N&&window.GWX_I18N.lang==='en'
+      ? 'Saved in this browser. The team would receive the reservation by email in the live build.'
+      : 'บันทึกไว้ในเบราว์เซอร์นี้แล้ว ในเวอร์ชันจริงทีมจะได้รับคำจองทางอีเมล';
   });
 })();
 </script>
-<script src="site_content.js"></script>
+<script src="pwa.js"></script>
 </body>
 </html>

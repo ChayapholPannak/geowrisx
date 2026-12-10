@@ -3,427 +3,267 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#125e71"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<title>ทำเองได้: ไบโอชาร์ ไคโตซาน</title>
-<meta name="description" content="คู่มือเกษตรกร: ทำถ่านชีวภาพ (ไบโอชาร์) จากซังข้าวโพด ทำไคโตซานจากเปลือกกุ้ง และเม็ดไฮโดรเจลอุ้มน้ำ อ้างอิงกรมพัฒนาที่ดิน สมอ. และมหาวิทยาลัยของรัฐ">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-:root {
-  --bg: #f4f7f6; --panel: #fff; --panel2: #eef4f2; --line: #dce6e3; --text: #122e36; --muted: #4f6a71;
-  --accent: #125e71; --accent2: #1b7d8f; --sky: #5b8cff; --grape: #0f6d7f; --sun: #ffc23d; --bad: #ef4444; --char: #3a3a46;
-  --shadow: 0 2px 4px rgba(12, 68, 83, .04), 0 14px 34px rgba(12, 68, 83, .08); --r: 22px;
-}
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --bg: #0d1b1f; --panel: #12262b; --panel2: #17333a; --line: #24444c; --text: #eef4f4; --muted: #a3a2cc; --char: #c9c9da; --shadow: 0 1px 2px rgba(0,0,0,.3); } }
-:root[data-theme="dark"] { --bg: #0d1b1f; --panel: #12262b; --panel2: #17333a; --line: #24444c; --text: #eef4f4; --muted: #a3a2cc; --char: #c9c9da; --shadow: 0 1px 2px rgba(0,0,0,.3); }
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body { margin: 0; overflow-wrap: break-word; background: var(--bg); color: var(--text); font: 17px/1.7 "Anuphan", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
-a { color: var(--sky); }
-.wrap { max-width: 980px; margin: 0 auto; padding: 0 16px; min-width: 0; }
-html { overflow-x: hidden; }
-td:first-child { min-width: 92px; }
-nav { position: sticky; top: 0; z-index: 20; backdrop-filter: blur(14px); background: color-mix(in srgb, var(--bg) 85%, transparent); border-bottom: 1px solid var(--line); }
-nav .wrap { display: flex; align-items: center; gap: 10px; height: 60px; }
-.brand { display: flex; align-items: center; gap: 9px; font-weight: 700; color: var(--text); text-decoration: none; white-space: nowrap; }
-.logo { width: 34px; height: 34px; border-radius: 12px; display: grid; place-items: center; background: linear-gradient(135deg, #125e71, #7fc4bd); }
-.links { display: flex; gap: 2px; margin-left: auto; overflow-x: auto; scrollbar-width: none; min-width: 0; }
-.links a { white-space: nowrap; padding: 6px 11px; border-radius: 999px; color: var(--muted); font-size: 15px; text-decoration: none; }
-.links a:hover { background: var(--panel2); color: var(--text); }
-.tbtn { border: 0; cursor: pointer; font: inherit; font-weight: 700; font-size: 14px; padding: 7px 11px; border-radius: 999px; background: var(--panel2); color: var(--text); }
-header { padding: 34px 0 10px; }
-h1 { font-size: clamp(28px, 6vw, 44px); line-height: 1.2; margin: 0 0 10px; letter-spacing: -.01em; }
-h1 em { font-style: normal; background: linear-gradient(135deg, #125e71, #7fc4bd); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.lead { color: var(--muted); font-size: 18px; margin: 0 0 18px; max-width: 720px; }
-.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; }
-.chip { font-size: 13px; padding: 4px 11px; border-radius: 999px; background: var(--panel); box-shadow: var(--shadow); color: var(--muted); }
-section { padding: 26px 0 8px; }
-h2 { font-size: clamp(22px, 4.5vw, 30px); line-height: 1.3; margin: 0 0 6px; display: flex; gap: 10px; align-items: center; }
-h2 .ic { width: 42px; height: 42px; flex: none; border-radius: 14px; display: grid; place-items: center; font-size: 22px; background: var(--panel2); }
-h3 { font-size: 19px; margin: 18px 0 6px; }
-.sub { color: var(--muted); margin: 0 0 14px; }
-.card { background: var(--panel); border-radius: var(--r); box-shadow: var(--shadow); padding: 18px 20px; margin: 12px 0; }
-.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
-ol.steps { list-style: none; counter-reset: s; padding: 0; margin: 6px 0; }
-ol.steps > li { counter-increment: s; position: relative; padding: 4px 0 12px 48px; }
-ol.steps > li::before { content: counter(s); position: absolute; left: 0; top: 2px; width: 34px; height: 34px; border-radius: 11px; display: grid; place-items: center;
-  font-weight: 700; color: #fff; background: linear-gradient(135deg, var(--accent), var(--accent2)); }
-ol.steps.char > li::before { background: linear-gradient(135deg, #4b4b5c, #22222c); }
-ol.steps.shell > li::before { background: linear-gradient(135deg, #ff8a5c, #ff5e7a); }
-b.k { color: var(--accent); }
-.warn { border-left: 5px solid var(--bad); background: color-mix(in srgb, var(--bad) 8%, var(--panel)); }
-.tip { border-left: 5px solid var(--sun); background: color-mix(in srgb, var(--sun) 10%, var(--panel)); }
-.ok { border-left: 5px solid var(--accent); background: color-mix(in srgb, var(--accent) 8%, var(--panel)); }
-.src { font-size: 13px; color: var(--muted); margin-top: 8px; }
-table { width: 100%; border-collapse: collapse; font-size: 15px; }
-th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
-th { color: var(--muted); font-weight: 600; font-size: 14px; }
-.tw { overflow-x: auto; }
-.calc label { display: block; font-size: 14px; color: var(--muted); margin: 8px 0 3px; }
-.calc input { width: 100%; font: inherit; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel2); color: var(--text); }
-.out { margin-top: 12px; padding: 12px 14px; border-radius: 14px; background: var(--panel2); font-weight: 600; min-height: 50px; }
-.pass { color: var(--accent); } .fail { color: var(--bad); }
-.flow { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 6px 0 4px; font-size: 14px; }
-.flow span { background: var(--panel2); padding: 5px 10px; border-radius: 10px; }
-.flow i { font-style: normal; color: var(--muted); }
-.hero-ill { margin: 8px 0 0; background: var(--panel); border-radius: var(--r); box-shadow: var(--shadow); padding: 10px 8px 4px; }
-.hero-ill svg { width: 100%; height: auto; display: block; }
-.split { display: grid; grid-template-columns: 220px 1fr; gap: 14px; align-items: start; }
-.kiln { margin: 0; } .kiln svg { width: 100%; height: auto; }
-@media (max-width: 640px) { .split { grid-template-columns: 1fr; } .kiln { max-width: 220px; margin: 0 auto; } }
-.photo2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin: 10px 0; }
-.ph { margin: 0; background: var(--panel); border-radius: var(--r); box-shadow: var(--shadow); overflow: hidden; }
-.ph img { width: 100%; height: 220px; object-fit: cover; display: block; background: #fff; }
-.ph figcaption { font-size: 14px; color: var(--muted); padding: 8px 12px 10px; }
-img.chart { width: 100%; height: auto; display: block; border-radius: 12px; background: #fff; margin: 8px 0; }
-.grid4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin-top: 8px; }
-.mini { background: var(--panel2); border-radius: 14px; padding: 10px 12px; font-size: 15px; }
-.mini b { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 9px; margin-right: 6px; color: #fff; background: linear-gradient(135deg, #125e71, #7fc4bd); }
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin: 12px 0 4px; }
-.stat { background: var(--panel); border-radius: 18px; box-shadow: var(--shadow); padding: 12px 16px; }
-.stat b { display: block; font-size: 30px; line-height: 1.1; background: linear-gradient(135deg, #125e71, #7fc4bd); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.stat span { font-size: 14px; color: var(--muted); }
-.ill-lab { display: none; }
-@media (max-width: 640px) { .hero-ill .svlab { display: none; } .ill-lab { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; text-align: center; font-size: 11.5px; font-weight: 600; line-height: 1.25; padding: 0 2px 6px; } }
-footer { color: var(--muted); font-size: 14px; padding: 30px 0 40px; border-top: 1px solid var(--line); margin-top: 30px; }
-@media print { nav, .calc, .tbtn, #community .grid4 { display: none !important; } body { background: #fff; font-size: 13px; }
-  .card, .hero-ill, .stat, .ph { box-shadow: none; border: 1px solid #ddd; break-inside: avoid; } section { break-inside: auto; } h2 { break-after: avoid; } }
-</style>
-<script src="farm_i18n.js"></script>
-<script src="site_nav.js" defer></script>
+<title data-en="GeoWrisX — how the box works">GeoWrisX — เบื้องหลังการทำงานของกล่อง</title>
+<meta name="description" content="สถาปัตยกรรมของกล่องยาอัจฉริยะ GeoWrisX: เซนเซอร์ฝา 6 ตัว, ESP32-S3, RTC, ไฟ LED, เสียงพูด, การทำงานแบบออฟไลน์ และผู้ช่วยเสียง AI">
+<meta name="theme-color" content="#125e71">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="icons/mark.svg">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
+<style>
+  .flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:14px;align-items:center;background:var(--panel);border-radius:var(--r);padding:26px;box-shadow:var(--shadow)}
+  .flow .col{display:grid;gap:10px}
+  .flow .node{background:var(--panel2);border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.4}
+  .flow .node b{display:block;font-size:14.5px;margin-bottom:2px}
+  .flow .node small{color:var(--muted);font-size:12.5px}
+  .flow .core{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border-radius:18px;padding:22px 18px;text-align:center;box-shadow:0 14px 30px color-mix(in srgb,var(--accent) 35%,transparent)}
+  .flow .core b{font-size:17px}.flow .core small{display:block;opacity:.82;font-size:12.5px;margin-top:4px}
+  .flow .arw{font-size:24px;color:var(--muted)}
+  .diagram{margin-top:18px;background:var(--panel);border-radius:var(--r);padding:20px;box-shadow:var(--shadow);overflow-x:auto}
+  .diagram svg{min-width:640px;width:100%;height:auto;display:block}
+  .diagram text{font-family:"Anuphan",system-ui,sans-serif;font-size:13px;fill:var(--text)}
+  .diagram .lbl{font-size:12px;fill:var(--muted)}
+  .bom td:first-child{font-family:"IBM Plex Mono",monospace;font-size:13px}
+  .quote{background:var(--panel2);border-left:4px solid var(--accent);border-radius:0 14px 14px 0;padding:14px 18px;color:var(--muted);font-size:15px}
+  @media (max-width:920px){.flow{grid-template-columns:1fr;text-align:left}.flow .arw{transform:rotate(90deg);justify-self:center}}
+</style>
 </head>
 <body>
+
 <nav><div class="wrap">
-  <a class="brand" href="index.html"><span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false" style="width:100%;height:100%;display:block"><path d="M16 3.6 26.9 9.9v12.2L16 28.4 5.1 22.1V9.9z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><circle cx="16" cy="16" r="2.9" fill="currentColor"/><path d="M16 13.1V6.6M18.5 17.4 24.2 20.7M13.5 17.4 7.8 20.7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span><span data-gwx="site.name">GeoWrisX</span></a>
+  <a class="brand" href="index.html" aria-label="GeoWrisX"><span class="logo"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 3.2 27 9.6v12.8L16 28.8 5 22.4V9.6L16 3.2Z" stroke="#fff" stroke-width="2.1" stroke-linejoin="round"/><circle cx="16" cy="12.4" r="2.6" fill="#fff"/><path d="M16 15v7.4M10.8 18.6h10.4" stroke="#fff" stroke-width="2.1" stroke-linecap="round"/></svg></span><span data-gwx="site.name">GeoWrisX</span></a>
   <div class="links"></div>
-  <button class="tbtn" id="lang" title="ภาษา / Language" aria-label="ภาษา / Language">EN</button>
-  <button class="tbtn" id="themeBtn" title="สว่าง / มืด" aria-label="สว่าง / มืด">◐</button>
+  <div class="navtools">
+    <button class="tbtn" data-lang-toggle data-lang-label type="button">EN</button>
+    <button class="tbtn" id="themeBtn" type="button" aria-label="สลับโหมดสว่าง/มืด">◐</button>
+    <button class="burger" data-burger type="button" aria-label="เมนู">☰</button>
+  </div>
 </div></nav>
 
-<header class="wrap">
-  <div class="chips"><span class="chip">📚 คลังความรู้สำหรับเกษตรกรและชุมชน</span><span class="chip">อ้างอิงหน่วยงานรัฐ</span></div>
-  <h1>เปลี่ยนซังข้าวโพดและเปลือกกุ้ง<br>ให้เป็น <em>ตัวช่วยอุ้มน้ำในดิน</em></h1>
-  <p class="lead">วิธีทำถ่านชีวภาพ (ไบโอชาร์) และไคโตซาน พร้อมวิธีตรวจคุณภาพตามมาตรฐานผลิตภัณฑ์ชุมชน และวิธีใช้ในแปลงปลูก
-    เนื้อหาสรุปจากกรมพัฒนาที่ดิน (ศูนย์ศึกษาการพัฒนาเขาหินซ้อนอันเนื่องมาจากพระราชดำริ) สำนักงานมาตรฐานผลิตภัณฑ์อุตสาหกรรม (สมอ.)
-    และมหาวิทยาลัยของรัฐ ดูรายชื่อแหล่งข้อมูลได้ท้ายหน้า</p>
-<figure class="hero-ill" aria-label="จากซังข้าวโพดและเปลือกกุ้ง สู่เม็ดอุ้มน้ำในดิน">
-<svg viewBox="0 0 980 300" role="img">
-  <defs>
-    <linearGradient id="gSoil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8d6e4f"/><stop offset="1" stop-color="#5d4632"/></linearGradient>
-    <linearGradient id="gDrum" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6b7280"/><stop offset=".5" stop-color="#9ca3af"/><stop offset="1" stop-color="#4b5563"/></linearGradient>
-    <linearGradient id="gFlame" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#f97316"/><stop offset="1" stop-color="#fde047"/></linearGradient>
-    <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--accent)"/></marker>
-    <radialGradient id="gBead" cx=".35" cy=".35" r=".7"><stop offset="0" stop-color="#6b7280"/><stop offset="1" stop-color="#111827"/></radialGradient>
-  </defs>
-  <!-- 1 corn cob -->
-  <g transform="translate(70 120)">
-    <ellipse cx="0" cy="0" rx="26" ry="62" fill="#f5c542" stroke="#b7791f" stroke-width="3"/>
-    <g fill="#e0a82e"><circle cx="-12" cy="-48" r="5"/><circle cx="0" cy="-48" r="5"/><circle cx="12" cy="-48" r="5"/><circle cx="-12" cy="-34" r="5"/><circle cx="0" cy="-34" r="5"/><circle cx="12" cy="-34" r="5"/><circle cx="-12" cy="-20" r="5"/><circle cx="0" cy="-20" r="5"/><circle cx="12" cy="-20" r="5"/><circle cx="-12" cy="-6" r="5"/><circle cx="0" cy="-6" r="5"/><circle cx="12" cy="-6" r="5"/><circle cx="-12" cy="8" r="5"/><circle cx="0" cy="8" r="5"/><circle cx="12" cy="8" r="5"/><circle cx="-12" cy="22" r="5"/><circle cx="0" cy="22" r="5"/><circle cx="12" cy="22" r="5"/><circle cx="-12" cy="36" r="5"/><circle cx="0" cy="36" r="5"/><circle cx="12" cy="36" r="5"/><circle cx="-12" cy="50" r="5"/><circle cx="0" cy="50" r="5"/><circle cx="12" cy="50" r="5"/></g>
-    <path d="M-26 40 Q-50 70 -20 66 M26 40 Q50 72 18 66" fill="#84cc16" stroke="#4d7c0f" stroke-width="3"/>
-  </g>
-  <!-- shrimp -->
-  <g transform="translate(70 240)">
-    <path d="M-34 0 Q-30 -26 0 -24 Q30 -22 34 4 Q20 -6 6 -4 Q-14 -2 -18 14 Z" fill="#fb923c" stroke="#c2410c" stroke-width="3"/>
-    <path d="M-34 0 L-48 -10 M-34 2 L-50 4" stroke="#c2410c" stroke-width="3"/>
-  </g>
-  <path d="M110 150 L178 150" stroke="var(--accent)" stroke-width="5" marker-end="url(#ar)"/>
-  <!-- 2 kiln 200 L -->
-  <g transform="translate(250 60)">
-    <path d="M10 70 Q20 40 0 20 Q30 34 24 0 Q44 30 40 60" fill="none" stroke="var(--muted)" stroke-width="5" stroke-linecap="round" opacity=".55"/>
-    <rect x="-40" y="80" width="80" height="120" rx="10" fill="url(#gDrum)" stroke="#374151" stroke-width="3"/>
-    <rect x="-40" y="110" width="80" height="6" fill="#374151"/><rect x="-40" y="165" width="80" height="6" fill="#374151"/>
-    <path d="M-16 210 Q-22 190 -8 176 Q-6 192 4 186 Q2 170 16 162 Q12 190 22 200 Q14 214 -16 210Z" fill="url(#gFlame)"/>
-  </g>
-  <path d="M310 150 L378 150" stroke="var(--accent)" stroke-width="5" marker-end="url(#ar)"/>
-  <!-- 3 biochar + chitosan -->
-  <g transform="translate(450 150)">
-    <path d="M-56 40 Q-40 0 -10 -6 Q10 -24 30 -4 Q52 4 58 40 Z" fill="#1f2937"/>
-    <g fill="#4b5563"><rect x="-30" y="10" width="14" height="9" rx="2"/><rect x="2" y="2" width="12" height="8" rx="2"/><rect x="22" y="18" width="14" height="9" rx="2"/></g>
-    <rect x="-24" y="-90" width="48" height="60" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="3"/>
-    <rect x="-24" y="-62" width="48" height="32" rx="6" fill="#fef3c7"/>
-    <rect x="-28" y="-98" width="56" height="12" rx="4" fill="#0284c7"/>
-  </g>
-  <path d="M520 150 L588 150" stroke="var(--accent)" stroke-width="5" marker-end="url(#ar)"/>
-  <!-- 4 beads -->
-  <g transform="translate(670 150)"><circle cx="-40" cy="10" r="14" fill="url(#gBead)"/><circle cx="-14" cy="-4" r="15" fill="url(#gBead)"/><circle cx="14" cy="8" r="14" fill="url(#gBead)"/><circle cx="40" cy="-6" r="13" fill="url(#gBead)"/><circle cx="-28" cy="-28" r="12" fill="url(#gBead)"/><circle cx="4" cy="-30" r="13" fill="url(#gBead)"/><circle cx="30" cy="-30" r="11" fill="url(#gBead)"/><circle cx="-2" cy="26" r="13" fill="url(#gBead)"/><circle cx="26" cy="30" r="12" fill="url(#gBead)"/><circle cx="-30" cy="34" r="11" fill="url(#gBead)"/>
-    <g fill="#38bdf8"><path d="M-50 -50 q6 10 0 14 q-6 -4 0 -14z"/><path d="M48 -48 q6 10 0 14 q-6 -4 0 -14z"/><path d="M56 24 q6 10 0 14 q-6 -4 0 -14z"/></g>
-  </g>
-  <path d="M730 150 L798 150" stroke="var(--accent)" stroke-width="5" marker-end="url(#ar)"/>
-  <!-- 5 moist soil + plant -->
-  <g transform="translate(890 60)">
-    <rect x="-70" y="120" width="140" height="90" rx="10" fill="url(#gSoil)"/>
-    <g fill="#111827"><circle cx="-44" cy="150" r="5"/><circle cx="-10" cy="170" r="5"/><circle cx="24" cy="148" r="5"/><circle cx="50" cy="184" r="5"/><circle cx="-36" cy="192" r="5"/><circle cx="8" cy="196" r="5"/></g>
-    <g fill="#7dd3fc" opacity=".9"><circle cx="-56" cy="140" r="3"/><circle cx="-24" cy="160" r="3"/><circle cx="36" cy="166" r="3"/><circle cx="-2" cy="140" r="3"/><circle cx="58" cy="150" r="3"/><circle cx="-52" cy="180" r="3"/><circle cx="20" cy="186" r="3"/></g>
-    <path d="M0 120 L0 40" stroke="#15803d" stroke-width="6"/>
-    <path d="M0 80 Q-40 70 -46 40 Q-10 44 0 76Z M0 64 Q36 52 44 22 Q8 24 0 60Z M0 42 Q-18 20 -8 0 Q8 18 0 40Z" fill="#22c55e" stroke="#15803d" stroke-width="2"/>
-  </g>
-  <g class="svlab" font-family="Anuphan, sans-serif" font-size="22" font-weight="600" fill="var(--text)" text-anchor="middle">
-    <text x="84" y="292">ซัง + เปลือกกุ้ง</text><text x="262" y="292">เผาอับอากาศ</text>
-    <text x="455" y="292">ไบโอชาร์+ไคโตซาน</text><text x="670" y="292">เม็ดอุ้มน้ำ</text><text x="890" y="292">ดินชื้นนานขึ้น</text>
-  </g>
-</svg><div class="ill-lab"><span>ซัง + เปลือกกุ้ง</span><span>เผาอับอากาศ</span><span>ไบโอชาร์+ไคโตซาน</span><span>เม็ดอุ้มน้ำ</span><span>ดินชื้นนานขึ้น</span></div></figure>
-  <div class="stats">
-    <div class="stat"><b>605%</b><span>เม็ดดูดน้ำได้ ~6 เท่าของน้ำหนักแห้ง (สูตรไบโอชาร์ 2%)</span></div>
-    <div class="stat"><b>13×</b><span>ดินผสมเม็ดยังชื้นกว่าดินเปล่า ในวันที่ 14 ที่ไม่รดน้ำ</span></div>
-    <div class="stat"><b>≥350°C</b><span>อุณหภูมิเผาไบโอชาร์ตามมาตรฐาน มผช.1752/2569</span></div>
-    <div class="stat"><b>45%</b><span>ได้ถ่านไบโอชาร์จากเตาถัง 200 ลิตร (ข้อมูลที่กรมพัฒนาที่ดินอ้าง)</span></div>
-  </div>
-</header>
+<header class="hero"><div class="wrap">
+  <span class="tagline"><i></i><span data-en="Technology">เทคโนโลยี</span></span>
+  <h1><span data-en="A simple box outside,">กล่องเรียบง่ายด้านนอก</span><br><em data-en="a careful system inside">แต่ข้างในคือระบบที่คิดมาแล้ว</em></h1>
+  <p class="lead" data-en="Six lid sensors, a real-time clock and an offline schedule make the reminder reliable. Wi-Fi is only a convenience, never a requirement.">เซนเซอร์ฝา 6 ตัว นาฬิกาเรียลไทม์ และตารางยาที่เก็บในเครื่อง ทำให้การเตือนเชื่อถือได้ — Wi-Fi เป็นเพียงความสะดวก ไม่ใช่เงื่อนไข</p>
+</div></header>
 
 <main class="wrap">
 
-<section id="why">
-  <div class="grid2">
-    <div class="card"><h3>💧 ทำไมต้องช่วยดินอุ้มน้ำ</h3>
-      พื้นที่เกษตรของไทยส่วนใหญ่อยู่นอกเขตชลประทาน ปี 2565 มีพื้นที่ชลประทานที่พัฒนาแล้ว 35.23 ล้านไร่ จากพื้นที่เกษตร 149.25 ล้านไร่
-      (ราว 24% คำนวณจากรายงานกรมชลประทาน) ช่วงฝนทิ้งช่วง ดินที่เก็บน้ำได้นานกว่าช่วยให้พืชรอดได้มากกว่า</div>
-    <div class="card"><h3>♻️ ทำไมต้องเป็นของเหลือทิ้ง</h3>
-      ซังและตอซังข้าวโพดมักถูกเผาในที่โล่ง ซึ่งเป็นต้นเหตุสำคัญของหมอกควันและ PM2.5 ส่วนเปลือกกุ้งเป็นของเหลือจากอุตสาหกรรมอาหารทะเล
-      นำมาทำเป็นไบโอชาร์และไคโตซานแทน ได้ทั้งลดขยะ ลดควัน และได้วัสดุปรับปรุงดินที่ย่อยสลายได้</div>
+<section id="arch">
+  <div class="kicker reveal" data-en="Architecture">สถาปัตยกรรม</div>
+  <h2 class="reveal" data-en="From a lid opening to a caregiver's screen">จากฝาที่เปิด ถึงหน้าจอผู้ดูแล</h2>
+  <p class="sub reveal" data-en="The box is the source of truth. The phone app mirrors it; it never has to be online for a reminder to fire.">ตัวกล่องคือแหล่งความจริง แอปมือถือเป็นเพียงกระจก และไม่จำเป็นต้องออนไลน์เพื่อให้การเตือนทำงาน</p>
+
+  <div class="flow reveal">
+    <div class="col">
+      <div class="node"><b>🧲 <span data-en="Hall sensors ×6">เซนเซอร์ฮอลล์ ×6</span></b><small data-en="one per compartment lid">หนึ่งตัวต่อฝาช่อง</small></div>
+      <div class="node"><b>⏱️ <span data-en="DS3231 RTC">RTC DS3231</span></b><small data-en="±2 ppm, battery-backed">คลาดเคลื่อน ±2 ppm มีถ่านสำรอง</small></div>
+      <div class="node"><b>🎙️ <span data-en="I2S microphone">ไมโครโฟน I2S</span></b><small data-en="voice commands, optional">คำสั่งเสียง (เปิดใช้ก็ได้)</small></div>
+    </div>
+    <div class="arw">→</div>
+    <div class="core"><b>ESP32-S3</b><small data-en="schedule · cues · logging">ตารางยา · แจ้งเตือน · บันทึก</small></div>
+    <div class="arw">→</div>
+    <div class="col">
+      <div class="node"><b>💡 <span data-en="LED driver">ชุดขับ LED</span></b><small data-en="6 cells + front bar">6 ช่อง + แถบไฟหน้า</small></div>
+      <div class="node"><b>🔊 <span data-en="MAX98357 + 3 W speaker">MAX98357 + ลำโพง 3 W</span></b><small data-en="spoken reminders">เสียงพูดเตือน</small></div>
+      <div class="node"><b>📱 <span data-en="Wi-Fi / BLE → app">Wi-Fi / BLE → แอป</span></b><small data-en="sync when available">ซิงก์เมื่อมีสัญญาณ</small></div>
+    </div>
+  </div>
+
+  <div class="diagram reveal">
+    <svg viewBox="0 0 900 330" role="img" aria-label="แผนภาพสถาปัตยกรรมระบบ">
+      <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7fc4bd"/></marker></defs>
+      <rect x="18" y="24" width="180" height="66" rx="12" fill="#eef4f2" stroke="#dce6e3"/>
+      <text x="108" y="50" text-anchor="middle" data-en="6 lid sensors">เซนเซอร์ฝา 6 ตัว</text>
+      <text x="108" y="72" text-anchor="middle" class="lbl" data-en="hall effect + magnet">ฮอลล์เอฟเฟกต์ + แม่เหล็ก</text>
+      <rect x="18" y="110" width="180" height="66" rx="12" fill="#eef4f2" stroke="#dce6e3"/>
+      <text x="108" y="136" text-anchor="middle" data-en="RTC DS3231">นาฬิกา RTC DS3231</text>
+      <text x="108" y="158" text-anchor="middle" class="lbl" data-en="keeps time offline">เดินเวลาได้แม้ไม่มีเน็ต</text>
+      <rect x="18" y="196" width="180" height="66" rx="12" fill="#eef4f2" stroke="#dce6e3"/>
+      <text x="108" y="222" text-anchor="middle" data-en="Mic + buttons">ไมโครโฟน + ปุ่ม</text>
+      <text x="108" y="244" text-anchor="middle" class="lbl" data-en="optional input">อินพุตเสริม</text>
+
+      <rect x="270" y="80" width="200" height="150" rx="18" fill="#125e71"/>
+      <text x="370" y="130" text-anchor="middle" fill="#ffffff" font-size="17" font-weight="600">ESP32-S3</text>
+      <text x="370" y="156" text-anchor="middle" fill="#cfe9e4" class="lbl">schedule engine</text>
+      <text x="370" y="176" text-anchor="middle" fill="#cfe9e4" class="lbl">event log</text>
+      <text x="370" y="196" text-anchor="middle" fill="#cfe9e4" class="lbl">BLE + Wi-Fi</text>
+
+      <rect x="542" y="24" width="180" height="66" rx="12" fill="#eef4f2" stroke="#dce6e3"/>
+      <text x="632" y="50" text-anchor="middle" data-en="LED + speaker">LED + ลำโพง</text>
+      <text x="632" y="72" text-anchor="middle" class="lbl" data-en="light and voice cue">ไฟและเสียงบอกช่อง</text>
+      <rect x="542" y="110" width="180" height="66" rx="12" fill="#eef4f2" stroke="#dce6e3"/>
+      <text x="632" y="136" text-anchor="middle" data-en="Battery + charger">แบตเตอรี่ + ชาร์จ</text>
+      <text x="632" y="158" text-anchor="middle" class="lbl" data-en="18650, USB-C, AA backup">18650, USB-C, ถ่านสำรอง</text>
+      <rect x="542" y="196" width="180" height="66" rx="12" fill="#eef4f2" stroke="#dce6e3"/>
+      <text x="632" y="222" text-anchor="middle" data-en="Caregiver phone">มือถือผู้ดูแล</text>
+      <text x="632" y="244" text-anchor="middle" class="lbl" data-en="app + notifications">แอป + การแจ้งเตือน</text>
+
+      <path d="M198 57 C240 57 240 130 270 130" stroke="#7fc4bd" stroke-width="2" fill="none" marker-end="url(#ar)"/>
+      <path d="M198 143 C240 143 240 143 270 143" stroke="#7fc4bd" stroke-width="2" fill="none" marker-end="url(#ar)"/>
+      <path d="M198 229 C240 229 240 180 270 180" stroke="#7fc4bd" stroke-width="2" fill="none" marker-end="url(#ar)"/>
+      <path d="M470 120 C505 120 505 57 542 57" stroke="#7fc4bd" stroke-width="2" fill="none" marker-end="url(#ar)"/>
+      <path d="M470 143 C505 143 505 143 542 143" stroke="#7fc4bd" stroke-width="2" fill="none" marker-end="url(#ar)"/>
+      <path d="M470 176 C505 176 505 229 542 229" stroke="#7fc4bd" stroke-width="2" fill="none" marker-end="url(#ar)"/>
+
+      <rect x="270" y="272" width="452" height="40" rx="12" fill="#f4f7f6" stroke="#dce6e3" stroke-dasharray="5 4"/>
+      <text x="496" y="297" text-anchor="middle" class="lbl" data-en="Cloud is optional: the box keeps working and syncs later">คลาวด์เป็นทางเลือก — กล่องทำงานต่อและค่อยซิงก์ภายหลัง</text>
+    </svg>
   </div>
 </section>
 
-<section id="biochar">
-  <h2><span class="ic">⚫</span>ทำไบโอชาร์ (ถ่านชีวภาพ) จากซังข้าวโพด</h2>
-  <p class="sub">ไบโอชาร์คือถ่านที่ได้จากการเผาวัสดุเหลือใช้ทางการเกษตรแบบ <b>จำกัดออกซิเจน</b> (ไพโรไลซิส) ไม่ใช่เผาจนเป็นขี้เถ้า</p>
-  <div class="card">
-    <h3>หลักสำคัญ (จากกรมพัฒนาที่ดิน และ มผช.1752/2569)</h3>
-    <ul>
-      <li>วัตถุดิบ: เศษวัสดุทางการเกษตรที่ย่อยสลายได้ เช่น <b>ซังข้าวโพด</b> ฟางข้าว แกลบ กะลามะพร้าว ชานอ้อย กิ่งไม้ ใบไม้ เปลือกผลไม้</li>
-      <li>เผาแบบช้า (slow pyrolysis) ใช้เวลาเป็นชั่วโมง อุณหภูมิ <b class="k">350–600 °C</b> ในสภาวะออกซิเจนจำกัด</li>
-      <li>มาตรฐานผลิตภัณฑ์ชุมชนกำหนดอุณหภูมิ <b class="k">ไม่น้อยกว่า 350 °C</b> คาร์บอนจะถูกเก็บไว้ในดินได้ระยะยาว</li>
-      <li>เตาเผาแบบถัง 200 ลิตร ได้ถ่านไบโอชาร์ราว <b class="k">45%</b> ของวัสดุที่ใส่ (งานวิจัยตอซังและฟางข้าวที่กรมพัฒนาที่ดินอ้างถึง)</li>
+<section id="sensing">
+  <div class="kicker reveal" data-en="Dose detection">การตรวจจับการกินยา</div>
+  <h2 class="reveal" data-en="How the box knows a dose happened">กล่องรู้ได้อย่างไรว่ากินยาแล้ว</h2>
+  <div class="grid2">
+    <div class="card reveal">
+      <h3 data-en="A magnet in every lid">แม่เหล็กในฝาทุกช่อง</h3>
+      <p data-en="Each translucent lid carries a small magnet. A hall sensor under the tray reads the field: closed, open, or removed. Removing a whole lid reads the same as opening it, so cleaning the tray never creates a false “taken” event by accident.">ฝาโปร่งแสงแต่ละช่องฝังแม่เหล็กเล็ก ๆ ไว้ ใต้ถาดมีเซนเซอร์ฮอลล์อ่านสนามแม่เหล็กว่า ปิด เปิด หรือถอดออก — การถอดฝาออกมาล้างจึงไม่ทำให้เกิดเหตุการณ์ “กินแล้ว” ผิดพลาด</p>
+      <p class="quote" data-en="Only an open within the dose window counts. Opening compartment 4 at 09:00 does not satisfy the 15:00 dose.">นับเฉพาะการเปิดในช่วงเวลาของมื้อนั้น การเปิดช่อง 4 ตอน 09:00 ไม่ถือว่ากินมื้อ 15:00 แล้ว</p>
+    </div>
+    <div class="card reveal">
+      <h3 data-en="Three states, not a guess">สามสถานะ ไม่ใช่การเดา</h3>
+      <div class="tablewrap" style="box-shadow:none">
+        <table>
+          <thead><tr><th data-en="State">สถานะ</th><th data-en="What it means">ความหมาย</th></tr></thead>
+          <tbody>
+            <tr><td><span class="pill info" data-en="Scheduled">รอเวลา</span></td><td data-en="Time has not arrived. Lid should stay closed.">ยังไม่ถึงเวลา ฝาควรปิดอยู่</td></tr>
+            <tr><td><span class="pill warn" data-en="Due">ถึงเวลา</span></td><td data-en="Cue is active: LED on, reminder repeating.">กำลังเตือน: ไฟสว่าง เสียงเตือนซ้ำ</td></tr>
+            <tr><td><span class="pill ok" data-en="Taken">กินแล้ว</span></td><td data-en="Lid opened inside the window; timestamp stored.">เปิดฝาในช่วงเวลาและบันทึกเวลาไว้แล้ว</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-top:12px" data-en="After the window closes with no open event, the dose is marked missed and the caregiver is notified once — never repeatedly.">เมื่อพ้นช่วงเวลาโดยไม่มีการเปิดฝา ระบบจะทำเครื่องหมายว่าลืมและแจ้งผู้ดูแลเพียงครั้งเดียว ไม่รบกวนซ้ำ</p>
+    </div>
+  </div>
+</section>
+
+<section id="offline">
+  <div class="kicker reveal" data-en="Offline first">ออฟไลน์ก่อน</div>
+  <h2 class="reveal" data-en="The Wi-Fi can fail. The reminder cannot.">Wi-Fi ล่มได้ แต่การเตือนล่มไม่ได้</h2>
+  <div class="grid3">
+    <div class="card reveal"><div class="ic">🗓️</div><b data-en="Schedule on the device">ตารางอยู่ในเครื่อง</b><p data-en="A week of slots, labels and quiet hours is stored in flash. Boot with no network and it still knows what to do at 07:30.">ตารางหนึ่งสัปดาห์ ชื่อมื้อ และช่วงงดเสียงถูกเก็บในหน่วยความจำ เปิดเครื่องโดยไม่มีเน็ตก็ยังรู้ว่าต้องทำอะไรตอน 07:30</p></div>
+    <div class="card reveal"><div class="ic">⏱️</div><b data-en="A real clock">นาฬิกาตัวจริง</b><p data-en="The DS3231 keeps time with its own coin cell, so a dead main battery does not reset the schedule.">DS3231 เดินเวลาด้วยถ่านสำรองของตัวเอง แบตเตอรี่หลักหมดก็ไม่ทำให้ตารางยารีเซ็ต</p></div>
+    <div class="card reveal"><div class="ic">📤</div><b data-en="Sync later">ค่อยซิงก์ทีหลัง</b><p data-en="Events queue in flash with timestamps. When the box reconnects it uploads the backlog in order, without duplicates.">เหตุการณ์ถูกต่อคิวในหน่วยความจำพร้อมเวลา เมื่อกลับมาออนไลน์จะอัปโหลดย้อนหลังตามลำดับโดยไม่ซ้ำ</p></div>
+  </div>
+</section>
+
+<section id="assistant">
+  <div class="kicker reveal" data-en="Voice">ผู้ช่วยเสียง</div>
+  <h2 class="reveal" data-en="A familiar voice, not a robot beep">เสียงที่คุ้นเคย ไม่ใช่เสียงบี๊บ</h2>
+  <p class="sub reveal" data-en="Family members can record the reminder in their own voice. The audio is stored on the device, so the reminder still works with the router off.">สมาชิกในครอบครัวอัดเสียงเตือนด้วยเสียงตัวเองได้ เสียงถูกเก็บไว้ในเครื่อง การเตือนจึงยังทำงานได้แม้ปิดเราเตอร์</p>
+  <div class="grid2">
+    <ul class="ticks reveal">
+      <li><span class="ti">🔊</span><div><b data-en="Spoken reminder">เสียงพูดเตือน</b><small data-en="“Por, time for the morning medicine — compartment one.”">“พ่อครับ ถึงเวลายาเช้าแล้ว ช่องหนึ่งนะครับ”</small></div></li>
+      <li><span class="ti">🎙️</span><div><b data-en="Hands-free commands">สั่งงานด้วยเสียง</b><small data-en="“What time is my next dose?” answers from the local schedule.">“ยามื้อต่อไปกี่โมง” ตอบจากตารางในเครื่อง</small></div></li>
+      <li><span class="ti">🔒</span><div><b data-en="Audio stays in the box">เสียงอยู่ในกล่อง</b><small data-en="Recording and playback are local. Nothing is uploaded unless the caregiver exports it.">การอัดและเล่นเสียงทำในเครื่อง ไม่มีการอัปโหลด เว้นแต่ผู้ดูแลสั่งส่งออกเอง</small></div></li>
+      <li><span class="ti">🔁</span><div><b data-en="Repeats, then escalates">เตือนซ้ำแล้วยกระดับ</b><small data-en="Repeats every few minutes; after the window, the caregiver gets one alert.">เตือนซ้ำทุกไม่กี่นาที เมื่อพ้นช่วงเวลาจะแจ้งผู้ดูแลหนึ่งครั้ง</small></div></li>
     </ul>
-  </div>
-  <div class="card">
-    <h3>ขั้นตอนทั่วไปกับเตาถัง 200 ลิตร</h3>
-    <div class="split"><figure class="kiln"><svg viewBox="-56 -30 322 330" role="img" aria-label="ภาพตัดเตาเผาถัง 200 ลิตร">
-  <rect x="50" y="40" width="160" height="230" rx="14" fill="url(#gDrum2)" stroke="#374151" stroke-width="4"/>
-  <defs><linearGradient id="gDrum2" x1="0" x2="1"><stop offset="0" stop-color="#9ca3af"/><stop offset=".5" stop-color="#d1d5db"/><stop offset="1" stop-color="#6b7280"/></linearGradient></defs>
-  <rect x="64" y="60" width="132" height="196" rx="8" fill="#f5c542" opacity=".35"/>
-  <g fill="#c08a2b"><rect x="72" y="150" width="22" height="9" rx="4"/><rect x="104" y="150" width="22" height="9" rx="4"/><rect x="136" y="150" width="22" height="9" rx="4"/><rect x="166" y="150" width="22" height="9" rx="4"/><rect x="72" y="166" width="22" height="9" rx="4"/><rect x="104" y="166" width="22" height="9" rx="4"/><rect x="136" y="166" width="22" height="9" rx="4"/><rect x="166" y="166" width="22" height="9" rx="4"/><rect x="72" y="182" width="22" height="9" rx="4"/><rect x="104" y="182" width="22" height="9" rx="4"/><rect x="136" y="182" width="22" height="9" rx="4"/><rect x="166" y="182" width="22" height="9" rx="4"/><rect x="72" y="198" width="22" height="9" rx="4"/><rect x="104" y="198" width="22" height="9" rx="4"/><rect x="136" y="198" width="22" height="9" rx="4"/><rect x="166" y="198" width="22" height="9" rx="4"/><rect x="72" y="214" width="22" height="9" rx="4"/><rect x="104" y="214" width="22" height="9" rx="4"/><rect x="136" y="214" width="22" height="9" rx="4"/><rect x="166" y="214" width="22" height="9" rx="4"/><rect x="72" y="230" width="22" height="9" rx="4"/><rect x="104" y="230" width="22" height="9" rx="4"/><rect x="136" y="230" width="22" height="9" rx="4"/><rect x="166" y="230" width="22" height="9" rx="4"/><rect x="72" y="246" width="22" height="9" rx="4"/><rect x="104" y="246" width="22" height="9" rx="4"/><rect x="136" y="246" width="22" height="9" rx="4"/><rect x="166" y="246" width="22" height="9" rx="4"/></g>
-  <g fill="#1f2937"><rect x="72" y="70" width="22" height="9" rx="4"/><rect x="104" y="70" width="22" height="9" rx="4"/><rect x="136" y="70" width="22" height="9" rx="4"/><rect x="166" y="70" width="22" height="9" rx="4"/><rect x="72" y="86" width="22" height="9" rx="4"/><rect x="104" y="86" width="22" height="9" rx="4"/><rect x="136" y="86" width="22" height="9" rx="4"/><rect x="166" y="86" width="22" height="9" rx="4"/><rect x="72" y="102" width="22" height="9" rx="4"/><rect x="104" y="102" width="22" height="9" rx="4"/><rect x="136" y="102" width="22" height="9" rx="4"/><rect x="166" y="102" width="22" height="9" rx="4"/><rect x="72" y="118" width="22" height="9" rx="4"/><rect x="104" y="118" width="22" height="9" rx="4"/><rect x="136" y="118" width="22" height="9" rx="4"/><rect x="166" y="118" width="22" height="9" rx="4"/><rect x="72" y="134" width="22" height="9" rx="4"/><rect x="104" y="134" width="22" height="9" rx="4"/><rect x="136" y="134" width="22" height="9" rx="4"/><rect x="166" y="134" width="22" height="9" rx="4"/></g>
-  <path d="M64 142 H196" stroke="#f97316" stroke-width="4" stroke-dasharray="8 6"/>
-  <text x="200" y="138" font-size="13" fill="#c2410c" text-anchor="end" font-family="Anuphan">ไฟลามลง ↓</text>
-  <rect x="40" y="28" width="180" height="14" rx="5" fill="#374151"/>
-  <rect x="118" y="6" width="24" height="24" rx="3" fill="#4b5563"/>
-  <path d="M130 4 Q120 -14 134 -24" stroke="var(--muted)" stroke-width="4" fill="none" opacity=".6"/>
-  <g font-family="Anuphan" font-size="14" fill="var(--text)">
-    <text x="-52" y="104">ถ่านแล้ว</text><text x="-52" y="204">ซังที่รอ</text><text x="-52" y="222">ไหม้</text>
-  </g>
-  <g fill="#ef4444"><circle cx="80" cy="262" r="5"/><circle cx="110" cy="262" r="5"/><circle cx="150" cy="262" r="5"/><circle cx="180" cy="262" r="5"/></g>
-  <text x="130" y="292" font-family="Anuphan" font-size="14" fill="var(--muted)" text-anchor="middle">รูอากาศด้านล่าง: ปิดเมื่อควันใส</text>
-</svg></figure>
-    <ol class="steps char">
-      <li><b>ตากซังข้าวโพดให้แห้ง</b> ยิ่งแห้งยิ่งเผาง่าย ควันน้อย ได้ถ่านสม่ำเสมอ</li>
-      <li><b>บรรจุให้แน่นพอดี</b> แล้วจุดไฟจากด้านบน ให้ไฟค่อย ๆ ลามลง</li>
-      <li><b>สังเกตควัน</b> ช่วงแรกควันขาวหนา (ไล่ความชื้น) เมื่อควันจางลงจนเกือบใส แปลว่าเผาใกล้เสร็จ</li>
-      <li><b>ปิดช่องอากาศทั้งหมด</b> ปิดฝาให้สนิท ทิ้งให้เย็นในเตา (ข้ามคืน) ห้ามเปิดตอนร้อน เพราะถ่านจะลุกเป็นไฟและกลายเป็นขี้เถ้า</li>
-      <li><b>ดับให้สนิท</b> ถ้าไม่แน่ใจ ให้พรมน้ำ แล้วตากให้แห้ง (ความชื้นไม่เกิน 20% ตามมาตรฐาน)</li>
-      <li><b>ทุบให้เล็ก</b> ขนาดเฉลี่ยไม่เกิน 1 ซม. เพื่อให้คลุกกับดินได้ง่าย</li>
-    </ol></div>
-    <div class="src">แบบเตาและรายละเอียดต่างกันไปตามพื้นที่ แนะนำให้ขอคำแนะนำหรือเข้าอบรมกับสถานีพัฒนาที่ดินประจำจังหวัด (สายด่วนกรมพัฒนาที่ดิน 1760)</div>
-  </div>
-  <div class="card warn"><b>⚠️ ความปลอดภัย</b> เผาในที่โล่ง ห่างบ้านและเชื้อเพลิง เตรียมน้ำดับไฟ ไม่อยู่ใต้ลมควัน (มีคาร์บอนมอนอกไซด์และทาร์)
-    สวมถุงมือกันความร้อนและหน้ากาก ห้ามเผาวัสดุที่ปนพลาสติกหรือสารเคมี</div>
-</section>
-
-<section id="check">
-  <h2><span class="ic">✅</span>ตรวจคุณภาพไบโอชาร์ตาม มผช.1752/2569</h2>
-  <p class="sub">มาตรฐานผลิตภัณฑ์ชุมชน “ถ่านชีวภาพสำหรับปรับปรุงดิน” ประกาศ 5 มิถุนายน 2569 ถ้าผ่านเกณฑ์ ชุมชนยื่นขอการรับรอง มผช. แล้วจำหน่ายเป็นสินค้าชุมชนได้</p>
-  <div class="card tw">
-    <table>
-      <tr><th>รายการ</th><th>เกณฑ์ (มผช.)</th><th>ตรวจเองเบื้องต้นได้อย่างไร</th></tr>
-      <tr><td>ลักษณะทั่วไป</td><td>ขนาดใกล้เคียงกัน สีดำสม่ำเสมอ ไม่มีสิ่งแปลกปลอม</td><td>ดูด้วยตา ไม่มีขี้เถ้าขาวหรือเศษที่ยังไม่ไหม้</td></tr>
-      <tr><td>ความชื้น</td><td>ไม่เกิน 20% โดยน้ำหนัก</td><td>ชั่ง แล้วตากหรืออบจนน้ำหนักคงที่ (ใช้เครื่องคำนวณด้านล่าง)</td></tr>
-      <tr><td>ความเป็นกรด-ด่าง (pH)</td><td>ตั้งแต่ 7.0 ขึ้นไป</td><td>แช่ถ่านในน้ำสะอาด วัดด้วยกระดาษหรือเครื่องวัด pH</td></tr>
-      <tr><td>อัตราส่วน H/C<sub>org</sub></td><td>ไม่เกิน 0.7</td><td>ต้องส่งห้องปฏิบัติการวิเคราะห์ (บอกว่าเผาถึงขั้นเป็นคาร์บอนเสถียรแล้ว)</td></tr>
-      <tr><td>ความสามารถในการอุ้มน้ำ</td><td>ไม่น้อยกว่า 1 เท่าของมวลแห้ง</td><td>แช่น้ำ สะเด็ดน้ำ แล้วชั่ง (ใช้เครื่องคำนวณด้านล่าง)</td></tr>
-      <tr><td>ฉลาก</td><td>ชื่อผลิตภัณฑ์ น้ำหนักสุทธิ เดือนปีที่ทำ วิธีใช้ ชื่อและที่ตั้งผู้ทำ</td><td>พิมพ์ฉลากตามรายการนี้</td></tr>
-    </table>
-  </div>
-  <div class="grid2">
-    <div class="card calc"><h3>🧮 ความชื้น</h3>
-      <label for="m1">น้ำหนักถ่านก่อนอบ/ตาก (กรัม)</label><input id="m1" type="number" inputmode="decimal" placeholder="เช่น 120">
-      <label for="m2">น้ำหนักหลังอบจนแห้งคงที่ (กรัม)</label><input id="m2" type="number" inputmode="decimal" placeholder="เช่น 105">
-      <div class="out" id="mOut">กรอกตัวเลขเพื่อคำนวณ</div></div>
-    <div class="card calc"><h3>🧮 การอุ้มน้ำ</h3>
-      <label for="w1">น้ำหนักถ่านแห้ง (กรัม)</label><input id="w1" type="number" inputmode="decimal" placeholder="เช่น 50">
-      <label for="w2">น้ำหนักหลังแช่น้ำ 24 ชม. แล้วสะเด็ดน้ำ (กรัม)</label><input id="w2" type="number" inputmode="decimal" placeholder="เช่น 140">
-      <div class="out" id="wOut">กรอกตัวเลขเพื่อคำนวณ</div></div>
-  </div>
-  <div class="src">เครื่องคำนวณนี้ใช้ตรวจเบื้องต้นเท่านั้น การรับรอง มผช. ต้องทดสอบตามวิธีมาตรฐานที่ระบุ (เช่น ISO 18134-1, ISO 10390, ISO 14238)</div>
-</section>
-
-<section id="use">
-  <h2><span class="ic">🌱</span>ใช้ไบโอชาร์ในแปลงปลูก</h2>
-  <div class="card">
-    <ol class="steps">
-      <li><b>ทุบถ่านให้เล็ก</b> เฉลี่ยไม่เกิน 1 ซม. ถ่านก้อนใหญ่เกะกะรากพืช</li>
-      <li><b>ผสมกับปุ๋ยหมักหรือปุ๋ยคอก</b> สัดส่วนราว 50% คลุกให้เป็นเนื้อเดียวกัน ถ่านจะดูดธาตุอาหารเก็บไว้ก่อน (จะรดด้วยน้ำหมักชีวภาพด้วยก็ได้)</li>
-      <li><b>โรยตอนเตรียมดิน</b> รดน้ำให้ชุ่มให้ถ่านดูดน้ำ แล้วพรวนลึก 10–20 ซม. รดน้ำอีกครั้ง</li>
-      <li><b>ปลูกพืชตามปกติ</b> งานวิจัยกับผักคะน้าที่ผสมถ่าน 50% ในปุ๋ยหมัก ได้ผลผลิตเท่ากับใช้ปุ๋ยหมักอย่างเดียว</li>
-    </ol>
-  </div>
-  <div class="card tip"><b>💡 ข้อมูลน่ารู้</b> ไบโอชาร์มีรูพรุนและพื้นที่ผิวมาก มีประจุลบ จึงช่วยเก็บน้ำและธาตุอาหาร และเป็นที่อยู่ของจุลินทรีย์
-    งานวิจัยที่กรมพัฒนาที่ดินอ้างถึงพบว่าไบโอชาร์จากเศษข้าวโพดมีพื้นที่ผิวจำเพาะ 93.36 ตร.ม./กรัม ส่วนดินทรายผสมไบโอชาร์ 10% เก็บความชื้นได้นาน 104 ชั่วโมง
-    ทั้งนี้อัตราที่เหมาะสมขึ้นกับชนิดดินและพืช ควรลองแปลงเล็กก่อน</div>
-</section>
-
-<section id="chitosan">
-  <h2><span class="ic">🦐</span>ไคโตซานจากเปลือกกุ้ง</h2>
-  <p class="sub">เปลือกกุ้งมีไคติน แร่ธาตุ (หินปูน) และโปรตีน ต้องเอาแร่ธาตุกับโปรตีนออกก่อนจะได้ไคติน แล้วต้มกับด่างเข้มข้นจนได้ไคโตซาน</p>
-  <div class="card warn"><b>⚠️ อ่านก่อน</b> ขั้นตอนสุดท้ายใช้โซเดียมไฮดรอกไซด์ (โซดาไฟ) เข้มข้น 50% ที่ 100 °C ซึ่งกัดผิวหนังและตาได้รุนแรง
-    ควรทำในห้องปฏิบัติการของโรงเรียนหรือมหาวิทยาลัยโดยมีครูหรือผู้เชี่ยวชาญดูแล สวมแว่นตา ถุงมือ และผ้ากันเปื้อนกันสารเคมีทุกครั้ง
-    <b>เกษตรกรทั่วไปแนะนำให้ซื้อไคโตซานเกรดเกษตร</b> หรือรวมกลุ่มกับวิสาหกิจชุมชนหรือสถาบันการศึกษาในพื้นที่</div>
-  <div class="card">
-    <h3>ขั้นตอนตามงานวิจัยของ มหาวิทยาลัยเทคโนโลยีพระจอมเกล้าพระนครเหนือ (2560)</h3>
-<figure class="hero-ill" style="margin:4px 0 12px"><svg viewBox="0 0 980 230" role="img" aria-label="ขั้นตอนทำไคโตซาน">
-  <defs><marker id="ar2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ff7a59"/></marker></defs>
-  <g transform="translate(95 90)"><path d="M-46 10 Q-40 -34 0 -32 Q40 -30 46 8 Q26 -6 8 -4 Q-18 -2 -24 20 Z" fill="#fb923c" stroke="#c2410c" stroke-width="3"/>
-    <path d="M-30 30 h60" stroke="#60a5fa" stroke-width="6" stroke-linecap="round"/><path d="M-20 40 h40" stroke="#93c5fd" stroke-width="6" stroke-linecap="round"/></g>
-  <path d="M160 90 h60" stroke="#ff7a59" stroke-width="5" marker-end="url(#ar2)"/>
-  <g transform="translate(290 90)"><path d="M-40 -40 h80 l-8 84 a10 10 0 0 1 -10 9 h-44 a10 10 0 0 1 -10 -9 z" fill="#fde68a" stroke="#475569" stroke-width="3"/>
-    <rect x="-40" y="-46" width="80" height="8" rx="3" fill="#475569"/>
-    <text x="0" y="8" text-anchor="middle" font-family="Anuphan" font-size="17" font-weight="700" fill="#0f172a">HCl 2M</text></g>
-  <path d="M355 90 h60" stroke="#ff7a59" stroke-width="5" marker-end="url(#ar2)"/><g transform="translate(480 90)"><path d="M-40 -40 h80 l-8 84 a10 10 0 0 1 -10 9 h-44 a10 10 0 0 1 -10 -9 z" fill="#bfdbfe" stroke="#475569" stroke-width="3"/>
-    <rect x="-40" y="-46" width="80" height="8" rx="3" fill="#475569"/>
-    <text x="0" y="8" text-anchor="middle" font-family="Anuphan" font-size="17" font-weight="700" fill="#0f172a">NaOH 2M</text></g>
-  <path d="M545 90 h60" stroke="#ff7a59" stroke-width="5" marker-end="url(#ar2)"/><g transform="translate(670 90)"><path d="M-40 -40 h80 l-8 84 a10 10 0 0 1 -10 9 h-44 a10 10 0 0 1 -10 -9 z" fill="#fecaca" stroke="#475569" stroke-width="3"/>
-    <rect x="-40" y="-46" width="80" height="8" rx="3" fill="#475569"/><path d="M-22 60 q-4 -14 6 -22 q0 12 8 8 q-2 -10 8 -16 q-2 16 6 22 q-8 12 -28 8z" fill="#f97316"/>
-    <text x="0" y="8" text-anchor="middle" font-family="Anuphan" font-size="17" font-weight="700" fill="#0f172a">NaOH 50%</text></g>
-  <path d="M735 90 h60" stroke="#ff7a59" stroke-width="5" marker-end="url(#ar2)"/>
-  <g transform="translate(880 96)"><path d="M-50 30 Q-30 -16 0 -22 Q30 -16 50 30 Z" fill="#fef9c3" stroke="#a16207" stroke-width="3"/>
-    <g fill="#fde68a"><circle cx="-20" cy="10" r="3"/><circle cx="0" cy="0" r="3"/><circle cx="18" cy="12" r="3"/><circle cx="-6" cy="20" r="3"/><circle cx="26" cy="24" r="3"/><circle cx="-30" cy="24" r="3"/></g></g>
-  <g font-family="Anuphan" font-size="18" font-weight="600" fill="var(--text)" text-anchor="middle">
-    <text x="95" y="200">เปลือกกุ้งต้มสุก</text><text x="290" y="200">กำจัดแร่ธาตุ 2 ชม.</text><text x="480" y="200">กำจัดโปรตีน 2 ชม.</text>
-    <text x="670" y="200">ต้ม 100°C 2 ชม.</text><text x="880" y="200">ผงไคโตซาน</text></g>
-</svg></figure>
-    <ol class="steps shell">
-      <li><b>เตรียมเปลือก</b> ล้างแยกเนื้อและไขมัน <b class="k">ต้มเปลือกในน้ำเดือด 3 นาที</b> แล้วตัดเป็นชิ้นราว 1×1 ซม. (เปลือกต้มสุกให้ไคโตซานมากกว่าเปลือกดิบ)</li>
-      <li><b>กำจัดแร่ธาตุ</b> แช่กรดไฮโดรคลอริก 2 โมลาร์ (เปลือก 1 ส่วน : กรด 20 ส่วน) กวน 2 ชั่วโมงที่อุณหภูมิห้อง ล้างน้ำจนเป็นกลาง</li>
-      <li><b>กำจัดโปรตีน</b> แช่โซเดียมไฮดรอกไซด์ 2 โมลาร์ (1 : 20) กวน 2 ชั่วโมงที่อุณหภูมิห้อง ล้างน้ำจนเป็นกลาง จะได้ <b>ไคติน</b></li>
-      <li><b>เปลี่ยนเป็นไคโตซาน</b> ต้มไคตินในโซเดียมไฮดรอกไซด์ 50% (1 : 100) ที่ 100 °C เปลี่ยนสารละลายทุก 1 ชั่วโมง รวม 2 ชั่วโมง</li>
-      <li><b>ล้างและอบ</b> ล้างน้ำจนเป็นกลาง อบที่ 60 °C นาน 24 ชั่วโมง แล้วบดเป็นผง</li>
-    </ol>
-    <div class="ok card" style="margin:8px 0 0"><b>ผลที่ได้:</b> เปลือกกุ้งสุกให้ไคโตซาน <b class="k">46.61%</b> ส่วนเปลือกดิบได้ 38.59% (โดยน้ำหนักแห้ง)
-      และไคโตซานที่ได้มีโครงสร้างใกล้เคียงไคโตซานทางการค้า (ตรวจด้วย FT-IR)</div>
-    <h3>ทดสอบง่าย ๆ ว่าได้ไคโตซานแล้ว</h3>
-    ผงไคโตซานจะ <b>ละลายในกรดอะซิติกเจือจาง 1%</b> (น้ำส้มสายชูเจือจาง) เป็นของเหลวหนืดใส ส่วนไคตินที่ยังเปลี่ยนไม่สมบูรณ์จะไม่ละลาย
-  </div>
-  <div class="card tip"><b>♻️ น้ำทิ้ง</b> น้ำล้างกรดและด่างต้องปรับให้เป็นกลาง (pH 6–9) ก่อนทิ้ง โดยค่อย ๆ ผสมน้ำกรดกับน้ำด่างเข้าด้วยกันและวัด pH ห้ามเทลงแหล่งน้ำโดยตรง</div>
-</section>
-
-<section id="bead">
-  <h2><span class="ic">🫧</span>เม็ดไฮโดรเจลไคโตซาน–ไบโอชาร์ (สูตรของโครงงาน)</h2>
-  <p class="sub">นำสองวัสดุมารวมกัน ไคโตซานทำหน้าที่เป็นโครงเม็ดที่ย่อยสลายได้ ส่วนไบโอชาร์ช่วยเพิ่มรูพรุนสำหรับเก็บน้ำ</p>
-  <div class="photo2">
-    <figure class="ph"><img src="img/beads.jpg" alt="เม็ดไฮโดรเจลไม่มีและมีไบโอชาร์" loading="lazy"><figcaption>เม็ดจริงจากการทดลอง: ซ้าย ไคโตซานล้วน · ขวา ผสมไบโอชาร์ 2%</figcaption></figure>
-    <figure class="ph"><img src="img/hero.jpg" alt="เครื่องผลิตเม็ดอัตโนมัติ" loading="lazy"><figcaption>เครื่องผลิตอัตโนมัติ หยดพร้อมกัน 12 เข็ม ล้างจนได้ pH เป้าหมาย</figcaption></figure>
-  </div>
-  <div class="grid2">
-    <div class="card">
-      <h3>สูตรมาตรฐาน</h3>
-      <ol class="steps">
-        <li>ละลายไคโตซาน <b class="k">6%</b> (น้ำหนักต่อปริมาตร) ในกรดอะซิติก 1 โมลาร์ กวนราว 2 ชั่วโมง</li>
-        <li>เติมผงไบโอชาร์ซังข้าวโพด (ร่อน 100 เมช) <b class="k">2%</b> โดยน้ำหนัก กวน 30 นาที</li>
-        <li>หยดลงในโซเดียมไฮดรอกไซด์ 2 โมลาร์ จะเกิดเม็ด 2–4 มม. แช่ให้เซ็ตตัว 6 ชั่วโมง</li>
-        <li>ล้างน้ำจน pH ประมาณ 7 แล้วอบ 60 °C นาน 24 ชั่วโมง</li>
-      </ol>
-      <a href="app.html">เครื่อง GeoWrisX ทำทุกขั้นตอนนี้อัตโนมัติ ลองเครื่องจำลองได้ที่นี่ →</a>
+    <div class="card reveal">
+      <h3 data-en="Why not a smart speaker?">ทำไมไม่ใช้ลำโพงอัจฉริยะทั่วไป</h3>
+      <p data-en="A general-purpose assistant cannot see which compartment was opened, and it stops working when the internet does. GeoWrisX keeps the sensing, the clock and the voice on the device, so the cue is tied to the exact box on the table.">ผู้ช่วยทั่วไปมองไม่เห็นว่าเปิดช่องไหน และหยุดทำงานเมื่อเน็ตหลุด GeoWrisX จึงเก็บเซนเซอร์ นาฬิกา และเสียงไว้ในเครื่อง ทำให้การเตือนผูกกับกล่องบนโต๊ะจริง ๆ</p>
+      <div class="boxctl" style="margin-top:6px"><a class="btn sm ghost" href="app.html" data-en="Hear it in the demo →">ลองฟังในเดโม →</a></div>
     </div>
-    <div class="card calc"><h3>🧮 คำนวณวัตถุดิบต่อรอบ</h3>
-      <label for="acid">ปริมาตรกรดอะซิติก 1 M (มล.)</label><input id="acid" type="number" inputmode="decimal" value="500">
-      <label for="bc">ไบโอชาร์ (% โดยน้ำหนัก, 0–3)</label><input id="bc" type="number" inputmode="decimal" value="2" step="0.5" min="0" max="3">
-      <div class="out" id="bOut"></div></div>
-  </div>
-  <div class="card tw">
-    <h3>ผลทดลองของทีม (ทดลอง 3 ซ้ำ)</h3>
-    <table>
-      <tr><th>สูตรไบโอชาร์</th><th>0%</th><th>1%</th><th>2%</th><th>3%</th><th>ดินเปล่า</th></tr>
-      <tr><td>ดูดน้ำ (% ของน้ำหนักเม็ดแห้ง)</td><td>378.6</td><td>520.8</td><td><b class="k">605.2</b></td><td>563.4</td><td>–</td></tr>
-      <tr><td>ความชื้นดินวันที่ 14 ไม่รดน้ำ (%)</td><td>12.0</td><td>18.0</td><td><b class="k">26.0</b></td><td>20.0</td><td>2.0</td></tr>
-    </table>
-    <img class="chart" src="img/results_th.jpg" alt="กราฟการพองตัวและความชื้นในดิน 14 วัน" loading="lazy">
-    <div class="src">ทดลองในกระถางดินร่วนที่ยังไม่มีพืช ผสมเม็ด 10 กรัมต่อดิน 1 กก. เป็นการทดลองขนาดเล็กระดับโรงเรียน ต้องยืนยันด้วยการปลูกพืชจริงต่อไป</div>
   </div>
 </section>
 
-<section id="community">
-  <h2><span class="ic">🤝</span>ชุมชนได้อะไร: รับซื้อของเหลือทิ้ง ช่วยพื้นที่แล้ง</h2>
-  <p class="sub">โมเดลธุรกิจเพื่อสังคมของโครงงาน รายได้ไหลกลับสู่ชุมชนในทุกขั้น</p>
-  <div class="card"><img class="chart" src="img/business_th.jpg" alt="ห่วงโซ่คุณค่าและรายได้ชุมชน" loading="lazy">
-    <div class="grid4">
-      <div class="mini"><b>1</b> ขายซังข้าวโพดและเปลือกกุ้งที่เคยไม่มีราคา</div>
-      <div class="mini"><b>2</b> ค่าแรงผลิตไบโอชาร์ และขายไบโอชาร์มาตรฐาน มผช.</div>
-      <div class="mini"><b>3</b> ค่าแรงเดินเครื่อง บรรจุ และส่งสินค้า</div>
-      <div class="mini"><b>4</b> ส่วนแบ่งกำไรเข้ากองทุนชุมชน</div>
-    </div>
-    <div class="src">พื้นที่แห้งแล้งได้รับเม็ดอุ้มน้ำราคาพิเศษผ่านทุนรัฐ อบต. และ CSR · ราคารับซื้อ/ขายจะกำหนดจากต้นทุนจริงในช่วงนำร่อง</div>
-    <a class="dl" style="margin-top:10px;display:inline-flex;gap:8px;padding:10px 18px;border-radius:999px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-weight:700;text-decoration:none" href="business.html">ดูโมเดลธุรกิจเต็ม →</a>
+<section id="wristband">
+  <div class="kicker reveal" data-en="Companion">อุปกรณ์เสริม</div>
+  <h2 class="reveal" data-en="The wristband adds context, not dependency">สายรัดข้อมือเพิ่มข้อมูล แต่ไม่ใช่เงื่อนไข</h2>
+  <p class="sub reveal" data-en="An optional M5Stack StickS3 wristband shares sleep and movement summaries over BLE. The pill box works fully without it.">สายรัดข้อมือ M5Stack StickS3 เป็นอุปกรณ์เสริม ส่งสรุปการนอนและการเคลื่อนไหวผ่าน BLE กล่องยาทำงานครบถ้วนโดยไม่ต้องมีก็ได้</p>
+  <div class="cards">
+    <div class="card reveal"><div class="ic">🌙</div><b data-en="Sleep and sundowning">การนอนและภาวะสับสนช่วงเย็น</b><p data-en="An accelerometer estimates sleep windows. A restless night is shown next to the next morning's doses, so the caregiver sees the pattern.">มาตรวัดความเร่งประเมินช่วงการนอน คืนที่กระสับกระส่ายจะแสดงคู่กับมื้อยาเช้าวันถัดไป ผู้ดูแลจึงเห็นรูปแบบได้</p></div>
+    <div class="card reveal"><div class="ic">🚶</div><b data-en="Geofence from the phone">ขอบเขตจากมือถือ</b><p data-en="The caregiver's phone keeps the safe zone; leaving it raises one alert. No extra GPS hardware in the box.">มือถือผู้ดูแลเป็นคนกำหนดพื้นที่ปลอดภัย ออกนอกพื้นที่แล้วแจ้งเตือนหนึ่งครั้ง โดยไม่ต้องมี GPS เพิ่มในกล่อง</p></div>
+    <div class="card reveal"><div class="ic">🔋</div><b data-en="Weeks of battery">แบตเตอรี่หลายสัปดาห์</b><p data-en="BLE advertising and a low-power accelerometer keep the wristband alive for weeks between charges.">การประกาศ BLE และ accelerometer พลังงานต่ำทำให้สายรัดอยู่ได้หลายสัปดาห์ต่อการชาร์จหนึ่งครั้ง</p></div>
   </div>
 </section>
 
-<section id="ref">
-  <h2><span class="ic">📖</span>แหล่งข้อมูลและหน่วยงานที่ติดต่อได้</h2>
-  <div class="card">
-    <ol style="margin:0;padding-left:20px">
-      <li>ดวงใจ วัยเจริญ และเกษร จำปา. (2562). <i>ไบโอชาร์ (Biochar) ถ่านชีวภาพ ตัวช่วยปรับปรุงคุณภาพดิน</i>. ศูนย์ศึกษาการพัฒนาเขาหินซ้อนอันเนื่องมาจากพระราชดำริ สำนักงานพัฒนาที่ดินเขต 2 กรมพัฒนาที่ดิน.
-        <a href="https://opsmoac.go.th/chachoengsao-article_prov-files-431391791813" target="_blank" rel="noopener">เอกสาร</a></li>
-      <li>สำนักงานมาตรฐานผลิตภัณฑ์อุตสาหกรรม. (2569). <i>มาตรฐานผลิตภัณฑ์ชุมชน ถ่านชีวภาพสำหรับปรับปรุงดิน มผช.1752/2569</i>.
-        <a href="https://tcps.tisi.go.th/pub/tcps1752_2569(%E0%B8%96%E0%B9%88%E0%B8%B2%E0%B8%99%E0%B8%8A%E0%B8%B5%E0%B8%A7%E0%B8%A0%E0%B8%B2%E0%B8%9E%E0%B8%AA%E0%B8%B3%E0%B8%AB%E0%B8%A3%E0%B8%B1%E0%B8%9A%E0%B8%9B%E0%B8%A3%E0%B8%B1%E0%B8%9A%E0%B8%9B%E0%B8%A3%E0%B8%B8%E0%B8%87%E0%B8%94%E0%B8%B4%E0%B8%99).pdf" target="_blank" rel="noopener">เอกสาร</a></li>
-      <li>สุธีรา ขันทพันธ์ และสุธิดา อัครชนียากร. (2560). การศึกษาเปรียบเทียบสมบัติของไคโตซานจากเปลือกกุ้งดิบและเปลือกกุ้งสุก. <i>วารสารวิทยาศาสตร์ประยุกต์</i> 16(1), 74–86. มหาวิทยาลัยเทคโนโลยีพระจอมเกล้าพระนครเหนือ.
-        <a href="https://doi.org/10.14416/j.appsci.2017.06.003" target="_blank" rel="noopener">doi</a></li>
-      <li>กรมชลประทาน. (2565). <i>สรุปผลการดำเนินงานประจำปี 2565</i>.
-        <a href="https://rid.go.th/_data/documents/rid_annual_conclusion/02_conclusion/2565/Booklet.pdf" target="_blank" rel="noopener">เอกสาร</a></li>
-    </ol>
-    <h3>ติดต่อขอคำแนะนำหรืออบรม</h3>
-    <ul style="margin:0">
-      <li>กรมพัฒนาที่ดิน: สถานีพัฒนาที่ดินประจำจังหวัด / หมอดินอาสาประจำหมู่บ้าน (สายด่วน 1760) เรื่องการทำและใช้ถ่านชีวภาพ</li>
-      <li>ศูนย์ศึกษาการพัฒนาอันเนื่องมาจากพระราชดำริ (เช่น เขาหินซ้อน จ.ฉะเชิงเทรา) เป็นแหล่งเรียนรู้เรื่องการปรับปรุงดิน</li>
-      <li>สำนักงานอุตสาหกรรมจังหวัด เรื่องการยื่นขอการรับรองมาตรฐานผลิตภัณฑ์ชุมชน (มผช.)</li>
+<section id="safety">
+  <div class="kicker reveal" data-en="Safety">ความปลอดภัย</div>
+  <h2 class="reveal" data-en="Designed to never trap medicine">ออกแบบมาเพื่อไม่ให้กักขังยา</h2>
+  <div class="grid2">
+    <ul class="ticks reveal">
+      <li><span class="ti">🔓</span><div><b data-en="No lock, by design">ไม่ล็อกโดยเจตนา</b><small data-en="A patient must always be able to open a compartment. The box reminds; it does not restrain.">ผู้ป่วยต้องเปิดช่องได้เสมอ กล่องทำหน้าที่เตือน ไม่ใช่กักขัง</small></div></li>
+      <li><span class="ti">🧪</span><div><b data-en="Food-grade contact surfaces">ผิวสัมผัสเกรดอาหาร</b><small data-en="The tray and lids use PP and PMMA that are safe for direct medicine contact and dishwasher-safe.">ถาดและฝาใช้ PP และ PMMA ที่ปลอดภัยต่อการสัมผัสยาโดยตรง และล้างในเครื่องล้างจานได้</small></div></li>
+      <li><span class="ti">⚡</span><div><b data-en="Low voltage only">แรงดันต่ำเท่านั้น</b><small data-en="5 V USB-C charging, protected 18650 cell, no mains wiring inside the box.">ชาร์จ USB-C 5 V ใช้เซลล์ 18650 ที่มีวงจรป้องกัน ไม่มีไฟบ้านเข้าไปในกล่อง</small></div></li>
+      <li><span class="ti">🧲</span><div><b data-en="Weak, shielded magnets">แม่เหล็กอ่อนและบังสนาม</b><small data-en="Small N35 magnets sit under the lid, away from the tray, and do not affect tablets or cards.">แม่เหล็ก N35 ขนาดเล็กอยู่ใต้ฝา ห่างจากถาดยา และไม่ส่งผลต่อเม็ดยาหรือบัตร</small></div></li>
+    </ul>
+    <ul class="ticks reveal">
+      <li><span class="ti">🔐</span><div><b data-en="Privacy by default">ความเป็นส่วนตัวเป็นค่าเริ่มต้น</b><small data-en="Only dose events, battery and connection state leave the box — never audio, never location.">ข้อมูลที่ออกจากกล่องมีเฉพาะเหตุการณ์กินยา แบตเตอรี่ และสถานะการเชื่อมต่อ — ไม่มีเสียง ไม่มีตำแหน่ง</small></div></li>
+      <li><span class="ti">👥</span><div><b data-en="Caregiver accounts">บัญชีผู้ดูแล</b><small data-en="Each family member gets their own login; the patient needs none.">สมาชิกครอบครัวแต่ละคนมีบัญชีของตัวเอง โดยผู้ป่วยไม่ต้องมีบัญชี</small></div></li>
+      <li><span class="ti">🧯</span><div><b data-en="Thermal and fault checks">ตรวจความร้อนและข้อผิดพลาด</b><small data-en="The charger monitors temperature and current; a fault shows a red LED instead of failing silently.">วงจรชาร์จตรวจอุณหภูมิและกระแส หากผิดปกติจะแสดงไฟแดงแทนที่จะเงียบหาย</small></div></li>
+      <li><span class="ti">📋</span><div><b data-en="PDPA-aware">สอดคล้อง PDPA</b><small data-en="Health data is minimised, encrypted in transit, and deletable by the caregiver.">เก็บข้อมูลสุขภาพเท่าที่จำเป็น เข้ารหัสระหว่างส่ง และผู้ดูแลลบได้</small></div></li>
     </ul>
   </div>
 </section>
+
+<section id="bom">
+  <div class="kicker reveal" data-en="Bill of materials">รายการวัสดุ</div>
+  <h2 class="reveal" data-en="Prototype cost, item by item">ต้นทุนต้นแบบ แยกเป็นรายการ</h2>
+  <p class="sub reveal" data-en="Prices are what the team actually paid in Thailand, December 2026. The target cost at 1,000 units is roughly 40% lower.">ราคาคือราคาที่ทีมซื้อจริงในประเทศไทย ธันวาคม 2569 เมื่อผลิต 1,000 เครื่อง ต้นทุนเป้าหมายจะต่ำลงราว 40%</p>
+  <div class="tablewrap reveal">
+    <table class="bom">
+      <thead><tr><th data-en="Part">ชิ้นส่วน</th><th data-en="Role">หน้าที่</th><th data-en="Qty">จำนวน</th><th data-en="Cost (THB)">ราคา (บาท)</th></tr></thead>
+      <tbody>
+        <tr><td>ESP32-S3 DevKitC-1</td><td data-en="Controller, Wi-Fi + BLE">ตัวควบคุม Wi-Fi + BLE</td><td>1</td><td>289</td></tr>
+        <tr><td>DS3231 RTC</td><td data-en="Accurate clock with backup cell">นาฬิกาแม่นยำพร้อมถ่านสำรอง</td><td>1</td><td>166</td></tr>
+        <tr><td>Hall sensors (A3144)</td><td data-en="Lid open / closed">ตรวจจับฝาเปิด–ปิด</td><td>6</td><td>90</td></tr>
+        <tr><td>WS2812B strip</td><td data-en="Compartment and front light">ไฟช่องยาและแถบหน้า</td><td>1</td><td>120</td></tr>
+        <tr><td>MAX98357 + 3 W speaker</td><td data-en="Spoken reminders">เสียงพูดเตือน</td><td>1</td><td>107</td></tr>
+        <tr><td>INMP441 microphone</td><td data-en="Optional voice commands">คำสั่งเสียง (ทางเลือก)</td><td>1</td><td>85</td></tr>
+        <tr><td>18650 cell + shield</td><td data-en="Main battery">แบตเตอรี่หลัก</td><td>1</td><td>339</td></tr>
+        <tr><td>USB-C charger module</td><td data-en="5 V charging">ชาร์จ 5 V</td><td>1</td><td>45</td></tr>
+        <tr><td>AA holder + diodes</td><td data-en="Backup power path">ทางจ่ายไฟสำรอง</td><td>1</td><td>35</td></tr>
+        <tr><td>Magnets + springs</td><td data-en="Detachable lid">ฝาถอดได้</td><td>8</td><td>60</td></tr>
+        <tr><td>Printed shell (PETG/ABS)</td><td data-en="Body and tray">ตัวเครื่องและถาด</td><td>1</td><td>280</td></tr>
+        <tr><td>PMMA lids</td><td data-en="Translucent compartment lids">ฝาช่องโปร่งแสง</td><td>6</td><td>90</td></tr>
+        <tr><td>PCB + passives</td><td data-en="Carrier board">แผงวงจร</td><td>1</td><td>180</td></tr>
+      </tbody>
+      <tfoot><tr><th colspan="3" data-en="Total (prototype)">รวม (ต้นแบบ)</th><th>≈ 1,886</th></tr></tfoot>
+    </table>
+  </div>
+</section>
+
+<section>
+  <div class="callout reveal">
+    <div>
+      <h3 data-en="See the numbers behind the design">ดูตัวเลขเบื้องหลังการออกแบบ</h3>
+      <p data-en="The test plan covers lid detection accuracy, battery life, cue visibility and a ten-household usability pilot.">แผนทดสอบครอบคลุมความแม่นยำการตรวจจับฝา อายุแบตเตอรี่ การมองเห็นสัญญาณไฟ และการทดลองใช้กับ 10 ครอบครัว</p>
+    </div>
+    <a class="btn" href="trials.html" data-en="Read the test plan →">อ่านแผนทดสอบ →</a>
+  </div>
+</section>
+
 </main>
-<footer class="wrap">GeoWrisX · คลังความรู้สำหรับเกษตรกร เรียบเรียงโดยทีมนักเรียนจากเอกสารที่ระบุ ไม่ได้แทนคำแนะนำของหน่วยงาน · <a href="index.html">หน้าแรก</a> · <a href="app.html">แดชบอร์ด/เครื่องจำลอง</a></footer>
 
+<footer><div class="wrap">
+  <div class="cols">
+    <div><a class="brand" href="index.html" style="margin-bottom:10px"><span class="logo"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 3.2 27 9.6v12.8L16 28.8 5 22.4V9.6L16 3.2Z" stroke="#fff" stroke-width="2.1" stroke-linejoin="round"/><circle cx="16" cy="12.4" r="2.6" fill="#fff"/><path d="M16 15v7.4M10.8 18.6h10.4" stroke="#fff" stroke-width="2.1" stroke-linecap="round"/></svg></span><span data-gwx="site.name">GeoWrisX</span></a><div data-gwx="site.footer">กล่องยาอัจฉริยะ 6 ช่อง · ไฟบอกช่อง · แจ้งเตือนด้วยเสียง</div></div>
+    <div class="fgrid">
+      <div class="fl"><h4 data-en="Product">ผลิตภัณฑ์</h4><a href="index.html" data-en="Overview">ภาพรวม</a><a href="app.html" data-en="Demo">เดโม</a><a href="market.html" data-en="Pricing">ราคา</a></div>
+      <div class="fl"><h4 data-en="Project">โครงงาน</h4><a href="trials.html" data-en="Tests">การทดสอบ</a><a href="business.html" data-en="Business">ธุรกิจ</a><a href="judges.html" data-en="Judge brief">กรรมการ</a></div>
+    </div>
+  </div>
+  <p style="margin-top:22px;font-size:13px">© 2026 GeoWrisX · <a href="NOTICE.md" style="text-decoration:underline">NOTICE</a></p>
+</div></footer>
+
+<script src="i18n_site.js"></script>
+<script src="site_nav.js"></script>
+<script src="site_content.js"></script>
 <script>
-(function () {
-  const $ = (id) => document.getElementById(id), num = (id) => parseFloat($(id).value);
-  const fmt = (x, d = 1) => x.toLocaleString(tr('th-TH', 'en-US'), { maximumFractionDigits: d, minimumFractionDigits: d });
-  function moist() {
-    const a = num('m1'), b = num('m2'), o = $('mOut');
-    if (!(a > 0 && b > 0) || b > a) { o.textContent = b > a ? tr('น้ำหนักหลังอบต้องไม่มากกว่าก่อนอบ', 'The dried weight cannot be more than before') : tr('กรอกตัวเลขเพื่อคำนวณ', 'Enter numbers to calculate'); o.className = 'out'; return; }
-    const m = (a - b) / a * 100, ok = m <= 20;
-    o.innerHTML = tr('ความชื้น ', 'Moisture ') + fmt(m) + '% → ' + (ok ? tr('✅ ผ่าน (ไม่เกิน 20%)', '✅ Pass (≤ 20%)') : tr('❌ ชื้นเกิน ตากหรืออบต่อ', '❌ Too wet — keep drying')); o.className = 'out ' + (ok ? 'pass' : 'fail');
-  }
-  function whc() {
-    const d = num('w1'), w = num('w2'), o = $('wOut');
-    if (!(d > 0 && w > 0) || w < d) { o.textContent = w < d ? tr('น้ำหนักหลังแช่ต้องมากกว่าน้ำหนักแห้ง', 'The soaked weight must be more than the dry weight') : tr('กรอกตัวเลขเพื่อคำนวณ', 'Enter numbers to calculate'); o.className = 'out'; return; }
-    const r = (w - d) / d, ok = r >= 1;
-    o.innerHTML = tr('อุ้มน้ำได้ ', 'Holds ') + fmt(r, 2) + tr(' เท่า (', '× (') + fmt(r * 100, 0) + '%) → ' + (ok ? tr('✅ ผ่าน (ไม่น้อยกว่า 1 เท่า)', '✅ Pass (≥ 1×)') : tr('❌ ต่ำกว่าเกณฑ์', '❌ Below the standard')); o.className = 'out ' + (ok ? 'pass' : 'fail');
-  }
-  function batch() {
-    const v = num('acid'), p = num('bc'), o = $('bOut');
-    if (!(v > 0) || !(p >= 0)) { o.textContent = tr('กรอกปริมาตรกรดและเปอร์เซ็นต์ไบโอชาร์', 'Enter the acid volume and biochar %'); return; }
-    const ch = v * 0.06, bio = (v + ch) * p / 100;     // biochar % of (acid ≈ 1 g/mL + chitosan), as in the team's recipe
-    o.innerHTML = tr('ไคโตซาน ', 'Chitosan ') + fmt(ch) + tr(' กรัม · ไบโอชาร์ ', ' g · biochar ') + fmt(bio) + tr(' กรัม', ' g')
-      + (p > 3 ? '<br><span style="font-weight:400;font-size:14px">' + tr('⚠️ เกิน 3% ยังไม่ได้ทดลอง (ที่ 3% ดูดน้ำน้อยกว่า 2%)', '⚠️ Above 3% not tested (3% absorbed less than 2%)') + '</span>' : '');
-  }
-  ['m1', 'm2'].forEach((i) => $(i).addEventListener('input', moist)); ['w1', 'w2'].forEach((i) => $(i).addEventListener('input', whc));
-  ['acid', 'bc'].forEach((i) => $(i).addEventListener('input', batch)); batch();
-  window.addEventListener('hklang', () => { batch(); if ($('m1').value || $('m2').value) moist(); if ($('w1').value || $('w2').value) whc(); });
-  const root = document.documentElement, KEY = 'theme';
-  try { const t = localStorage.getItem(KEY); if (t) root.dataset.theme = t; } catch (e) {}
-  $('themeBtn').addEventListener('click', () => {
-    const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-    root.dataset.theme = dark ? 'light' : 'dark'; try { localStorage.setItem(KEY, root.dataset.theme); } catch (e) {}
-  });
+(function(){
+  var b=document.getElementById('themeBtn');
+  function set(t){document.documentElement.dataset.theme=t;try{localStorage.setItem('theme',t)}catch(e){}}
+  var s=null;try{s=localStorage.getItem('theme')}catch(e){}
+  set(s||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
+  b.addEventListener('click',function(){set(document.documentElement.dataset.theme==='dark'?'light':'dark')});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(function(el,i){el.style.transitionDelay=(i%6)*55+'ms';io.observe(el)});
 })();
 </script>
-<script src="site_content.js"></script>
+<script src="pwa.js"></script>
 </body>
 </html>

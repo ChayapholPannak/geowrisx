@@ -12,7 +12,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="admin.css">
-<script src="diag.js"></script>
 </head>
 <body>
 
@@ -54,8 +53,9 @@
       <button type="button" data-p="site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg><span>ตั้งค่าเว็บไซต์</span></button>
       <button type="button" data-p="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16M4 12h10M4 19h13"/></svg><span>เนื้อหาหน้าแรก</span></button>
       <button type="button" data-p="shops"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h16l-1.2 10.2a2 2 0 0 1-2 1.8H7.2a2 2 0 0 1-2-1.8z"/><path d="M8 9V6.5A4 4 0 0 1 16 6.5V9"/></svg><span>ตลาด / สินค้า</span></button>
-      <button type="button" data-p="batches"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h12l4 4v10H4z"/><path d="M8 12h8M8 16h5"/></svg><span>รอบการผลิต</span></button>
+      <button type="button" data-p="batches"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h12l4 4v10H4z"/><path d="M8 12h8M8 16h5"/></svg><span>ล็อตการผลิต</span></button>
       <button type="button" data-p="backup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 11l4 4 4-4"/><path d="M4 17v3h16v-3"/></svg><span>สำรองข้อมูล</span></button>
+      <button type="button" data-p="online"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4.5 4.5 0 0 1-.6-9 6 6 0 0 1 11.4 1.6A3.7 3.7 0 0 1 17.5 18z"/><path d="M12 12v6M9.6 15.2 12 12l2.4 3.2"/></svg><span>เผยแพร่เว็บ</span></button>
       <button type="button" data-p="security"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span>ความปลอดภัย</span></button>
     </nav>
     <div class="sidefoot">
@@ -85,9 +85,9 @@
       <!-- overview -->
       <section class="panel on" data-panel="overview">
         <div class="grid4">
-          <div class="metric"><small>รอบการผลิตที่บันทึก</small><b id="mBatches">0</b><span class="tag" id="mBatchesTag">—</span></div>
-          <div class="metric"><small>เม็ดรวมโดยประมาณ</small><b id="mBeads">0</b><span class="tag">จากทุกรอบ</span></div>
-          <div class="metric"><small>รายการในตลาด</small><b id="mItems">0</b><span class="tag" id="mShopsTag">—</span></div>
+          <div class="metric"><small>ล็อตการผลิตที่บันทึก</small><b id="mBatches">0</b><span class="tag" id="mBatchesTag">—</span></div>
+          <div class="metric"><small>เครื่องที่ผลิตสะสม</small><b id="mBeads">0</b><span class="tag">จากทุกล็อต</span></div>
+          <div class="metric"><small>ช่องทางจำหน่าย</small><b id="mItems">0</b><span class="tag" id="mShopsTag">—</span></div>
           <div class="metric"><small>โหมดการทำงาน</small><b id="mMode">static</b><span class="tag" id="mModeTag">GitHub Pages</span></div>
         </div>
 
@@ -119,12 +119,12 @@
           <header><h3>ตัวตนของเว็บไซต์</h3><span class="pill">แสดงทุกหน้า</span></header>
           <div class="grid2">
             <label class="field"><span>ชื่อเว็บ / แบรนด์</span><input id="fName" type="text" maxlength="40" placeholder="GeoWrisX"></label>
-            <label class="field"><span>คำโปรยสั้น (tagline)</span><input id="fTagline" type="text" maxlength="90" placeholder="ระบบผลิตเม็ดไฮโดรเจลชีวภาพอัตโนมัติ"></label>
+            <label class="field"><span>คำโปรยสั้น (ใช้กับ SEO และหัวแดชบอร์ด)</span><input id="fTagline" type="text" maxlength="90" placeholder="กล่องยาอัจฉริยะ 6 ช่อง สำหรับผู้ป่วยอัลไซเมอร์"></label>
             <label class="field"><span>สีแบรนด์</span>
               <div class="row"><input id="fAccent" type="color" value="#125e71" style="max-width:76px"><input id="fAccentHex" type="text" maxlength="7" class="code" style="max-width:120px"></div>
               <small>ใช้กับปุ่ม ลิงก์ และแถบประกาศ</small>
             </label>
-            <label class="field"><span>ข้อความท้ายเว็บ (footer)</span><input id="fFooter" type="text" maxlength="120" placeholder="ชุดเครื่องผลิตเม็ดไฮโดรเจลไคโตซาน–ไบโอชาร์อัตโนมัติ"></label>
+            <label class="field"><span>ข้อความท้ายเว็บ (footer)</span><input id="fFooter" type="text" maxlength="120" placeholder="กล่องยาอัจฉริยะ 6 ช่อง · ไฟบอกช่อง · แจ้งเตือนด้วยเสียง"></label>
           </div>
         </div>
 
@@ -132,7 +132,7 @@
           <header><h3>แถบประกาศ</h3><span class="pill">ปิดได้</span></header>
           <p class="hint">เว้นว่างไว้ถ้าไม่ต้องการแสดงประกาศ แถบจะขึ้นบนสุดของทุกหน้าที่โหลด site_content.js</p>
           <div class="grid2">
-            <label class="field"><span>ข้อความประกาศ</span><input id="fAnn" type="text" maxlength="140" placeholder="เช่น เปิดรับสมัครทดลองใช้เม็ดไฮโดรเจล รุ่นที่ 2"></label>
+            <label class="field"><span>ข้อความประกาศ</span><input id="fAnn" type="text" maxlength="140" placeholder="เช่น เปิดรับสมัคร 10 ครอบครัวร่วมทดลองใช้รุ่นที่ 2"></label>
             <label class="field"><span>ลิงก์ปลายทาง (ไม่บังคับ)</span><input id="fAnnHref" type="text" maxlength="200" placeholder="trials.html"></label>
           </div>
         </div>
@@ -189,20 +189,20 @@
       <!-- batches -->
       <section class="panel" data-panel="batches">
         <div class="card">
-          <header><h3>รอบการผลิตในเครื่องนี้</h3>
+          <header><h3>ล็อตการผลิตในเครื่องนี้</h3>
             <div class="row">
               <button class="btn sm ghost" type="button" id="batchCsv">ดาวน์โหลด CSV</button>
               <button class="btn sm danger" type="button" id="batchClear">ล้างทั้งหมด</button>
             </div>
           </header>
-          <p class="hint">ข้อมูลนี้ถูกเขียนโดยแดชบอร์ด (โหมดจำลอง) เก็บใน localStorage คีย์ <code>gwx_batches</code></p>
+          <p class="hint">บันทึกโดยแดชบอร์ดโหมดจำลอง เก็บใน localStorage คีย์ <code>gwx_batches</code> — ใช้ติดตามจำนวนเครื่องที่ประกอบและผ่านทดสอบในแต่ละล็อต</p>
           <div class="tblwrap">
             <table>
-              <thead><tr><th>#</th><th>เวลา</th><th class="num">ไบโอชาร์ %</th><th class="num">เม็ด</th><th class="num">Ø มม.</th><th class="num">ชม.</th><th>หมายเหตุ</th><th></th></tr></thead>
+              <thead><tr><th>#</th><th>วันที่</th><th class="num">เครื่อง</th><th class="num">ผ่านทดสอบ</th><th>หมายเหตุ</th><th></th></tr></thead>
               <tbody id="batchBody"></tbody>
             </table>
           </div>
-          <p class="note" id="batchEmpty">ยังไม่มีข้อมูลรอบการผลิต</p>
+          <p class="note" id="batchEmpty">ยังไม่มีข้อมูลล็อตการผลิต</p>
         </div>
       </section>
 
@@ -210,7 +210,7 @@
       <section class="panel" data-panel="backup">
         <div class="card">
           <header><h3>ส่งออก / นำเข้า</h3></header>
-          <p class="hint">ไฟล์เดียวรวมทุกอย่าง: เนื้อหาเว็บ ตลาด รอบการผลิต และค่าที่ตั้งไว้ในเบราว์เซอร์นี้</p>
+          <p class="hint">ไฟล์เดียวรวมทุกอย่าง: เนื้อหาเว็บ ตลาด ล็อตการผลิต และค่าที่ตั้งไว้ในเบราว์เซอร์นี้</p>
           <div class="row">
             <button class="btn pri" type="button" id="exportBtn">ดาวน์โหลดข้อมูลทั้งหมด (.json)</button>
             <label class="btn" style="display:inline-flex;align-items:center">นำเข้าไฟล์<input id="importFile" type="file" accept="application/json,.json" hidden></label>
@@ -229,6 +229,37 @@
             <span>เผยแพร่</span><b>ส่งขึ้นเซิร์ฟเวอร์เมื่อรัน server.py · บนโฮสต์ static จะดาวน์โหลด content.json ให้อัปโหลดแทน</b>
             <span>คืนค่าเดิม</span><b>ลบค่าที่แก้ไข แล้วกลับไปใช้ data/content.json</b>
           </div>
+        </div>
+      </section>
+
+      <!-- online publish -->
+      <section class="panel" data-panel="online">
+        <div class="card">
+          <header><h3>เผยแพร่ขึ้นเว็บจริง</h3><span class="pill">GitHub</span></header>
+          <p class="hint">เว็บนี้โฮสต์บน GitHub Pages ซึ่งอ่านไฟล์ statically ถ้าใส่โทเคน GitHub ที่มีสิทธิ์เขียนไฟล์ (Contents: Read and write) ปุ่ม “เผยแพร่” จะคอมมิต <code>data/content.json</code> และ <code>shops.json</code> ขึ้น repo ให้เอง แล้วเว็บจริงอัปเดตในราว 1 นาที</p>
+          <div class="grid2">
+            <label class="field"><span>Repository (owner/name)</span><input id="ghRepo" type="text" class="code" placeholder="ChayapholPannak/geowrisx" autocomplete="off"></label>
+            <label class="field"><span>Branch</span><input id="ghBranch" type="text" class="code" placeholder="main" autocomplete="off"></label>
+            <label class="field" style="grid-column:1/-1"><span>Fine-grained token (contents: write)</span><input id="ghToken" type="password" class="code" placeholder="github_pat_..." autocomplete="off"></label>
+          </div>
+          <div class="row" style="margin-top:12px">
+            <button class="btn pri" type="button" id="ghSave">บันทึกการตั้งค่า</button>
+            <button class="btn ghost" type="button" id="ghClear">ลบโทเคนในเครื่องนี้</button>
+            <button class="btn ghost" type="button" id="ghTest">ทดสอบการเชื่อมต่อ</button>
+            <span class="spacer"></span>
+            <a class="btn ghost" id="ghLink" href="https://chayapholpannak.github.io/geowrisx/" target="_blank" rel="noopener">เปิดเว็บจริง ↗</a>
+          </div>
+          <p class="err" id="ghMsg" role="alert" aria-live="polite"></p>
+          <p class="note warn">โทเคนถูกเก็บใน localStorage ของเบราว์เซอร์นี้เท่านั้น ไม่ถูกคอมมิตขึ้น repo · ใช้โทเคนแบบ fine-grained ที่จำกัดเฉพาะ repo นี้และสิทธิ์ Contents เท่านั้น และกด “ลบโทเคน” เมื่อใช้เครื่องร่วมกัน</p>
+        </div>
+        <div class="card">
+          <header><h3>จะเกิดอะไรขึ้นเมื่อกด “เผยแพร่”</h3></header>
+          <div class="kv">
+            <span>มี GitHub token</span><b>คอมมิต data/content.json (และ shops.json ถ้าแก้) ขึ้น repo → GitHub Pages สร้างเว็บใหม่</b>
+            <span>ไม่มี token แต่มี server.py</span><b>POST /api/content ด้วย Basic auth เขียนไฟล์บนเซิร์ฟเวอร์</b>
+            <span>ไม่มีทั้งสองอย่าง</span><b>ดาวน์โหลด content.json ให้ — อัปโหลดทับเองที่ data/</b>
+          </div>
+          <p class="note">สถานะล่าสุดจะขึ้นเป็น toast ด้านล่างจอ และในหน้าภาพรวมช่อง “โหมดการทำงาน”</p>
         </div>
       </section>
 

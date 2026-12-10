@@ -3,6 +3,6 @@ Allow: /
 Disallow: /admin.html
 Disallow: /admin.js
 Disallow: /data/
-Disallow: /fw/
+Disallow: /tools/
 
 Sitemap: https://chayapholpannak.github.io/geowrisx/sitemap.xml

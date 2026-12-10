@@ -2,19 +2,20 @@
 // Strategy: navigation + code = network-first (always fresh online, cached offline).
 //           media/assets = cache-first, filled at runtime.
 // API and SSE are never cached.
-const V = 'gwx-v7';
+const V = 'gwx-v9';
 const CORE = [
-  './', './index.html', './app.html', './offline.html', './404.html',
-  './style.css', './crops.css', './site.css', './admin.css',
-  './app.js', './app_extra.js', './static_mode.js', './model3d.js', './screen.js',
-  './crops.js', './trial.js', './i18n.js', './landing3d.js', './diag.js', './pwa.js',
-  './site_nav.js', './trial_sim.js', './viewer.js', './site_content.js',
+  './', './index.html', './learn.html', './trials.html', './market.html',
+  './business.html', './judges.html', './app.html', './backup.html',
+  './offline.html', './404.html',
+  './site.css', './admin.css',
+  './i18n_site.js', './site_nav.js', './site_content.js', './app.js',
+  './box3d.js', './pwa.js',
   './admin.html', './admin.js', './data/content.json', './shops.json',
   './vendor/three.module.js', './vendor/GLTFLoader.js', './vendor/OrbitControls.js',
   './vendor/RoomEnvironment.js', './vendor/BufferGeometryUtils.js', './vendor/meshopt_decoder.module.js',
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png',
   './icons/favicon-32.png', './icons/mark.svg',
-  './img/hero.jpg', './manifest.webmanifest'
+  './img/hero.png', './manifest.webmanifest'
 ];
 
 self.addEventListener('install', (e) => {
