@@ -72,6 +72,7 @@
       var b = document.createElement("button");
       b.type = "button";
       b.className = (t ? "taken " : "") + (due ? "due" : "");
+      b.dataset.n = s.n;
       b.setAttribute("aria-pressed", t ? "true" : "false");
       b.innerHTML = '<span class="n">0' + s.n + '</span><b>' + (en ? s.labelEn : s.label) + '</b>' +
         '<small>' + s.time + '</small><span class="st">' +
@@ -79,6 +80,9 @@
       b.addEventListener("click", function () {
         markTaken(s.n);
         if (box) { box.openCompartment(s.n); box.highlight(s.n); }
+        // render() rebuilds the row, so put focus back on the same dose.
+        var nb = $("doseRow").querySelector('[data-n="' + s.n + '"]');
+        if (nb) nb.focus({ preventScroll: true });
       });
       $("doseRow").appendChild(b);
       if (t) done++;

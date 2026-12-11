@@ -32,7 +32,10 @@ img{max-width:100%}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 
 /* ---------- nav ---------- */
-nav{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 84%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
+/* The blur lives on a pseudo-element: `backdrop-filter` on `nav` itself
+   would make the nav a containing block for the fixed mobile drawer. */
+nav{position:sticky;top:0;z-index:30;border-bottom:1px solid transparent;transition:border-color .3s}
+nav::before{content:"";position:absolute;inset:0;z-index:-1;background:color-mix(in srgb,var(--bg) 84%,transparent);backdrop-filter:blur(14px)}
 nav.scrolled{border-color:var(--line)}
 nav .wrap{display:flex;align-items:center;gap:18px;height:68px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;white-space:nowrap;flex:none}
@@ -40,17 +43,14 @@ nav .wrap{display:flex;align-items:center;gap:18px;height:68px}
 .brand .logo svg{width:22px;height:22px}
 .links{display:flex;gap:4px;margin-left:auto;align-items:center}
 .links a{padding:8px 12px;border-radius:999px;color:var(--muted);font-size:15px;white-space:nowrap;transition:background .2s,color .2s}
-.links a:hover{background:var(--panel2);color:var(--text)}
 .links a.cur{color:var(--accent-text);font-weight:600;background:color-mix(in srgb,var(--accent) 8%,transparent)}
 .navtools{display:flex;gap:8px;align-items:center;flex:none}
 .tbtn{border:0;cursor:pointer;font:inherit;font-weight:700;font-size:14px;padding:8px 12px;border-radius:999px;background:var(--panel2);color:var(--text);transition:transform .3s var(--spring)}
-.tbtn:hover{transform:translateY(-2px)}
 .burger{display:none;border:0;background:var(--panel2);color:var(--text);font-size:18px;padding:6px 12px;border-radius:999px;cursor:pointer}
 
 /* ---------- buttons ---------- */
 .btn{display:inline-flex;align-items:center;gap:9px;border:0;cursor:pointer;font:inherit;font-weight:600;padding:13px 22px;border-radius:999px;transition:transform .35s var(--spring),box-shadow .3s;white-space:nowrap}
-.btn:hover{transform:translateY(-3px)}
-.btn:active{transform:translateY(1px) scale(.97)}
+.btn:not(:disabled):active{transform:translateY(1px) scale(.96)}
 .btn.go{color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 12px 26px color-mix(in srgb,var(--accent) 38%,transparent)}
 .btn.dark{color:var(--bg);background:var(--text)}
 .btn.ghost{background:var(--panel);box-shadow:var(--shadow);color:var(--text)}
@@ -72,17 +72,17 @@ h1 em{font-style:normal;background:linear-gradient(120deg,var(--accent),var(--ac
 .ctas{display:flex;gap:12px;flex-wrap:wrap}
 .shot{position:relative;min-width:0}
 .hero-img{width:100%;height:auto;display:block;filter:drop-shadow(0 26px 34px rgba(12,68,83,.16))}
-.v3d{position:absolute;inset:-6% -8%;opacity:0;transition:opacity .5s;pointer-events:none;touch-action:none;z-index:2}
+/* Horizontal bleed here used to push the page 14px wide at 1024px, because
+   an invisible absolute box still counts towards scrollable overflow. */
+.v3d{position:absolute;inset:-6% 0;opacity:0;transition:opacity .5s;pointer-events:none;touch-action:none;z-index:2}
 .v3d.on{opacity:1;pointer-events:auto}
 .v3d canvas{display:block;cursor:grab}
 .shot.live .hero-img{opacity:0;transition:opacity .4s}
 .spin3d{position:absolute;left:50%;bottom:1%;transform:translateX(-50%);z-index:3;border:0;cursor:pointer;font:inherit;font-weight:600;font-size:14px;padding:9px 16px;border-radius:999px;background:var(--panel);color:var(--text);box-shadow:var(--shadow);transition:transform .3s var(--spring);white-space:nowrap}
-.spin3d:hover{transform:translateX(-50%) translateY(-2px)}
 .spin3d .bar{display:block;height:3px;border-radius:2px;background:var(--accent);width:0;margin-top:4px;transition:width .2s}
-.chip{position:absolute;display:flex;gap:8px;align-items:center;padding:9px 14px;border-radius:16px;background:var(--panel);box-shadow:var(--shadow);font-size:14px;font-weight:600;animation:float 5s ease-in-out infinite;z-index:1}
+.chip{position:absolute;display:flex;gap:8px;align-items:center;padding:9px 14px;border-radius:16px;background:var(--panel);box-shadow:var(--shadow);font-size:14px;font-weight:600;z-index:1}
 .chip small{display:block;font-weight:500;color:var(--muted);font-size:12px;line-height:1.2}
-@keyframes float{50%{transform:translateY(-9px)}}
-.c1{left:-5%;top:18%;animation-delay:-1s}.c2{right:0;top:4%;animation-delay:-2.4s}.c3{right:-3%;bottom:16%;animation-delay:-3.8s}
+.c1{left:-5%;top:18%}.c2{right:0;top:4%}.c3{right:-3%;bottom:16%}
 
 /* ---------- stats ---------- */
 .stats{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin:28px 0 8px}
@@ -101,7 +101,6 @@ p{margin:0 0 12px}
 /* ---------- features ---------- */
 .feats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .feat{background:var(--panel);border-radius:var(--r);padding:24px;box-shadow:var(--shadow);transition:transform .4s var(--spring)}
-.feat:hover{transform:translateY(-6px) rotate(-.35deg)}
 .feat .ic{width:52px;height:52px;border-radius:17px;display:grid;place-items:center;font-size:25px;margin-bottom:14px;background:var(--panel2)}
 .feat b{font-size:18.5px;display:block;margin-bottom:4px}
 .feat p{color:var(--muted);font-size:15px;margin:0}
@@ -109,7 +108,6 @@ p{margin:0 0 12px}
 /* ---------- steps ---------- */
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .step{background:var(--panel);border-radius:22px;padding:22px 20px;box-shadow:var(--shadow);position:relative;transition:transform .35s var(--spring)}
-.step:hover{transform:translateY(-5px)}
 .step .dot{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:22px;background:color-mix(in srgb,var(--accent) 10%,var(--panel2));margin-bottom:12px}
 .step b{display:block;font-size:17px}
 .step small{color:var(--muted);font-size:14px}
@@ -126,8 +124,7 @@ p{margin:0 0 12px}
 /* ---------- gallery ---------- */
 .gal{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .gal figure{margin:0;background:var(--panel);border-radius:22px;padding:12px;box-shadow:var(--shadow);cursor:pointer;transition:transform .35s var(--spring)}
-.gal figure:hover{transform:translateY(-4px)}
-.gal img{width:100%;height:210px;object-fit:contain;background:linear-gradient(160deg,var(--panel2),transparent);border-radius:14px}
+.gal img{width:100%;height:210px;object-fit:contain;background:linear-gradient(160deg,var(--panel2),transparent);border-radius:10px}
 .gal figcaption{font-size:14px;color:var(--muted);padding:9px 4px 2px}
 .gal .big{grid-column:span 2}
 .gal .big img{height:300px}
@@ -176,7 +173,7 @@ td b{font-weight:600}
 
 /* ---------- app preview (landing) ---------- */
 .pv{background:var(--panel);border-radius:28px;box-shadow:var(--shadow-lg);padding:18px;display:grid;grid-template-columns:230px 1fr;gap:18px}
-.pv .side{background:var(--panel2);border-radius:20px;padding:16px}
+.pv .side{background:var(--panel2);border-radius:12px;padding:16px}
 .pv .side .row{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;font-size:14px;color:var(--muted)}
 .pv .side .row.on{background:var(--panel);color:var(--text);font-weight:600;box-shadow:var(--shadow)}
 .pv .main{min-width:0}
@@ -200,13 +197,12 @@ td b{font-weight:600}
 .dash .side .who small{display:block;color:var(--muted);font-size:12px}
 .dash .side a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;color:var(--muted);font-size:14.5px}
 .dash .side a.on{background:var(--panel2);color:var(--text);font-weight:600}
-.dash .side a:hover{background:var(--panel2)}
 .dash .bar{display:flex;align-items:center;gap:12px;margin-bottom:16px}
 .dash .bar h1{font-size:24px;margin:0}
 .dash .bar .badge{margin-left:auto}
 .badge{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;font-size:12.5px;font-weight:600;background:var(--panel2);color:var(--muted)}
 .badge.ok{background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok-text)}
-.badge.warn{background:color-mix(in srgb,var(--warn) 16%,transparent);color:#b45309}
+.badge.warn{background:color-mix(in srgb,var(--warn) 16%,transparent);color:var(--warn-text)}
 .dash .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
 .dcard{background:var(--panel);border-radius:22px;box-shadow:var(--shadow);padding:20px;grid-column:span 12}
 .dcard h3{font-size:16px;margin:0 0 14px;display:flex;align-items:center;gap:8px}
@@ -235,7 +231,6 @@ td b{font-weight:600}
 .boxctl button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
 .dose{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
 .dose button{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:10px 6px;font:inherit;cursor:pointer;text-align:center;transition:transform .2s}
-.dose button:hover{transform:translateY(-2px)}
 .dose button.done{background:color-mix(in srgb,var(--ok) 12%,transparent);border-color:color-mix(in srgb,var(--ok) 45%,transparent)}
 .dose button .n{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--muted)}
 .dose button b{display:block;font-size:13px;margin-top:2px}
@@ -244,21 +239,45 @@ td b{font-weight:600}
 .field{display:grid;gap:6px;margin-bottom:14px}
 .field label{font-size:13.5px;font-weight:600}
 .input,select,textarea{font:inherit;color:var(--text);background:var(--panel2);border:1px solid transparent;border-radius:12px;padding:11px 13px;width:100%;transition:border-color .2s,background .2s}
+select option{background:var(--panel);color:var(--text)}
 .input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);background:var(--panel)}
+.input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent-text);outline-offset:2px}
 .note{font-size:13px;color:var(--muted)}
 
 /* ---------- footer ---------- */
 footer{margin-top:80px;border-top:1px solid var(--line);padding:34px 0 54px;color:var(--muted);font-size:14px}
 footer .cols{display:flex;flex-wrap:wrap;gap:30px;justify-content:space-between;align-items:flex-start}
 footer .fgrid{display:flex;gap:44px;flex-wrap:wrap}
-footer a:hover{color:var(--text)}
 footer h4{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--text);margin:0 0 8px}
 footer .fl{display:grid;gap:6px}
 
+/* ---------- hover-capable pointers only ---------- */
+/* :hover latches after a tap on touch screens, so these sit behind a query. */
+@media (hover:hover){
+  .links a:hover{background:var(--panel2);color:var(--text)}
+  .tbtn:hover{transform:translateY(-2px)}
+  .btn:hover{transform:translateY(-3px)}
+  .spin3d:hover{transform:translateX(-50%) translateY(-2px)}
+  .feat:hover{transform:translateY(-6px)}
+  .step:hover{transform:translateY(-5px)}
+  .gal figure:hover{transform:translateY(-4px)}
+  .dash .side a:hover{background:var(--panel2)}
+  .dose button:hover{transform:translateY(-2px)}
+  footer a:hover{color:var(--text)}
+}
+
 /* ---------- reveal ---------- */
-.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
-.reveal.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}*{animation-duration:.001s!important;scroll-behavior:auto}}
+/* Kept as a no-op hook: content must never be invisible when the observer
+   script does not run, and no section fades in on scroll. */
+.reveal{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+
+/* ---------- skip link ---------- */
+.skip{position:fixed;top:10px;left:10px;z-index:100;padding:10px 16px;border-radius:999px;background:var(--text);color:var(--bg);font-weight:600;font-size:14px;transform:translateY(-180%);transition:transform .18s}
+.skip:focus{transform:none}
+[id]{scroll-margin-block-start:80px}
 
 /* ---------- responsive ---------- */
 @media (max-width:1100px){
@@ -271,7 +290,7 @@ footer .fl{display:grid;gap:6px}
   .hero{padding-top:28px}
   .shot{order:-1}
   .hp .chip{display:none}
-  .links{display:none;position:fixed;left:0;right:0;top:64px;bottom:0;overflow-y:auto;background:var(--bg);border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;padding:10px 18px 28px;gap:2px;z-index:40}
+  .links{display:none;position:fixed;left:0;right:0;top:69px;bottom:0;overflow-y:auto;overscroll-behavior:contain;background:var(--bg);border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;padding:10px 18px 28px;gap:2px;z-index:40}
   .links.open{display:flex}
   .links a{padding:12px 10px;border-radius:12px}
   .burger{display:inline-block}
@@ -304,4 +323,6 @@ footer .fl{display:grid;gap:6px}
   .ctas .btn{width:auto}
   .specs{padding:6px 18px}
   h2{font-size:26px}
+  /* iOS Safari zooms the whole page when a focused field is under 16px. */
+  .input,select,textarea{font-size:16px}
 }

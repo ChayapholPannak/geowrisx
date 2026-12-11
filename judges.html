@@ -39,8 +39,8 @@
   .qa summary::after{content:"+";position:absolute;right:0;top:-2px;color:var(--accent-text);font-size:20px;font-weight:700}
   .qa details[open] summary::after{content:"–"}
   .qa p{margin:9px 0 0;color:var(--muted);font-size:14.5px}
-  .honest{background:color-mix(in srgb,var(--warn) 9%,var(--panel));border:1px solid color-mix(in srgb,var(--warn) 30%,transparent);border-radius:20px;padding:20px 22px}
-  .honest h3{margin:0 0 8px;color:#b45309;font-size:16.5px}
+  .honest{background:var(--panel);border:1px solid color-mix(in srgb,var(--warn) 34%,transparent);border-inline-start:4px solid var(--warn);border-radius:20px;padding:20px 22px}
+  .honest h3{margin:0 0 8px;color:var(--warn-text);font-size:16.5px}
   .honest ul{margin:0;padding-left:18px;color:var(--muted);font-size:14.5px;line-height:1.6}
   @media (max-width:920px){.brief{grid-template-columns:1fr;padding:24px}.four{grid-template-columns:1fr 1fr}}
   @media (max-width:640px){.four{grid-template-columns:1fr}.brief .meta{grid-template-columns:1fr}}
@@ -219,8 +219,6 @@
   var s=null;try{s=localStorage.getItem('theme')}catch(e){}
   set(s||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
   b.addEventListener('click',function(){set(document.documentElement.dataset.theme==='dark'?'light':'dark')});
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
-  document.querySelectorAll('.reveal').forEach(function(el,i){el.style.transitionDelay=(i%6)*55+'ms';io.observe(el)});
 })();
 </script>
 <script src="pwa.js"></script>

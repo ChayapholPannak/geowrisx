@@ -17,7 +17,7 @@
 <style>
   .pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
   .price-card{background:var(--panel);border-radius:var(--r);padding:26px 24px;box-shadow:var(--shadow);display:flex;flex-direction:column;position:relative;border:2px solid transparent;transition:transform .35s var(--spring)}
-  .price-card:hover{transform:translateY(-5px)}
+  @media (hover:hover){.price-card:hover{transform:translateY(-5px)}}
   .price-card.best{border-color:color-mix(in srgb,var(--accent) 45%,transparent);box-shadow:var(--shadow-lg)}
   .price-card .flag{position:absolute;top:-13px;left:24px;background:var(--accent);color:#fff;font-size:12px;font-weight:700;padding:4px 12px;border-radius:999px;letter-spacing:.02em}
   .price-card h3{font-size:17px;color:var(--muted);margin:0 0 6px;font-weight:600}
@@ -155,7 +155,7 @@
   <p class="sub reveal" data-en="Leave a contact and the team replies within two working days to confirm the batch and arrange payment. Nothing is charged on this page.">ฝากช่องทางติดต่อไว้ ทีมจะตอบภายในสองวันทำการเพื่อยืนยันล็อตและนัดชำระเงิน หน้านี้ไม่มีการเรียกเก็บเงิน</p>
   <form class="card reveal" id="orderForm" style="max-width:640px">
     <div class="field"><label for="oName" data-en="Name">ชื่อ</label><input class="input" id="oName" required autocomplete="name"></div>
-    <div class="field"><label for="oContact" data-en="Phone or LINE ID">เบอร์โทรหรือ LINE ID</label><input class="input" id="oContact" required></div>
+    <div class="field"><label for="oContact" data-en="Phone or LINE ID">เบอร์โทรหรือ LINE ID</label><input class="input" id="oContact" required autocomplete="tel" inputmode="tel"></div>
     <div class="field"><label for="oPack" data-en="Bundle">ชุดที่สนใจ</label>
       <select id="oPack">
         <option value="single" data-en="Single unit · 3,490 THB">1 เครื่อง · 3,490 บาท</option>
@@ -164,8 +164,8 @@
       </select>
     </div>
     <div class="field"><label for="oNote" data-en="Anything we should know? (optional)">มีอะไรให้ทีมทราบเพิ่มไหม (ไม่บังคับ)</label><textarea class="input" id="oNote" rows="3" data-en-ph="e.g. two caregivers, medicine taken three times a day"></textarea></div>
-    <button class="btn go" type="submit" data-en="Send reservation">ส่งคำจอง</button>
-    <p class="note" id="orderMsg" style="margin-top:12px" data-en="Your details stay in this browser; nothing is uploaded from this demo page.">ข้อมูลของคุณถูกเก็บไว้ในเบราว์เซอร์นี้ หน้านี้ไม่มีการอัปโหลดข้อมูล</p>
+    <button class="btn go" type="submit" data-en="Send reservation (demo)">ส่งคำจอง (เดโม)</button>
+    <p class="note" id="orderMsg" role="status" aria-live="polite" style="margin-top:12px" data-en="Your details stay in this browser; nothing is uploaded from this demo page.">ข้อมูลของคุณถูกเก็บไว้ในเบราว์เซอร์นี้ หน้านี้ไม่มีการอัปโหลดข้อมูล</p>
   </form>
 </section>
 
@@ -215,8 +215,6 @@
   var s=null;try{s=localStorage.getItem('theme')}catch(e){}
   set(s||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
   b.addEventListener('click',function(){set(document.documentElement.dataset.theme==='dark'?'light':'dark')});
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
-  document.querySelectorAll('.reveal').forEach(function(el,i){el.style.transitionDelay=(i%6)*55+'ms';io.observe(el)});
 
   // channels from shops.json (static fallback already in the HTML)
   fetch('shops.json').then(function(r){return r.json()}).then(function(data){

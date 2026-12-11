@@ -245,15 +245,6 @@
     setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
   });
 
-  // scroll reveal
-  var io = new IntersectionObserver(function (es) {
-    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-  }, { threshold: 0.12 });
-  document.querySelectorAll('.reveal').forEach(function (el, i) {
-    el.style.transitionDelay = (i % 6) * 55 + 'ms';
-    io.observe(el);
-  });
-
   // gallery lightbox
   var lb = document.getElementById('lb');
   document.querySelectorAll('.gal figure').forEach(function (fig) {
