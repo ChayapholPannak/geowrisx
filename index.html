@@ -226,7 +226,7 @@
   <p style="margin-top:22px;font-size:13px">© 2026 GeoWrisX · <a href="NOTICE.md" style="text-decoration:underline">NOTICE</a> · <a href="LICENSE" style="text-decoration:underline">LICENSE</a></p>
 </div></footer>
 
-<div id="lb"><div><img alt=""><p></p></div></div>
+<div id="lb" role="dialog" aria-modal="true" aria-label="ภาพสินค้า GeoWrisX" data-en-aria="GeoWrisX product photo" tabindex="-1"><div><img alt=""><p></p></div></div>
 
 <script src="i18n_site.js"></script>
 <script src="site_nav.js"></script>
@@ -247,16 +247,34 @@
 
   // gallery lightbox
   var lb = document.getElementById('lb');
+  var lastFocus = null;
+  function openLb(fig) {
+    var img = fig.querySelector('img');
+    lb.querySelector('img').src = img.getAttribute('src');
+    lb.querySelector('img').alt = img.alt;
+    lb.querySelector('p').textContent = fig.querySelector('figcaption').textContent;
+    lastFocus = document.activeElement;
+    lb.classList.add('on');
+    document.body.style.overflow = 'hidden';
+    lb.focus();
+  }
+  function closeLb() {
+    if (!lb.classList.contains('on')) return;
+    lb.classList.remove('on');
+    document.body.style.overflow = '';
+    if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+  }
   document.querySelectorAll('.gal figure').forEach(function (fig) {
-    fig.addEventListener('click', function () {
-      var img = fig.querySelector('img');
-      lb.querySelector('img').src = img.getAttribute('src');
-      lb.querySelector('img').alt = img.alt;
-      lb.querySelector('p').textContent = fig.querySelector('figcaption').textContent;
-      lb.classList.add('on');
+    fig.tabIndex = 0;
+    fig.setAttribute('role', 'button');
+    fig.setAttribute('aria-haspopup', 'dialog');
+    fig.addEventListener('click', function () { openLb(fig); });
+    fig.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLb(fig); }
     });
   });
-  lb.addEventListener('click', function () { lb.classList.remove('on'); });
+  lb.addEventListener('click', closeLb);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeLb(); });
 
   // hero 3D: first click loads the model
   var spin = document.getElementById('spin3d');
