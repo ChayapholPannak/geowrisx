@@ -2,7 +2,7 @@
 // Strategy: navigation + code = network-first (always fresh online, cached offline).
 //           media/assets = cache-first, filled at runtime.
 // API and SSE are never cached.
-const V = 'gwx-v12';
+const V = 'gwx-v13';
 const CORE = [
   './', './index.html', './learn.html', './trials.html', './market.html',
   './business.html', './judges.html', './app.html', './backup.html',
